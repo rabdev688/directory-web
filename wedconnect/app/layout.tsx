@@ -1,21 +1,8 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Gochi_Hand, Lato } from "next/font/google";
+import { Gochi_Hand } from "next/font/google";
 import "./globals.css";
 import { ToastProvider } from "@/components/ui/Toast";
 import { RoleSwitcher } from "@/components/RoleSwitcher";
-
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  style: ["normal", "italic"],
-});
-
-const lato = Lato({
-  variable: "--font-lato",
-  subsets: ["latin"],
-  weight: ["300", "400", "700"],
-});
 
 const gochiHand = Gochi_Hand({
   variable: "--font-gochi",
@@ -32,7 +19,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${cormorant.variable} ${lato.variable} ${gochiHand.variable} antialiased`}>
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://api.fontshare.com/v2/css?f[]=erode@400,500,600,700&f[]=general-sans@400,500,600,700&display=swap"
+        />
+      </head>
+      <body className={`${gochiHand.variable} antialiased`}>
         <ToastProvider>
           {children}
           <RoleSwitcher />

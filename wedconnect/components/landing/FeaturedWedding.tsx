@@ -75,35 +75,57 @@ export function FeaturedWedding() {
       ) : (
         <div ref={containerRef} className="relative hidden lg:block" style={{ height: `${MOMENTS.length * 90}vh` }}>
           <div className="sticky top-24 grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-16">
-            <div className="flex flex-col justify-center gap-8">
+            <div className="flex h-[520px] flex-col justify-between py-1">
               {MOMENTS.map((m, i) => (
-                <div key={m.time} className="flex items-baseline gap-5">
-                  <motion.p
-                    animate={{ fontSize: i === active ? "1.9rem" : "1.1rem", opacity: i === active ? 1 : 0.35 }}
-                    transition={{ duration: 0.4, ease: "easeOut" }}
-                    className="font-display font-medium text-champagne-accent"
-                  >
-                    {m.time}
-                  </motion.p>
-                  <div>
-                    <h3 className={cn("font-display text-xl font-medium transition-colors duration-400", i === active ? "text-ink-primary" : "text-ink-secondary/50")}>{m.title}</h3>
-                    <AnimatePresence>
-                      {i === active && (
-                        <motion.p
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: "auto" }}
-                          exit={{ opacity: 0, height: 0 }}
-                          className="mt-1 max-w-[34ch] overflow-hidden text-sm text-ink-secondary"
-                        >
-                          {m.text}
-                        </motion.p>
+                <div key={m.time} className="flex items-stretch gap-5">
+                  <div className="flex flex-col items-center">
+                    <motion.span
+                      animate={{ scale: i === active ? 1.3 : 1, opacity: i <= active ? 1 : 0.25 }}
+                      transition={{ duration: 0.4, ease: "easeOut" }}
+                      className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-champagne-accent"
+                    />
+                    {i < MOMENTS.length - 1 && (
+                      <span className="relative mt-1 w-px flex-1 bg-champagne-accent/15">
+                        <motion.span
+                          className="absolute inset-x-0 top-0 w-px bg-champagne-accent"
+                          animate={{ height: i < active ? "100%" : "0%" }}
+                          transition={{ duration: 0.4, ease: "easeOut" }}
+                        />
+                      </span>
+                    )}
+                  </div>
+                  <div className="pb-2">
+                    <motion.p
+                      animate={{ opacity: i === active ? 1 : 0.4 }}
+                      transition={{ duration: 0.4, ease: "easeOut" }}
+                      className={cn(
+                        "font-display font-medium text-champagne-accent transition-[font-size] duration-400",
+                        i === active ? "text-2xl" : "text-base",
                       )}
-                    </AnimatePresence>
+                    >
+                      {m.time}
+                    </motion.p>
+                    <h3
+                      className={cn(
+                        "font-display text-xl font-medium transition-colors duration-400",
+                        i === active ? "text-ink-primary" : "text-ink-secondary/50",
+                      )}
+                    >
+                      {m.title}
+                    </h3>
+                    <p
+                      className={cn(
+                        "mt-1 max-w-[34ch] text-sm leading-relaxed text-ink-secondary transition-opacity duration-400",
+                        i === active ? "opacity-100" : "opacity-0",
+                      )}
+                    >
+                      {m.text}
+                    </p>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="relative h-[520px] overflow-hidden rounded-3xl shadow-xl">
+            <div className="relative h-[520px] overflow-hidden rounded-3xl shadow-[0_40px_90px_-30px_rgba(46,37,33,0.35)] ring-1 ring-champagne-accent/25 ring-offset-8 ring-offset-bg-base">
               {MOMENTS.map((m, i) => (
                 <motion.div
                   key={m.time}
@@ -116,6 +138,18 @@ export function FeaturedWedding() {
                 </motion.div>
               ))}
               <div className="absolute inset-0 bg-gradient-to-t from-ink-primary/30 via-transparent to-transparent" />
+              <AnimatePresence mode="popLayout">
+                <motion.div
+                  key={active}
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 8 }}
+                  transition={{ duration: 0.35, ease: "easeOut" }}
+                  className="absolute left-5 top-5 rounded-full bg-white/90 px-4 py-1.5 text-xs font-medium text-ink-primary shadow-sm backdrop-blur-sm"
+                >
+                  {MOMENTS[active].time}
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const STEPS = [
   {
@@ -21,6 +21,7 @@ const STEPS = [
 ];
 
 export function HowItWorksRows() {
+  const reduceMotion = useReducedMotion();
   return (
     <section className="mx-auto max-w-[1400px] px-6 py-20">
       <div className="mb-12">
@@ -29,20 +30,42 @@ export function HowItWorksRows() {
       </div>
       <div>
         {STEPS.map((step, i) => (
-          <div key={step.n}>
+          <motion.div
+            key={step.n}
+            initial={reduceMotion ? "shown" : "hidden"}
+            whileInView="shown"
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ delayChildren: reduceMotion ? 0 : i * 0.18, staggerChildren: reduceMotion ? 0 : 0.1 }}
+          >
             <motion.div
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, ease: "easeOut", delay: i * 0.08 }}
+              variants={{ hidden: { scaleX: 0 }, shown: { scaleX: 1 } }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
               className="h-px origin-left bg-champagne-accent/50"
             />
             <div className="grid grid-cols-1 items-baseline gap-2 py-7 sm:grid-cols-[80px_1fr_2fr] sm:gap-8">
-              <span className="font-display text-sm text-champagne-accent">{step.n}</span>
-              <h3 className="font-display text-2xl font-medium text-ink-primary sm:text-3xl">{step.title}</h3>
-              <p className="max-w-md text-sm leading-relaxed text-ink-secondary">{step.copy}</p>
+              <motion.span
+                variants={{ hidden: { opacity: 0, scale: 0.6 }, shown: { opacity: 1, scale: 1 } }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+                className="font-display text-sm text-champagne-accent"
+              >
+                {step.n}
+              </motion.span>
+              <motion.h3
+                variants={{ hidden: { opacity: 0, x: -16 }, shown: { opacity: 1, x: 0 } }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+                className="font-display text-2xl font-medium text-ink-primary sm:text-3xl"
+              >
+                {step.title}
+              </motion.h3>
+              <motion.p
+                variants={{ hidden: { opacity: 0, y: 10 }, shown: { opacity: 1, y: 0 } }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+                className="max-w-md text-sm leading-relaxed text-ink-secondary"
+              >
+                {step.copy}
+              </motion.p>
             </div>
-          </div>
+          </motion.div>
         ))}
         <div className="h-px bg-champagne-accent/50" />
       </div>

@@ -16,8 +16,8 @@
   --color-danger: #b5786b;
   --color-danger-tint: #f6e9e6;
 
-  --font-serif: var(--font-cormorant);
-  --font-sans: var(--font-lato);
+  --font-serif: "Erode", "Cormorant Garamond", serif;
+  --font-sans: "General Sans", "Lato", sans-serif;
   --font-script: var(--font-gochi), cursive;
 }
 

@@ -14,12 +14,12 @@ import { ActivityCard } from "@/components/landing/ActivityCard";
 import { CategoryTrack } from "@/components/landing/CategoryTrack";
 import { RealWeddingsAlbum } from "@/components/landing/RealWeddingsAlbum";
 import { FeaturedWedding } from "@/components/landing/FeaturedWedding";
-import { Counter } from "@/components/landing/Counter";
+import { NumberTicker } from "@/components/magicui/number-ticker";
 import { HowItWorksRows } from "@/components/landing/HowItWorksRows";
 import { WhatsIncluded } from "@/components/landing/WhatsIncluded";
-import { StackingTestimonials } from "@/components/landing/StackingTestimonials";
 import { FAQAccordion } from "@/components/landing/FAQAccordion";
 import { OrnamentDivider } from "@/components/ui/Card";
+import { SparklesText } from "@/components/magicui/sparkles-text";
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
@@ -71,7 +71,7 @@ export default function LandingPage() {
                     transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.15 + i * 0.12 }}
                     className={i === 1 ? "inline-block italic" : "inline-block"}
                   >
-                    {line}
+                    {i === 1 ? <SparklesText sparklesCount={6}>{line}</SparklesText> : line}
                   </motion.span>
                 </span>
               ))}
@@ -132,9 +132,9 @@ export default function LandingPage() {
             {stats && (
               <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
                 {[
-                  { value: `${stats.vendors}+`, label: "Vetted vendors" },
-                  { value: `${stats.totalReviews}+`, label: "Enquiries sent" },
-                  { value: `${stats.avgRating.toFixed(1)}★`, label: "Average rating" },
+                  { value: stats.vendors, suffix: "+", label: "Vetted vendors" },
+                  { value: stats.totalReviews, suffix: "+", label: "Enquiries sent" },
+                  { value: stats.avgRating, decimalPlaces: 1, suffix: "★", label: "Average rating" },
                 ].map((fact, i) => (
                   <motion.div
                     key={fact.label}
@@ -142,7 +142,14 @@ export default function LandingPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, ease: "easeOut", delay: 0.9 + i * 0.1 }}
                   >
-                    <p className="font-display text-xl font-medium text-ink-primary">{fact.value}</p>
+                    <p className="font-display text-xl font-medium text-ink-primary">
+                      <NumberTicker
+                        value={fact.value}
+                        decimalPlaces={fact.decimalPlaces ?? 0}
+                        suffix={fact.suffix}
+                        delay={0.9 + i * 0.1}
+                      />
+                    </p>
                     <p className="text-xs text-ink-secondary">{fact.label}</p>
                   </motion.div>
                 ))}
@@ -181,7 +188,7 @@ export default function LandingPage() {
             ].map((s) => (
               <div key={s.label}>
                 <p className="font-display text-3xl font-medium text-ink-primary sm:text-4xl">
-                  <Counter value={s.value} decimals={s.decimals ?? 0} suffix={s.suffix ?? ""} />
+                  <NumberTicker value={s.value} decimalPlaces={s.decimals ?? 0} suffix={s.suffix ?? ""} />
                 </p>
                 <p className="mt-1 text-xs text-ink-secondary">{s.label}</p>
               </div>
@@ -205,9 +212,6 @@ export default function LandingPage() {
       <div className="mx-auto max-w-[1400px] px-6">
         <OrnamentDivider />
       </div>
-
-      {/* Testimonials */}
-      {profiles && <StackingTestimonials profiles={profiles} />}
 
       {/* What's included */}
       <WhatsIncluded />

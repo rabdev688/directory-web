@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 
 const HANDLED = [
@@ -48,15 +49,24 @@ export function WhatsIncluded() {
             ))}
           </ol>
         </div>
-        <div className="flex flex-col justify-center rounded-[20px] bg-sage-tint/50 p-8">
-          <p className="eyebrow mb-5 text-ink-secondary/70">What&apos;s yours to decide</p>
-          <ul className="flex flex-col gap-4">
-            {YOURS.map((item) => (
-              <li key={item} className="font-display text-xl font-medium text-ink-primary sm:text-2xl">
-                {item}
-              </li>
-            ))}
-          </ul>
+        <div className="relative flex min-h-[320px] flex-col justify-end overflow-hidden rounded-[20px] p-8">
+          <Image
+            src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&q=80&w=900"
+            alt="A couple's hands resting together on a bouquet of roses"
+            fill
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink-primary/80 via-ink-primary/35 to-ink-primary/5" />
+          <div className="relative">
+            <p className="eyebrow mb-5 text-white/70">What&apos;s yours to decide</p>
+            <ul className="flex flex-col gap-3">
+              {YOURS.map((item) => (
+                <li key={item} className="font-display text-xl font-medium text-white sm:text-2xl">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
