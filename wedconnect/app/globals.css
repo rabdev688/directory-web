@@ -20,6 +20,10 @@
   --font-sans: var(--font-lato);
 }
 
+html {
+  overflow-x: hidden;
+}
+
 body {
   background: var(--color-bg-base);
   color: var(--color-ink-primary);
@@ -27,6 +31,7 @@ body {
   font-size: 16px;
   line-height: 1.7;
   font-weight: 300;
+  overflow-x: hidden;
 }
 
 .font-display {
