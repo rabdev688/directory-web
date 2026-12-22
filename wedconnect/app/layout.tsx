@@ -27,8 +27,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body className={`${gochiHand.variable} antialiased`}>
         <ToastProvider>
-          {children}
           <RoleSwitcher />
+          {children}
         </ToastProvider>
       </body>
     </html>

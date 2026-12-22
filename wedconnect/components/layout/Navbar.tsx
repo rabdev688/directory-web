@@ -63,28 +63,25 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "sticky top-0 z-40 transition-all duration-500 ease-out",
+          "sticky top-8 z-40 transition-all duration-500 ease-out",
           hidden ? "-translate-y-full" : "translate-y-0",
           transparent
             ? "border-b border-transparent bg-transparent"
-            : "border-b border-champagne-accent/10 bg-bg-base/60 shadow-[0_1px_24px_rgba(46,37,33,0.06)] backdrop-blur-xl backdrop-saturate-150",
+            : "border-b border-champagne-accent/10 bg-bg-base/97 shadow-[0_1px_24px_rgba(46,37,33,0.08)] backdrop-blur-md",
         )}
       >
         <div className="mx-auto flex h-20 max-w-[1400px] items-center justify-between px-6">
           <Link
             href="/"
-            className={cn(
-              "flex items-center rounded-full transition-all duration-500",
-              transparent && "bg-white/90 px-3 py-1.5 shadow-sm backdrop-blur-sm",
-            )}
+            className="flex items-center rounded-full bg-white/95 px-3.5 py-2 shadow-sm backdrop-blur-sm transition-all duration-500"
           >
             <Image
               src="/logo.png"
               alt="WedConnect"
-              width={152}
-              height={76}
+              width={320}
+              height={160}
               priority
-              className="h-9 w-auto sm:h-10"
+              className="h-10 w-auto drop-shadow-sm sm:h-12"
             />
           </Link>
           <nav
@@ -156,10 +153,10 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 flex h-dvh w-dvw flex-col bg-bg-base px-6 py-6 sm:hidden"
+            className="fixed inset-0 z-[60] flex h-dvh w-dvw flex-col bg-bg-base px-6 py-6 sm:hidden"
           >
             <div className="flex items-center justify-between">
-              <Image src="/logo.png" alt="WedConnect" width={152} height={76} className="h-9 w-auto" />
+              <Image src="/logo.png" alt="WedConnect" width={320} height={160} className="h-10 w-auto" />
               <button
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close menu"
