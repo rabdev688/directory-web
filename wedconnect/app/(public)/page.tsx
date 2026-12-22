@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/Button";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { ActivityCard } from "@/components/landing/ActivityCard";
 import { CategoryTrack } from "@/components/landing/CategoryTrack";
+import { RealWeddingsAlbum } from "@/components/landing/RealWeddingsAlbum";
 import { FeaturedWedding } from "@/components/landing/FeaturedWedding";
 import { Counter } from "@/components/landing/Counter";
 import { StackingTestimonials } from "@/components/landing/StackingTestimonials";
@@ -186,6 +187,9 @@ export default function LandingPage() {
           </div>
         </section>
       )}
+
+      {/* Real weddings — paper photo-album scroll */}
+      <RealWeddingsAlbum />
 
       {/* Browse by category — pinned horizontal track */}
       <CategoryTrack />
