@@ -4,6 +4,7 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { Star, SlidersHorizontal } from "lucide-react";
 import { getPublishedProfiles } from "@/lib/storage";
 import { CATEGORY_OPTIONS } from "@/lib/types";
@@ -121,32 +122,40 @@ function DirectoryContent() {
       )}
       {!error && profiles !== null && filtered.length > 0 && (
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((p) => (
-            <Link key={p.id} href={`/profile/${p.slug}`} className="card-elegant group overflow-hidden hover:shadow-xl">
-              <div className="relative h-56 w-full overflow-hidden">
-                <Image
-                  src={p.heroImageUrl}
-                  alt={p.name}
-                  fill
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                />
-              </div>
-              <div className="p-5">
-                <p className="eyebrow mb-1">{p.category}</p>
-                <h3 className="font-display text-xl font-medium">{p.name}</h3>
-                <p className="mt-1 text-xs text-ink-secondary">{p.region}</p>
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  {p.packages[0] && <PriceChip label={`From ${formatPrice(p.packages[0].priceFrom)}`} />}
-                  {p.rating > 0 && (
-                    <span className="flex items-center gap-1 text-xs text-ink-secondary">
-                      <Star className="h-3 w-3 fill-champagne-accent text-champagne-accent" />
-                      {p.rating.toFixed(1)}
-                    </span>
-                  )}
+          {filtered.map((p, i) => (
+            <motion.div
+              key={p.id}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, ease: "easeOut", delay: (i % 6) * 0.07 }}
+            >
+              <Link href={`/profile/${p.slug}`} className="card-elegant card-elegant-hover group block overflow-hidden">
+                <div className="relative h-56 w-full overflow-hidden">
+                  <Image
+                    src={p.heroImageUrl}
+                    alt={p.name}
+                    fill
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  />
                 </div>
-              </div>
-            </Link>
+                <div className="p-5">
+                  <p className="eyebrow mb-1">{p.category}</p>
+                  <h3 className="font-display text-xl font-medium">{p.name}</h3>
+                  <p className="mt-1 text-xs text-ink-secondary">{p.region}</p>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    {p.packages[0] && <PriceChip label={`From ${formatPrice(p.packages[0].priceFrom)}`} />}
+                    {p.rating > 0 && (
+                      <span className="flex items-center gap-1 text-xs text-ink-secondary">
+                        <Star className="h-3 w-3 fill-champagne-accent text-champagne-accent" />
+                        {p.rating.toFixed(1)}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </Link>
+            </motion.div>
           ))}
         </div>
       )}

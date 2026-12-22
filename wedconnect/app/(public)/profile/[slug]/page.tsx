@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams, notFound } from "next/navigation";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { Star } from "lucide-react";
 import { getProfileBySlug } from "@/lib/storage";
 import type { Profile } from "@/lib/types";
@@ -75,11 +76,28 @@ export default function ProfileDetailPage() {
           />
         ))}
         <div className="absolute inset-0 bg-gradient-to-t from-ink-primary/60 via-transparent to-transparent" />
-        <div className="absolute bottom-10 left-0 right-0 px-6 text-center text-white">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute bottom-10 left-0 right-0 px-6 text-center text-white"
+        >
           <p className="eyebrow mb-2 text-white/80">{p.category}</p>
           <h1 className="font-display text-5xl font-medium">{p.name}</h1>
           <p className="mt-3 italic text-white/90">&ldquo;{p.tagline}&rdquo;</p>
-        </div>
+        </motion.div>
+        {p.showreelImages.length > 1 && (
+          <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-1.5">
+            {p.showreelImages.map((img, i) => (
+              <button
+                key={img}
+                onClick={() => setGalleryIdx(i)}
+                aria-label={`Show image ${i + 1}`}
+                className={`h-1.5 rounded-full transition-all duration-500 ${i === galleryIdx ? "w-6 bg-white" : "w-1.5 bg-white/50 hover:bg-white/80"}`}
+              />
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="mx-auto max-w-5xl px-6 py-16">
@@ -103,8 +121,15 @@ export default function ProfileDetailPage() {
               <OrnamentDivider className="mb-8" />
               <h2 className="mb-6 font-display text-2xl font-medium">Packages &amp; Pricing</h2>
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                {p.packages.map((pkg) => (
-                  <div key={pkg.name} className="card-elegant p-6">
+                {p.packages.map((pkg, i) => (
+                  <motion.div
+                    key={pkg.name}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.5, ease: "easeOut", delay: i * 0.08 }}
+                    className="card-elegant card-elegant-hover p-6"
+                  >
                     <h3 className="font-display text-lg font-medium">{pkg.name}</h3>
                     <PriceChip label={`From ${formatPrice(pkg.priceFrom)}`} className="my-3" />
                     <ul className="space-y-1.5 text-sm text-ink-secondary">
@@ -112,7 +137,7 @@ export default function ProfileDetailPage() {
                         <li key={inc}>— {inc}</li>
                       ))}
                     </ul>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </section>
@@ -132,9 +157,16 @@ export default function ProfileDetailPage() {
               <h2 className="mb-6 font-display text-2xl font-medium">Showreel</h2>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {p.showreelImages.map((img, i) => (
-                  <div key={i} className="relative h-36 overflow-hidden rounded-2xl">
-                    <Image src={img} alt="" fill className="object-cover" />
-                  </div>
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.4, ease: "easeOut", delay: i * 0.06 }}
+                    className="group relative h-36 overflow-hidden rounded-2xl"
+                  >
+                    <Image src={img} alt="" fill className="object-cover transition-transform duration-500 ease-out group-hover:scale-110" />
+                  </motion.div>
                 ))}
               </div>
             </section>
@@ -146,13 +178,20 @@ export default function ProfileDetailPage() {
                 <p className="text-sm text-ink-secondary">This vendor is still gathering their first testimonials.</p>
               ) : (
                 <div className="space-y-8">
-                  {p.testimonials.map((t) => (
-                    <blockquote key={t.coupleNames} className="border-l-2 border-champagne-accent/40 pl-6">
+                  {p.testimonials.map((t, i) => (
+                    <motion.blockquote
+                      key={t.coupleNames}
+                      initial={{ opacity: 0, x: -16 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, amount: 0.4 }}
+                      transition={{ duration: 0.5, ease: "easeOut", delay: i * 0.1 }}
+                      className="border-l-2 border-champagne-accent/40 pl-6"
+                    >
                       <p className="font-display text-xl italic leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
                       <footer className="mt-2 text-sm text-ink-secondary">
                         — {t.coupleNames}, married {formatWeddingDate(t.weddingDate)}
                       </footer>
-                    </blockquote>
+                    </motion.blockquote>
                   ))}
                 </div>
               )}

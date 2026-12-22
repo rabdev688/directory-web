@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { Plus, Trash2 } from "lucide-react";
 import { RoleGate } from "@/components/RoleGate";
 import { useCurrentUser } from "@/lib/useCurrentUser";
@@ -55,6 +56,7 @@ function BuilderContent() {
   const [profile, setProfile] = useState<Profile | null | undefined>(undefined);
   const [draft, setDraft] = useState<DraftState>(EMPTY_DRAFT);
   const [saving, setSaving] = useState(false);
+  const [direction, setDirection] = useState(1);
 
   useEffect(() => {
     if (!user) return;
@@ -168,22 +170,42 @@ function BuilderContent() {
           const current = n === step;
           return (
             <div key={label} className="flex flex-1 flex-col items-center text-center">
-              <span
+              <motion.span
+                animate={{ scale: current ? 1.15 : 1 }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
                 className={cn(
-                  "mb-2 flex h-5 w-5 items-center justify-center rounded-full border text-[10px] transition-colors",
+                  "mb-2 flex h-5 w-5 items-center justify-center rounded-full border text-[10px] transition-colors duration-500",
                   done || current ? "border-champagne-accent bg-champagne-accent text-white" : "border-ink-secondary/30 text-ink-secondary"
                 )}
               >
                 &#10022;
-              </span>
-              <span className={cn("hidden text-xs sm:block", current ? "font-medium text-champagne-accent" : "text-ink-secondary")}>{label}</span>
-              {i < STEPS.length - 1 && <div className={cn("mt-2 h-px w-full", done ? "bg-champagne-accent" : "bg-ink-secondary/20")} />}
+              </motion.span>
+              <span className={cn("hidden text-xs sm:block transition-colors duration-500", current ? "font-medium text-champagne-accent" : "text-ink-secondary")}>{label}</span>
+              {i < STEPS.length - 1 && (
+                <div className="relative mt-2 h-px w-full bg-ink-secondary/20">
+                  <motion.div
+                    className="absolute inset-y-0 left-0 bg-champagne-accent"
+                    animate={{ width: done ? "100%" : "0%" }}
+                    transition={{ duration: 0.5, ease: "easeOut" }}
+                  />
+                </div>
+              )}
             </div>
           );
         })}
       </div>
 
-      <div className="card-elegant space-y-4 p-6">
+      <div className="card-elegant overflow-hidden p-6">
+      <AnimatePresence mode="wait" initial={false} custom={direction}>
+        <motion.div
+          key={step}
+          custom={direction}
+          initial={{ opacity: 0, x: direction * 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: direction * -24 }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
+          className="space-y-4"
+        >
         {step === 1 && (
           <>
             <FieldWrap label="Vendor / business name" htmlFor="name">
@@ -304,6 +326,8 @@ function BuilderContent() {
             <p className="pt-4 italic text-ink-secondary">Your profile is being finalized and isn&apos;t public yet — it will go live once our review team approves it.</p>
           </div>
         )}
+        </motion.div>
+      </AnimatePresence>
       </div>
 
       <div className="mt-6 flex items-center justify-between">
@@ -312,12 +336,25 @@ function BuilderContent() {
             Cancel
           </Link>
         ) : (
-          <Button variant="ghost" disabled={saving} onClick={() => persist(step - 1)}>
+          <Button
+            variant="ghost"
+            disabled={saving}
+            onClick={() => {
+              setDirection(-1);
+              persist(step - 1);
+            }}
+          >
             Back
           </Button>
         )}
         {step < 5 ? (
-          <Button disabled={saving} onClick={() => persist(step + 1)}>
+          <Button
+            disabled={saving}
+            onClick={() => {
+              setDirection(1);
+              persist(step + 1);
+            }}
+          >
             {saving ? "Saving…" : "Save & Continue"}
           </Button>
         ) : (
