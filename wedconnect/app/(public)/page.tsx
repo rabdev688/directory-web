@@ -11,12 +11,12 @@ import { CATEGORY_OPTIONS } from "@/lib/types";
 import { Button } from "@/components/ui/Button";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { ActivityCard } from "@/components/landing/ActivityCard";
-import { CategoryTrack } from "@/components/landing/CategoryTrack";
 import { RealWeddingsAlbum } from "@/components/landing/RealWeddingsAlbum";
 import { FeaturedWedding } from "@/components/landing/FeaturedWedding";
 import { NumberTicker } from "@/components/magicui/number-ticker";
 import { HowItWorksRows } from "@/components/landing/HowItWorksRows";
 import { WhatsIncluded } from "@/components/landing/WhatsIncluded";
+import { Testimonials } from "@/components/landing/Testimonials";
 import { FAQAccordion } from "@/components/landing/FAQAccordion";
 import { OrnamentDivider } from "@/components/ui/Card";
 import { SparklesText } from "@/components/magicui/sparkles-text";
@@ -203,15 +203,15 @@ export default function LandingPage() {
       {/* Real weddings — paper photo-album scroll */}
       <RealWeddingsAlbum />
 
-      {/* Browse by category — pinned horizontal track */}
-      <CategoryTrack />
-
       {/* A real wedding, hour by hour */}
       <FeaturedWedding />
 
       <div className="mx-auto max-w-[1400px] px-6">
         <OrnamentDivider />
       </div>
+
+      {/* Testimonials */}
+      {profiles && <Testimonials profiles={profiles} />}
 
       {/* What's included */}
       <WhatsIncluded />
