@@ -15,6 +15,8 @@ import { CategoryTrack } from "@/components/landing/CategoryTrack";
 import { RealWeddingsAlbum } from "@/components/landing/RealWeddingsAlbum";
 import { FeaturedWedding } from "@/components/landing/FeaturedWedding";
 import { Counter } from "@/components/landing/Counter";
+import { HowItWorksRows } from "@/components/landing/HowItWorksRows";
+import { WhatsIncluded } from "@/components/landing/WhatsIncluded";
 import { StackingTestimonials } from "@/components/landing/StackingTestimonials";
 import { FAQAccordion } from "@/components/landing/FAQAccordion";
 import { OrnamentDivider } from "@/components/ui/Card";
@@ -188,6 +190,9 @@ export default function LandingPage() {
         </section>
       )}
 
+      {/* How it works — three row-style steps */}
+      <HowItWorksRows />
+
       {/* Real weddings — paper photo-album scroll */}
       <RealWeddingsAlbum />
 
@@ -203,6 +208,9 @@ export default function LandingPage() {
 
       {/* Testimonials */}
       {profiles && <StackingTestimonials profiles={profiles} />}
+
+      {/* What's included */}
+      <WhatsIncluded />
 
       {/* FAQ */}
       <FAQAccordion />
