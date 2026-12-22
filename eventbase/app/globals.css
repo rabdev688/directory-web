@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-base: #f4f5f7;
+  --color-bg-surface: #ffffff;
+  --color-ink-primary: #1f2430;
+  --color-ink-secondary: #5b6472;
+  --color-accent-blue: #2b4c8c;
+  --color-accent-blue-light: #dce4f2;
+  --color-border-default: #d7dae1;
+  --color-status-slate: #8a93a3;
+  --color-success: #2e7d4f;
+  --color-success-tint: #e3f2e9;
+  --color-danger: #b23a3a;
+  --color-danger-tint: #fbe9e9;
+  --color-warning: #b8860b;
+  --color-warning-tint: #fbf1dc;
+
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+}
+
+body {
+  background: var(--color-bg-base);
+  color: var(--color-ink-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.table-zebra tbody tr:nth-child(even) {
+  background: #fafbfc;
+}
+
+.table-zebra tbody tr:hover {
+  background: var(--color-accent-blue-light);
+}

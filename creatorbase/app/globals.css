@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-base: #f6f7fb;
+  --color-bg-surface: #ffffff;
+  --color-bg-dark-panel: #111827;
+  --color-ink-primary: #0f1222;
+  --color-ink-secondary: #6b7280;
+  --color-signal-violet: #6d5ef8;
+  --color-signal-violet-tint: #efecfe;
+  --color-signal-teal: #14c9b5;
+  --color-signal-teal-tint: #e3faf7;
+  --color-signal-amber: #f5a623;
+  --color-border-subtle: #e4e6ed;
+  --color-success: #17b26a;
+  --color-danger: #f04438;
+
+  --font-display: var(--font-grotesk);
+  --font-body: var(--font-grotesk);
+  --font-mono: var(--font-plex-mono);
+}
+
+body {
+  background: var(--color-bg-base);
+  color: var(--color-ink-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+}
+
+.metric-card-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-card-hover::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--color-signal-violet);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+
+.metric-card-hover:hover::before {
+  transform: scaleX(1);
+}
+
+.metric-card-hover:hover {
+  border-color: var(--color-signal-violet);
+}
+
+.dot-grid-bg {
+  background-image: radial-gradient(circle, var(--color-border-subtle) 1px, transparent 1px);
+  background-size: 16px 16px;
+}

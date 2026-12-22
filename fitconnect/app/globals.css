@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-base: #0a0a0f;
+  --color-bg-surface: #15151c;
+  --color-bg-surface-raised: #1e1e28;
+  --color-neon-lime: #c6ff3a;
+  --color-neon-magenta: #ff3ac6;
+  --color-neon-cyan: #3af0ff;
+  --color-text-primary: #f5f5f7;
+  --color-text-muted: #9a9aa8;
+  --color-border-subtle: #2a2a35;
+  --color-success: #4ade80;
+  --color-danger: #ff4d4d;
+
+  --font-display: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  --font-body: var(--font-inter), "Inter", sans-serif;
+  --font-stat: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+
+  --radius-athletic: 12px;
+}
+
+html,
+body {
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--color-neon-lime);
+  color: var(--color-bg-base);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-stat {
+  font-family: var(--font-stat);
+  font-variant-numeric: tabular-nums;
+}
+
+.glow-lime {
+  box-shadow: 0 0 24px rgba(198, 255, 58, 0.25);
+}
+
+.gradient-lime-cyan {
+  background-image: linear-gradient(90deg, var(--color-neon-lime), var(--color-neon-cyan));
+}
+
+/* Thin, dark-friendly scrollbar for horizontal snap carousels */
+.snap-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.snap-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-border-subtle);
+  border-radius: 999px;
+}

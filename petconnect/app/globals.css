@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-base: #fff9f2;
+  --color-bg-surface: #ffffff;
+  --color-ink-primary: #3b2e2a;
+  --color-ink-secondary: #8a7a72;
+  --color-coral-primary: #ff8a65;
+  --color-coral-tint: #ffe8de;
+  --color-sage-secondary: #8fae8b;
+  --color-sage-tint: #e7f0e5;
+  --color-sky-tertiary: #a8d4e0;
+  --color-sky-tint: #e6f3f6;
+  --color-sand-surface: #fbeee0;
+  --color-success: #6fa86b;
+  --color-danger: #e07856;
+
+  --font-display: var(--font-fredoka);
+  --font-body: var(--font-nunito);
+}
+
+body {
+  background: var(--color-bg-base);
+  color: var(--color-ink-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.card-soft {
+  border-radius: 22px;
+  box-shadow: 0 4px 16px rgba(59, 46, 42, 0.08);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.card-soft:hover {
+  box-shadow: 0 10px 28px rgba(59, 46, 42, 0.14);
+  transform: translateY(-2px);
+}
+
+.pill-btn {
+  border-radius: 9999px;
+}
+
+.paw-divider {
+  color: var(--color-coral-primary);
+  opacity: 0.5;
+}

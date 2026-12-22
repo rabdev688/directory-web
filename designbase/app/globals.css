@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-base: #fafaf8;
+  --color-bg-surface: #ffffff;
+  --color-ink-primary: #1a1a18;
+  --color-ink-secondary: #6b6b64;
+  --color-accent-clay: #b5664a;
+  --color-line-hairline: #e3e1db;
+  --color-surface-tint: #f1efe9;
+  --color-success: #5b7a5e;
+  --color-danger: #a6453a;
+
+  --font-display: var(--font-fraunces), "Fraunces", serif;
+  --font-body: var(--font-inter), "Inter", sans-serif;
+}
+
+html,
+body {
+  background: var(--color-bg-base);
+  color: var(--color-ink-primary);
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--color-accent-clay);
+  color: var(--color-bg-base);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+}
+
+.underline-grow {
+  position: relative;
+  display: inline-block;
+}
+.underline-grow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 0%;
+  background: var(--color-accent-clay);
+  transition: width 0.3s ease;
+}
+.underline-grow:hover::after {
+  width: 100%;
+}
