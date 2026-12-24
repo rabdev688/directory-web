@@ -1,4 +1,15 @@
-import type { Enquiry, Profile, ServiceType, User } from "./types";
+import {
+  SERVICES_BY_CATEGORY,
+  type AppNotification,
+  type AuditLog,
+  type EmailTemplate,
+  type Enquiry,
+  type Favourite,
+  type PricePackage,
+  type Profile,
+  type ServiceType,
+  type User,
+} from "./types";
 
 interface Seed {
   id: string;
@@ -10,7 +21,7 @@ interface Seed {
   speciesCovered: string[];
   amenities: string[];
   licenses: Profile["licenses"];
-  serviceTypes: ServiceType[];
+  serviceTypes: string[];
   city: string;
   region: string;
   rating: number;
@@ -22,6 +33,29 @@ interface Seed {
   rejectionReason?: string;
   reviewerNotes?: string;
   createdAt: string;
+  contactPerson?: string;
+  email?: string;
+  openingHours?: string;
+  servicesOffered?: string[];
+  startingPrice?: number;
+  priceUnit?: string;
+  packages?: PricePackage[];
+  providerType?: string;
+  breedsServed?: string;
+  ageGroups?: string[];
+  specialCare?: string[];
+  emergencyAvailable?: boolean;
+  appointmentRequired?: boolean;
+  homeVisits?: boolean;
+  boardingCapacity?: number;
+  daycareCapacity?: number;
+  transportOptions?: string[];
+  vaccinationRequirements?: string;
+  dropOffPickup?: string;
+  gallery?: string[];
+  introVideoUrl?: string;
+  isRescue?: boolean;
+  featured?: boolean;
 }
 
 const seeds: Seed[] = [
@@ -557,46 +591,724 @@ const seeds: Seed[] = [
     status: "changes_requested",
     reviewerNotes:
       "Your groomer certification on file expired last year — please upload a current certificate so we can verify it before publishing your profile.",
-    createdAt: "2025-12-09T12:00:00.000Z",
+    createdAt: "2026-12-09T12:00:00.000Z",
+  },
+  // 27: pet photography
+  {
+    id: "p27",
+    name: "Paws & Polaroid Pet Photography",
+    tagline: "Relaxed, treat-powered portrait sessions for pets and their people.",
+    bio: "Tessa shoots every session at the pet's pace, with a pocket full of high-value treats and zero expectation that your dog will sit still for a pose. Most sessions happen outdoors at golden hour or in the home where nervous cats feel safest. Adoption-day shoots for local rescues are her favourite work, and she keeps a sliding-scale community day once a month. Prints arrive hand-finished with a small paw-print watermark in the corner.",
+    avatarUrl: "https://i.pravatar.cc/300?img=8",
+    heroImageUrl: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1400&q=80",
+    speciesCovered: ["Dogs", "Cats", "Small Mammals"],
+    amenities: ["Home Visits", "On-site Parking"],
+    licenses: [{ name: "Certified Professional Photographer", issuer: "Professional Photographers of America", year: 2019 }],
+    serviceTypes: ["Photography"],
+    city: "Asheville",
+    region: "NC",
+    rating: 4.9,
+    reviewCount: 58,
+    yearsInPractice: 6,
+    teamSize: 1,
+    status: "published",
+    createdAt: "2025-09-02T09:00:00.000Z",
+    contactPerson: "Tessa Marlowe",
+    servicesOffered: ["Mini sessions", "Adoption-day photos", "Senior pet portraits", "Studio & outdoor shoots"],
+    startingPrice: 140,
+    priceUnit: "per session",
+    packages: [
+      { name: "Mini session", price: 140, note: "20 minutes, 8 edited images and one 5x7 print." },
+      { name: "Full session", price: 320, note: "60 minutes, full gallery of 30+ images and two prints." },
+    ],
+    featured: true,
+  },
+  // 28: pet transport
+  {
+    id: "p28",
+    name: "Cozy Critter Pet Taxi & Transport",
+    tagline: "Calm, climate-controlled rides to the vet, the groomer or a new home.",
+    bio: "Cozy Critter runs a small fleet of crash-tested crates in climate-controlled vans, built for pets who get car-sick or anxious on a standard back seat. Marcus started the service after years as a vet-tech, and every driver holds pet first-aid certification before taking a solo run. They handle routine vet runs, airport pickups and longer relocation drives, with a photo check-in at pickup and drop-off. Cats stay in covered carriers the whole trip, with the cover left on until they are safely indoors.",
+    avatarUrl: "https://i.pravatar.cc/300?img=12",
+    heroImageUrl: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=1400&q=80",
+    speciesCovered: ["Dogs", "Cats", "Small Mammals", "Exotics"],
+    amenities: ["Pickup/Drop-off", "Climate-Controlled Suites"],
+    licenses: [
+      { name: "USDA Registered Animal Transporter", issuer: "USDA APHIS", year: 2020 },
+      { name: "Pet First Aid Certified", issuer: "American Red Cross", year: 2022 },
+    ],
+    serviceTypes: ["Transport"],
+    city: "Boulder",
+    region: "CO",
+    rating: 4.8,
+    reviewCount: 64,
+    yearsInPractice: 5,
+    teamSize: 3,
+    status: "published",
+    createdAt: "2025-10-11T09:00:00.000Z",
+    contactPerson: "Marcus Bell",
+    servicesOffered: ["Vet-run transport", "Airport pickup", "Long-distance relocation", "Flight nanny"],
+    startingPrice: 35,
+    priceUnit: "per trip",
+    transportOptions: ["Pet taxi", "Flight nanny", "Long-distance relocation"],
+    appointmentRequired: true,
+    packages: [
+      { name: "Local vet run", price: 35, note: "One-way trip within 20 miles, crate provided." },
+      { name: "Flight nanny day", price: 420, note: "In-cabin escort, airport check-in and arrival handover." },
+    ],
+  },
+  // 29: supplies & stores
+  {
+    id: "p29",
+    name: "The Well-Stocked Bowl",
+    tagline: "A neighbourhood pet shop with a nutrition-led food aisle and staff who learn your pet's name.",
+    bio: "The Well-Stocked Bowl is a small independent shop that treats its food aisle like a library — every staff member can explain the difference between the brands on the shelf, and they will happily special-order anything they don't stock. Hannah opened the store after ten years in veterinary retail, and the shop still runs a free harness-fitting clinic on Saturday mornings. The back corner has a quiet sample counter for nervous dogs to try new treats before you buy. They don't sell live animals, full stop.",
+    avatarUrl: "https://i.pravatar.cc/300?img=16",
+    heroImageUrl: "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=1400&q=80",
+    speciesCovered: ["Dogs", "Cats", "Birds", "Small Mammals"],
+    amenities: ["On-site Parking"],
+    licenses: [{ name: "Pet Nutrition Retailer Certificate", issuer: "Pet Food Institute", year: 2021 }],
+    serviceTypes: ["Supplies & Stores"],
+    city: "Portland",
+    region: "OR",
+    rating: 4.7,
+    reviewCount: 143,
+    yearsInPractice: 8,
+    teamSize: 5,
+    status: "published",
+    createdAt: "2025-08-19T09:00:00.000Z",
+    contactPerson: "Hannah Okafor",
+    servicesOffered: ["Food & treat sourcing", "Harness & coat fittings", "Special-order items", "Nutrition aisle"],
+    startingPrice: 12,
+    priceUnit: "average item",
+    appointmentRequired: false,
+    packages: [
+      { name: "Harness fitting clinic", price: 0, note: "Free walk-in fitting every Saturday, 9am–12pm." },
+      { name: "Starter pantry bundle", price: 48, note: "Two weeks of food, treats and a measured scoop." },
+    ],
+  },
+  // 30: walking & sitting
+  {
+    id: "p30",
+    name: "Second Leash Dog Walking Co.",
+    tagline: "GPS-tracked group walks and midday drop-ins from insured, background-checked walkers.",
+    bio: "Second Leash matches every dog with a walker who fits its pace, so a slow senior isn't stuck in a route built for a border collie. Group walks stay capped at four dogs, and every route is tracked with a time-stamped map and a photo you get before the walker leaves. Midday drop-ins cover feeding, medication and a quick garden break for puppies or dogs recovering from surgery. All walkers are employees, not gig contractors, and hold pet first-aid certification.",
+    avatarUrl: "https://i.pravatar.cc/300?img=32",
+    heroImageUrl: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=1400&q=80",
+    speciesCovered: ["Dogs", "Cats"],
+    amenities: ["Home Visits", "Pickup/Drop-off"],
+    licenses: [
+      { name: "Pet Sitters International Member", issuer: "PSI", year: 2021 },
+      { name: "Pet First Aid Certified", issuer: "American Red Cross", year: 2023 },
+    ],
+    serviceTypes: ["Walking & Sitting"],
+    city: "Jersey City",
+    region: "NJ",
+    rating: 4.9,
+    reviewCount: 176,
+    yearsInPractice: 6,
+    teamSize: 7,
+    status: "published",
+    createdAt: "2025-09-22T09:00:00.000Z",
+    contactPerson: "Desmond Carter",
+    servicesOffered: ["Daily dog walks", "Group walks", "Drop-in visits", "Medication visits"],
+    startingPrice: 22,
+    priceUnit: "per walk",
+    specialCare: ["Medication administration", "Senior mobility support", "Post-surgery care"],
+    packages: [
+      { name: "Solo walk", price: 22, note: "30 minutes, one-on-one, GPS map and photo report." },
+      { name: "Weekly walk pack", price: 95, note: "Five 30-minute walks, booked on a regular weekday slot." },
+    ],
+    featured: true,
+  },
+  // 31: adoption & rescue (extra review)
+  {
+    id: "p31",
+    name: "Willowbrook Rescue & Adoption Centre",
+    tagline: "Foster-based rescue matching calm, health-checked dogs and cats with the right homes.",
+    bio: "Willowbrook is a volunteer-run rescue that places every animal through a foster home rather than a kennel, so adopters get a real read on how a pet behaves around kids, cats and house guests. All dogs and cats are health-checked, vaccinated and started on a behaviour plan before they are listed, and the team is honest when a match isn't right. Adoption counselling continues for the first three months, with a trainer on call for settling-in questions. The rescue is a registered non-profit and publishes its intake numbers each quarter.",
+    avatarUrl: "https://i.pravatar.cc/300?img=26",
+    heroImageUrl: "https://images.unsplash.com/photo-1518155317743-a8ff43ea6a5f?w=1400&q=80",
+    speciesCovered: ["Dogs", "Cats", "Small Mammals"],
+    amenities: ["Adoption Meet & Greets", "Home Visits"],
+    licenses: [
+      { name: "501(c)(3) Non-profit Registration", issuer: "IRS", year: 2014 },
+      { name: "State Animal Rescue Licence", issuer: "Georgia Department of Agriculture", year: 2022 },
+    ],
+    serviceTypes: ["Adoption & Rescue"],
+    city: "Athens",
+    region: "GA",
+    rating: 4.9,
+    reviewCount: 87,
+    yearsInPractice: 11,
+    teamSize: 14,
+    status: "published",
+    createdAt: "2025-04-30T09:00:00.000Z",
+    contactPerson: "Nia Thompson",
+    servicesOffered: ["Adoption counselling", "Foster network", "Meet-and-greet visits", "Post-adoption support"],
+    startingPrice: 95,
+    priceUnit: "adoption fee",
+    isRescue: true,
+    appointmentRequired: true,
+    ageGroups: ["Puppies & Kittens", "Adults", "Seniors", "Special Needs"],
+    specialCare: ["Anxiety-aware handling", "Post-surgery care"],
+    breedsServed: "Mixed breeds, plus litters of puppies and kittens from partner shelters",
+    packages: [
+      { name: "Dog adoption", price: 95, note: "Includes spay/neuter voucher, microchip and starter food." },
+      { name: "Cat adoption", price: 65, note: "Includes microchip, vaccination record and carrier." },
+    ],
+  },
+  // 32: nutrition
+  {
+    id: "p32",
+    name: "Bright Bowl Veterinary Nutrition",
+    tagline: "Board-certified nutrition plans for weight, allergies and home-cooked diets.",
+    bio: "Dr. Adeyemi is a board-certified veterinary nutritionist who builds recipes that are actually complete and balanced, not just a list of 'good' foods from the internet. Consults start with a full diet history and lab work, so allergy elimination trials and weight plans are based on data rather than guesswork. Home-cooked and raw feeders get a printed recipe with exact gram amounts and batch-cooking instructions. Follow-up video calls are included for the first month to adjust portions as weight changes.",
+    avatarUrl: "https://i.pravatar.cc/300?img=45",
+    heroImageUrl: "https://images.unsplash.com/photo-1583512603806-077998240c7a?w=1400&q=80",
+    speciesCovered: ["Dogs", "Cats"],
+    amenities: ["On-site Parking"],
+    licenses: [
+      { name: "DVM License", issuer: "Tennessee Veterinary Board", year: 2013 },
+      { name: "Diplomate, American College of Veterinary Nutrition", issuer: "ACVN", year: 2018 },
+    ],
+    serviceTypes: ["Nutrition"],
+    city: "Nashville",
+    region: "TN",
+    rating: 5.0,
+    reviewCount: 42,
+    yearsInPractice: 9,
+    teamSize: 2,
+    status: "published",
+    createdAt: "2025-10-03T09:00:00.000Z",
+    contactPerson: "Dr. Simone Adeyemi",
+    servicesOffered: ["Custom diet plans", "Weight-management programs", "Home-cooked diet reviews", "Video consults"],
+    startingPrice: 180,
+    priceUnit: "per consult",
+    appointmentRequired: true,
+    packages: [
+      { name: "Initial diet consult", price: 180, note: "60 minutes, diet history review and a written starter plan." },
+      { name: "Home-cooked recipe plan", price: 260, note: "Balanced recipe, batch guide and one month of video follow-ups." },
+    ],
+  },
+  // 33: breeding (subject to rules)
+  {
+    id: "p33",
+    name: "Cedar Ridge Lagotto",
+    tagline: "Health-tested Lagotto Romagnolo litters raised in a family home, placed by waitlist.",
+    bio: "Cedar Ridge raises one litter every year or two at most, with all breeding dogs health-tested for hip dysplasia, eye conditions and the breed's storage-disease gene before any match is planned. Puppies are born in the living room and move to a puppy room at four weeks with daily handling, crate games and toilet-training routines. Buyers are screened by phone and in person, and puppies only leave after a vet check, first vaccines and a microchip. Greta stays available for the dog's whole life and takes back any dog that can no longer be kept.",
+    avatarUrl: "https://i.pravatar.cc/300?img=50",
+    heroImageUrl: "https://images.unsplash.com/photo-1601979031925-424e53b6caaa?w=1400&q=80",
+    speciesCovered: ["Dogs"],
+    amenities: ["Outdoor Play Area", "Vet on Site"],
+    licenses: [
+      { name: "State Breeding Licence", issuer: "Iowa Department of Agriculture", year: 2021 },
+      { name: "OFA Health Testing Member", issuer: "Orthopedic Foundation for Animals", year: 2019 },
+    ],
+    serviceTypes: ["Breeding"],
+    city: "Ames",
+    region: "IA",
+    rating: 4.8,
+    reviewCount: 23,
+    yearsInPractice: 9,
+    teamSize: 1,
+    status: "published",
+    createdAt: "2025-07-04T09:00:00.000Z",
+    contactPerson: "Greta Lindqvist",
+    servicesOffered: ["Health-tested litters", "Buyer screening", "Puppy socialisation", "Lifetime breeder support"],
+    startingPrice: 2200,
+    priceUnit: "per puppy",
+    appointmentRequired: true,
+    breedsServed: "Lagotto Romagnolo",
+    ageGroups: ["Puppies & Kittens"],
+    specialCare: ["Anxiety-aware handling"],
+    vaccinationRequirements: "Puppies leave with age-appropriate vaccinations and a vet health certificate.",
+    packages: [
+      { name: "Pet companion puppy", price: 2200, note: "Pet-contract puppy with health record, microchip and starter pack." },
+      { name: "Waitlist deposit", price: 300, note: "Refundable if no suitable puppy is available from the current litter." },
+    ],
+  },
+  // 34: pet-friendly venue
+  {
+    id: "p34",
+    name: "The Wagging Table Pet-Friendly Café",
+    tagline: "A sunny café with a shaded pet patio, dog menu and a slow weekday off-leash hour.",
+    bio: "The Wagging Table is a neighbourhood café built around a wide, shaded patio where dogs are welcome at every table, with water bowls and a small but proper dog menu of plain chicken, mashed pumpkin and frozen yoghurt treats. Weekday mornings at ten they close the side yard for a supervised off-leash hour with a staff member keeping an eye on the group. Inside, the café keeps a small dog-free seating area for guests who prefer a quiet cup. Cats are welcome on the patio in carriers or on a short lead.",
+    avatarUrl: "https://i.pravatar.cc/300?img=54",
+    heroImageUrl: "https://images.unsplash.com/photo-1545249390-6bdfa286032f?w=1400&q=80",
+    speciesCovered: ["Dogs", "Cats"],
+    amenities: ["Outdoor Play Area", "On-site Parking"],
+    licenses: [
+      { name: "Food Service Permit", issuer: "City of Charleston", year: 2018 },
+      { name: "Dog-Friendly Venue Certification", issuer: "Charleston Animal Society", year: 2021 },
+    ],
+    serviceTypes: ["Pet-Friendly Venues"],
+    city: "Charleston",
+    region: "SC",
+    rating: 4.8,
+    reviewCount: 201,
+    yearsInPractice: 7,
+    teamSize: 11,
+    status: "published",
+    createdAt: "2025-06-25T09:00:00.000Z",
+    contactPerson: "Elena Marsh",
+    servicesOffered: ["Shaded pet patio", "Dog menu & water bowls", "Off-leash hours", "Pet-friendly events"],
+    startingPrice: 6,
+    priceUnit: "average visit",
+    appointmentRequired: false,
+    packages: [
+      { name: "Pup cup", price: 4, note: "Frozen yoghurt with a dog biscuit, made for patio dogs." },
+      { name: "Patio pup plate", price: 9, note: "Plain shredded chicken and pumpkin, served with water." },
+    ],
+    featured: true,
   },
 ];
 
-export const seedProfiles: Profile[] = seeds.map((s) => ({
-  id: s.id,
-  slug: `${s.name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}-${s.id}`,
-  ownerId: s.ownerId ?? `owner-${s.id}`,
-  status: s.status,
-  name: s.name,
-  tagline: s.tagline,
-  bio: s.bio,
-  avatarUrl: s.avatarUrl,
-  heroImageUrl: s.heroImageUrl,
-  speciesCovered: s.speciesCovered,
-  amenities: s.amenities,
-  licenses: s.licenses,
-  serviceTypes: s.serviceTypes,
-  location: { city: s.city, region: s.region },
-  rating: s.rating,
-  reviewCount: s.reviewCount,
-  yearsInPractice: s.yearsInPractice,
-  teamSize: s.teamSize,
-  rejectionReason: s.rejectionReason,
-  reviewerNotes: s.reviewerNotes,
-  createdAt: s.createdAt,
-  updatedAt: s.createdAt,
-}));
+const LEGACY_MAP: Record<string, ServiceType> = {
+  Veterinary: "Veterinary",
+  Grooming: "Grooming & Spa",
+  Boarding: "Boarding & Daycare",
+  Daycare: "Boarding & Daycare",
+  Training: "Training & Behaviour",
+  "Pet Sitting": "Walking & Sitting",
+};
+
+const U = (id: string) => `https://images.unsplash.com/${id}?w=1400&q=80`;
+
+const PHOTO_POOL: Record<ServiceType, string[]> = {
+  Veterinary: [U("photo-1629909613654-28e377c37b09"), U("photo-1628009368231-7bb7cfcb0def"), U("photo-1629909615184-74f495363b67")],
+  "Grooming & Spa": [U("photo-1516734212186-a967f81ad0d7"), U("photo-1598133894008-61f7fdb8cc3a"), U("photo-1596492784531-6e6eb5ea9993")],
+  "Boarding & Daycare": [U("photo-1591946614720-90a587da4a36"), U("photo-1558929996-da64ba858215"), U("photo-1591160690555-5debfba289f0")],
+  "Training & Behaviour": [U("photo-1507146426996-ef05306b995a"), U("photo-1548199973-03cce0bbc87b"), U("photo-1558929996-da64ba858215")],
+  "Walking & Sitting": [U("photo-1583337130417-3346a1be7dee"), U("photo-1518791841217-8f162f1e1131"), U("photo-1591871937573-74dbba515c4c")],
+  Photography: [U("photo-1548199973-03cce0bbc87b"), U("photo-1601979031925-424e53b6caaa"), U("photo-1507146426996-ef05306b995a")],
+  Transport: [U("photo-1583511655857-d19b40a7a54e"), U("photo-1583337130417-3346a1be7dee"), U("photo-1601758228041-f3b2795255f1")],
+  "Supplies & Stores": [U("photo-1601758228041-f3b2795255f1"), U("photo-1583512603806-077998240c7a"), U("photo-1545249390-6bdfa286032f")],
+  "Adoption & Rescue": [U("photo-1548199973-03cce0bbc87b"), U("photo-1518155317743-a8ff43ea6a5f"), U("photo-1545249390-6bdfa286032f")],
+  Nutrition: [U("photo-1583512603806-077998240c7a"), U("photo-1583511655857-d19b40a7a54e"), U("photo-1629909613654-28e377c37b09")],
+  Breeding: [U("photo-1601979031925-424e53b6caaa"), U("photo-1554342872-034a06541bad"), U("photo-1591946614720-90a587da4a36")],
+  "Pet-Friendly Venues": [U("photo-1601758228041-f3b2795255f1"), U("photo-1545249390-6bdfa286032f"), U("photo-1516734212186-a967f81ad0d7")],
+};
+
+interface CategoryDefaults {
+  openingHours: string;
+  price: number;
+  unit: string;
+  appointmentRequired: boolean;
+  homeVisits: boolean;
+  packages: PricePackage[];
+}
+
+const CATEGORY_DEFAULTS: Record<ServiceType, CategoryDefaults> = {
+  Veterinary: {
+    openingHours: "Mon–Fri 8:00am–6:00pm · Sat 9:00am–2:00pm",
+    price: 65,
+    unit: "per exam",
+    appointmentRequired: true,
+    homeVisits: false,
+    packages: [
+      { name: "New patient exam", price: 65, note: "30-minute visit with a full nose-to-tail check." },
+      { name: "Annual wellness plan", price: 240, note: "Two exams, core vaccines and a bloodwork panel." },
+    ],
+  },
+  "Grooming & Spa": {
+    openingHours: "Tue–Sat 8:30am–5:30pm",
+    price: 55,
+    unit: "per groom",
+    appointmentRequired: true,
+    homeVisits: false,
+    packages: [
+      { name: "Bath & tidy", price: 55, note: "Wash, blow-dry, nail trim and a tidy-up around the face and paws." },
+      { name: "Full groom", price: 95, note: "Breed-standard cut, bath, de-shedding and ear clean." },
+    ],
+  },
+  "Boarding & Daycare": {
+    openingHours: "Mon–Sun 7:00am–7:00pm · pickup by 6:30pm",
+    price: 38,
+    unit: "per day",
+    appointmentRequired: true,
+    homeVisits: false,
+    packages: [
+      { name: "Daycare day", price: 38, note: "Full day of supervised play with rest breaks and a daily report." },
+      { name: "Overnight stay", price: 62, note: "Overnight boarding with two play sessions and a photo update." },
+    ],
+  },
+  "Training & Behaviour": {
+    openingHours: "Mon–Sat 9:00am–7:00pm · by appointment",
+    price: 95,
+    unit: "per session",
+    appointmentRequired: true,
+    homeVisits: false,
+    packages: [
+      { name: "One-to-one session", price: 95, note: "60 minutes with a certified trainer, in studio or in your home." },
+      { name: "Six-session package", price: 510, note: "Six weekly sessions with a written training plan." },
+    ],
+  },
+  "Walking & Sitting": {
+    openingHours: "Daily 6:30am–9:00pm · visits by booking",
+    price: 26,
+    unit: "per visit",
+    appointmentRequired: true,
+    homeVisits: true,
+    packages: [
+      { name: "Drop-in visit", price: 26, note: "30 minutes of feeding, play and a photo update." },
+      { name: "Overnight sitting", price: 110, note: "An insured sitter stays in your home overnight." },
+    ],
+  },
+  Photography: {
+    openingHours: "Thu–Mon 9:00am–5:00pm · sessions by booking",
+    price: 140,
+    unit: "per session",
+    appointmentRequired: true,
+    homeVisits: true,
+    packages: [
+      { name: "Mini session", price: 140, note: "20 minutes, 8 edited images and one 5x7 print." },
+      { name: "Full session", price: 320, note: "60 minutes, 30+ edited images and two prints." },
+    ],
+  },
+  Transport: {
+    openingHours: "Mon–Sat 6:00am–10:00pm · urgent runs by arrangement",
+    price: 35,
+    unit: "per trip",
+    appointmentRequired: true,
+    homeVisits: true,
+    packages: [
+      { name: "Local trip", price: 35, note: "One-way ride within 20 miles, crate provided." },
+      { name: "Round trip", price: 60, note: "Return trip with a photo check-in at drop-off and pickup." },
+    ],
+  },
+  "Supplies & Stores": {
+    openingHours: "Mon–Sat 9:00am–7:00pm · Sun 10:00am–4:00pm",
+    price: 12,
+    unit: "average item",
+    appointmentRequired: false,
+    homeVisits: false,
+    packages: [
+      { name: "Starter pantry bundle", price: 48, note: "Two weeks of food, treats and a measured scoop." },
+      { name: "Special order", price: 0, note: "Free ordering on any item we do not keep on the shelf." },
+    ],
+  },
+  "Adoption & Rescue": {
+    openingHours: "Wed–Sun 11:00am–4:00pm · visits by appointment",
+    price: 95,
+    unit: "adoption fee",
+    appointmentRequired: true,
+    homeVisits: true,
+    packages: [
+      { name: "Dog adoption", price: 95, note: "Includes spay/neuter voucher, microchip and starter food." },
+      { name: "Cat adoption", price: 65, note: "Includes microchip, vaccination record and carrier." },
+    ],
+  },
+  Nutrition: {
+    openingHours: "Mon–Fri 9:00am–5:00pm · video consults available",
+    price: 120,
+    unit: "per consult",
+    appointmentRequired: true,
+    homeVisits: false,
+    packages: [
+      { name: "Initial diet consult", price: 170, note: "60 minutes, diet history review and a written starter plan." },
+      { name: "Follow-up review", price: 80, note: "30-minute check-in and portion adjustment." },
+    ],
+  },
+  Breeding: {
+    openingHours: "Visits by appointment only",
+    price: 1800,
+    unit: "per puppy",
+    appointmentRequired: true,
+    homeVisits: false,
+    packages: [
+      { name: "Pet companion puppy", price: 1800, note: "Pet-contract puppy with health record, microchip and starter pack." },
+      { name: "Waitlist deposit", price: 250, note: "Refundable if no suitable puppy is available from the current litter." },
+    ],
+  },
+  "Pet-Friendly Venues": {
+    openingHours: "Daily 8:00am–8:00pm",
+    price: 6,
+    unit: "average visit",
+    appointmentRequired: false,
+    homeVisits: false,
+    packages: [
+      { name: "Pup cup", price: 4, note: "Frozen yoghurt with a dog biscuit, made for patio dogs." },
+      { name: "Patio pup plate", price: 9, note: "Plain shredded chicken and pumpkin, served with water." },
+    ],
+  },
+};
+
+const STREETS = [
+  "Maple Grove Rd",
+  "Willow Lane",
+  "Cedar Court",
+  "Birchwood Ave",
+  "Larkspur St",
+  "Harbor View Dr",
+  "Meadowbrook Way",
+  "Sunnyside Blvd",
+  "Oakridge Pkwy",
+  "Fern Hollow Rd",
+  "Juniper Terrace",
+  "Bramble Court",
+];
+
+const OVERRIDES: Record<string, Partial<Seed>> = {
+  p01: { contactPerson: "Dr. Hannah Reyes", featured: true, boardingCapacity: undefined },
+  p02: { contactPerson: "Luna Martinez" },
+  p03: { contactPerson: "Caleb Nguyen", featured: true, boardingCapacity: 24, daycareCapacity: 18, vaccinationRequirements: "Current rabies, DHPP and bordetella vaccines required for all stays.", dropOffPickup: "Drop-off 7–10am, pickup 4–6:30pm. Late pickup by arrangement." },
+  p04: { contactPerson: "Dr. Priya Chandra" },
+  p05: { contactPerson: "Morgan Ellis", featured: true },
+  p06: { contactPerson: "Tasha Brooks" },
+  p07: { contactPerson: "Dr. Owen Marsh" },
+  p08: { contactPerson: "Bianca Rossi", featured: true },
+  p09: { contactPerson: "Jake Halvorsen", boardingCapacity: 16, vaccinationRequirements: "Rabies and bordetella vaccines required; dogs must pass a temperament meet." },
+  p10: { contactPerson: "Kendra Price", daycareCapacity: 14, vaccinationRequirements: "Puppies must be up to date on age-appropriate vaccines." },
+  p11: { contactPerson: "Dr. Marcus Olin", homeVisits: true },
+  p12: { contactPerson: "Camille Duval" },
+  p13: { contactPerson: "Sora Takahashi", boardingCapacity: 12 },
+  p14: { contactPerson: "Derrick Shaw" },
+  p15: { contactPerson: "Ellie Palmer" },
+  p16: { contactPerson: "Dr. Elena Vasquez" },
+  p17: { contactPerson: "Miles Brennan", featured: true, daycareCapacity: 20 },
+  p18: { contactPerson: "Dr. Ruth Callahan" },
+  p19: { contactPerson: "Nadia Haddad" },
+  p20: { contactPerson: "Colin Mercer" },
+  p21: { contactPerson: "Ingrid Solberg" },
+  p22: { contactPerson: "Dr. Aaron Pike", emergencyAvailable: true },
+  p23: { contactPerson: "Simone Landry", boardingCapacity: 14, vaccinationRequirements: "Current FVRCP and rabies vaccines required for all cat stays." },
+  p24: { contactPerson: "Dr. Peter Ogawa" },
+  p25: { contactPerson: "Dana Whitmore", email: "hello@happytailsdaycare.com", daycareCapacity: 4 },
+  p26: { contactPerson: "Marisol Vega" },
+};
+
+function shortName(name: string) {
+  const word = name
+    .toLowerCase()
+    .replace(/[^a-z0-9 ]/g, "")
+    .split(" ")
+    .find((w) => w.length > 2);
+  return word ?? "petcare";
+}
+
+export const seedProfiles: Profile[] = seeds.map((raw, idx) => {
+  const s = { ...raw, ...(OVERRIDES[raw.id] ?? {}) };
+  const categories: ServiceType[] = Array.from(new Set(s.serviceTypes.map((t) => LEGACY_MAP[t] ?? (t as ServiceType))));
+  const primary = categories[0];
+  const d = CATEGORY_DEFAULTS[primary];
+  const teamSize = s.teamSize;
+  const hook = shortName(s.name);
+  const gallery = s.gallery ?? [s.heroImageUrl, ...PHOTO_POOL[primary].filter((u) => u !== s.heroImageUrl)].slice(0, 3);
+  const area = 200 + ((idx * 47 + 11) % 700);
+  const phone = `(${area}) ${200 + ((idx * 83 + 17) % 700)}-${1000 + ((idx * 131 + 29) % 8999)}`;
+  const homeVisits = s.homeVisits ?? d.homeVisits;
+  const pickup = s.amenities.includes("Pickup/Drop-off");
+  return {
+    id: s.id,
+    slug: `${s.name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}-${s.id}`,
+    ownerId: s.ownerId ?? `owner-${s.id}`,
+    status: s.status,
+    name: s.name,
+    tagline: s.tagline,
+    bio: s.bio,
+    avatarUrl: s.avatarUrl,
+    heroImageUrl: s.heroImageUrl,
+    providerType: s.providerType ?? (teamSize <= 1 ? "Solo provider" : teamSize <= 6 ? "Small team" : "Multi-staff facility"),
+    contactPerson: s.contactPerson ?? s.name,
+    email: s.email ?? `hello@${hook}pets.com`,
+    phone,
+    address: `${100 + ((idx * 53) % 880)} ${STREETS[idx % STREETS.length]}, ${s.city}, ${s.region}`,
+    location: { city: s.city, region: s.region },
+    serviceAreas: [s.city, `Greater ${s.city} area`],
+    openingHours: s.openingHours ?? d.openingHours,
+    website: `https://www.${hook}pets.com`,
+    instagram: `@${hook}pets`,
+    speciesCovered: s.speciesCovered,
+    breedsServed: s.breedsServed,
+    ageGroups: s.ageGroups ?? ["Puppies & Kittens", "Adults", "Seniors"],
+    specialCare: s.specialCare ?? ["Anxiety-aware handling"],
+    emergencyAvailable: s.emergencyAvailable ?? false,
+    serviceTypes: categories,
+    servicesOffered: s.servicesOffered ?? SERVICES_BY_CATEGORY[primary].slice(0, 3),
+    amenities: s.amenities,
+    appointmentRequired: s.appointmentRequired ?? d.appointmentRequired,
+    homeVisits,
+    boardingCapacity: s.boardingCapacity,
+    daycareCapacity: s.daycareCapacity,
+    transportOptions: s.transportOptions ?? (pickup ? ["Pickup & drop-off"] : homeVisits ? ["Home visits"] : []),
+    vaccinationRequirements: s.vaccinationRequirements,
+    dropOffPickup: s.dropOffPickup,
+    licenses: s.licenses,
+    pricing: {
+      startingPrice: s.startingPrice ?? d.price,
+      unit: s.priceUnit ?? d.unit,
+      packages: s.packages ?? d.packages,
+    },
+    introVideoUrl: s.introVideoUrl,
+    gallery,
+    isRescue: s.isRescue ?? false,
+    featured: s.featured ?? false,
+    rating: s.rating,
+    reviewCount: s.reviewCount,
+    yearsInPractice: s.yearsInPractice,
+    teamSize,
+    rejectionReason: s.rejectionReason,
+    reviewerNotes: s.reviewerNotes,
+    createdAt: s.createdAt,
+    updatedAt: s.createdAt,
+  };
+});
 
 export const seedUsers: User[] = [
-  { id: "user-visitor", role: "visitor", name: "Guest", email: "guest@petconnect.app" },
-  { id: "user-customer-1", role: "customer", name: "Jamie Alcott", email: "jamie.alcott@gmail.com" },
+  { id: "user-visitor", role: "visitor", name: "Guest", email: "guest@petconnect.app", status: "active" },
+  {
+    id: "user-customer-1",
+    role: "customer",
+    name: "Jamie Alcott",
+    email: "jamie.alcott@gmail.com",
+    phone: "(614) 555-0148",
+    status: "active",
+    communicationPrefs: { emailUpdates: true, providerReplies: true },
+    createdAt: "2026-11-02T09:00:00.000Z",
+  },
   {
     id: "user-provider-1",
     role: "provider",
     name: "Happy Tails Home Daycare",
     email: "hello@happytailsdaycare.com",
+    phone: "(775) 555-0192",
+    status: "active",
     profileId: "p25",
+    communicationPrefs: { emailUpdates: true, providerReplies: true },
+    createdAt: "2026-12-01T09:00:00.000Z",
   },
-  { id: "user-admin-1", role: "admin", name: "PetConnect Care Team", email: "reviews@petconnect.app" },
+  {
+    id: "user-provider-2",
+    role: "provider",
+    name: "Second Leash Dog Walking Co.",
+    email: "hello@secondpets.com",
+    phone: "(201) 555-0164",
+    status: "active",
+    profileId: "p30",
+    communicationPrefs: { emailUpdates: true, providerReplies: true },
+    createdAt: "2026-09-22T09:00:00.000Z",
+  },
+  {
+    id: "user-admin-1",
+    role: "admin",
+    name: "PetConnect Care Team",
+    email: "reviews@petconnect.app",
+    status: "active",
+    createdAt: "2026-01-05T09:00:00.000Z",
+  },
+];
+
+export const seedNotifications: AppNotification[] = [
+  {
+    id: "notif-01",
+    audience: "admin",
+    event: "profile.submitted",
+    title: "New profile to review",
+    body: "Happy Tails Home Daycare submitted a profile for review.",
+    read: false,
+    dedupeKey: "admin.profile.submitted:p25",
+    createdAt: "2026-12-18T12:05:00.000Z",
+  },
+  {
+    id: "notif-02",
+    audience: "provider",
+    userId: "user-provider-1",
+    event: "profile.submitted",
+    title: "We've got your profile!",
+    body: "Happy Tails Home Daycare is in the review queue. Our care team usually replies within two working days.",
+    read: false,
+    dedupeKey: "provider.profile.submitted:p25",
+    createdAt: "2026-12-18T12:05:00.000Z",
+  },
+  {
+    id: "notif-03",
+    audience: "customer",
+    userId: "user-customer-1",
+    event: "enquiry.ack",
+    title: "Your message is on its way!",
+    body: "We sent your enquiry about Pepper to The Tidy Tail Grooming Studio. Most providers reply within a day.",
+    read: true,
+    dedupeKey: "customer.enquiry.ack:enq-10",
+    createdAt: "2026-12-18T10:10:00.000Z",
+  },
+  {
+    id: "notif-04",
+    audience: "provider",
+    userId: "user-provider-2",
+    event: "enquiry.new",
+    title: "New enquiry from Alicia Moreno",
+    body: "Rocco needs a midday group walk. Our care team shares your contact details when you are ready to reply.",
+    read: false,
+    dedupeKey: "provider.enquiry.new:enq-09",
+    createdAt: "2026-12-21T09:35:00.000Z",
+  },
+];
+
+export const seedTemplates: EmailTemplate[] = [
+  {
+    id: "tpl-enquiry-ack",
+    name: "Enquiry acknowledgement (customer)",
+    event: "enquiry.ack",
+    subject: "We've passed your message to {{provider}}",
+    body: "Hi {{customer}},\n\nYour enquiry about {{pet}} has been sent to {{provider}}. Most providers reply within a day.\n\nYou can track the status in your account.\n\nThe PetConnect Care Team",
+    enabled: true,
+  },
+  {
+    id: "tpl-profile-submitted",
+    name: "Profile submitted (provider)",
+    event: "profile.submitted",
+    subject: "Your profile is with our care team",
+    body: "Hi {{provider}},\n\nThanks for submitting your profile. Our care team reviews every listing within two working days, and we'll let you know as soon as there's news.\n\nThe PetConnect Care Team",
+    enabled: true,
+  },
+  {
+    id: "tpl-profile-decision",
+    name: "Profile review decision (provider)",
+    event: "profile.decision",
+    subject: "A quick update on {{provider}}",
+    body: "Hi {{provider}},\n\nThere's an update on your PetConnect profile. Sign in to your dashboard to read the reviewer notes.\n\nThe PetConnect Care Team",
+    enabled: true,
+  },
+  {
+    id: "tpl-enquiry-staff",
+    name: "New enquiry alert (staff)",
+    event: "enquiry.staff",
+    subject: "New enquiry for {{provider}}",
+    body: "{{customer}} sent an enquiry about {{pet}} to {{provider}}. Open the admin dashboard to review, assign or share provider contact details.",
+    enabled: true,
+  },
+];
+
+export const seedAuditLogs: AuditLog[] = [
+  {
+    id: "audit-01",
+    actorName: "PetConnect Care Team",
+    actorRole: "admin",
+    action: "Requested changes",
+    targetType: "profile",
+    targetName: "Coastal Paws Grooming",
+    previousStatus: "pending",
+    newStatus: "changes_requested",
+    note: "Groomer certificate on file expired.",
+    createdAt: "2026-12-09T15:20:00.000Z",
+  },
+  {
+    id: "audit-02",
+    actorName: "PetConnect Care Team",
+    actorRole: "admin",
+    action: "Approved profile",
+    targetType: "profile",
+    targetName: "Summit Ridge Dog Boarding",
+    previousStatus: "pending",
+    newStatus: "published",
+    createdAt: "2026-12-02T11:10:00.000Z",
+  },
+];
+
+export const seedFavourites: Favourite[] = [
+  { id: "fav-01", userId: "user-customer-1", profileId: "p08", createdAt: "2026-12-12T10:00:00.000Z" },
+  { id: "fav-02", userId: "user-customer-1", profileId: "p03", createdAt: "2026-12-16T16:30:00.000Z" },
 ];
 
 export const seedEnquiries: Enquiry[] = [
@@ -605,10 +1317,20 @@ export const seedEnquiries: Enquiry[] = [
     profileId: "p01",
     customerName: "Rosa Delgado",
     customerEmail: "rosa.delgado@gmail.com",
+    customerPhone: "(828) 555-0119",
     petName: "Biscuit",
+    petSpecies: "Dogs",
+    petAge: "Adult (3–7 yrs)",
+    serviceRequired: "Wellness exam & dental check",
+    preferredDate: "2026-12-28",
+    location: "Asheville, NC",
     message: "Biscuit is due for his annual wellness exam and a dental check — do you have anything this week?",
     status: "contacted",
-    createdAt: "2025-12-15T09:00:00.000Z",
+    assignedTo: "PetConnect Care Team",
+    internalNotes: "Returning client. Booked for Tuesday morning; contact details shared.",
+    contactShared: true,
+    createdAt: "2026-12-15T09:00:00.000Z",
+    updatedAt: "2026-12-15T13:20:00.000Z",
   },
   {
     id: "enq-02",
@@ -616,9 +1338,16 @@ export const seedEnquiries: Enquiry[] = [
     customerName: "Ken Whitfield",
     customerEmail: "ken.w@outlook.com",
     petName: "Scout",
+    petSpecies: "Dogs",
+    petAge: "Adult (3–7 yrs)",
+    serviceRequired: "Overnight boarding (one week)",
+    preferredDate: "2027-01-12",
+    location: "Eugene, OR",
     message: "Looking at a week-long boarding stay in January for Scout — he's never done cage-free boarding before.",
     status: "new",
-    createdAt: "2025-12-19T14:00:00.000Z",
+    internalNotes: "",
+    contactShared: false,
+    createdAt: "2026-12-19T14:00:00.000Z",
   },
   {
     id: "enq-03",
@@ -626,9 +1355,17 @@ export const seedEnquiries: Enquiry[] = [
     customerName: "Priya Nair",
     customerEmail: "priya.nair@yahoo.com",
     petName: "Max",
+    petSpecies: "Dogs",
+    petAge: "Adult (3–7 yrs)",
+    serviceRequired: "Reactive-dog training cohort",
+    location: "Minneapolis, MN",
     message: "Max has been reactive on leash with other dogs — do you have space in the next reactive-dog cohort?",
     status: "closed",
-    createdAt: "2025-11-28T10:00:00.000Z",
+    assignedTo: "PetConnect Care Team",
+    internalNotes: "Placed in the January cohort. Enquiry closed.",
+    contactShared: true,
+    createdAt: "2026-11-28T10:00:00.000Z",
+    updatedAt: "2026-12-01T09:15:00.000Z",
   },
   {
     id: "enq-04",
@@ -636,9 +1373,15 @@ export const seedEnquiries: Enquiry[] = [
     customerName: "Danielle Fisher",
     customerEmail: "d.fisher@gmail.com",
     petName: "Cooper",
+    petSpecies: "Dogs",
+    petAge: "Young adult",
+    serviceRequired: "Trial daycare day",
+    location: "Omaha, NE",
     message: "Can Cooper start daycare on a trial-day basis before we commit to a weekly schedule?",
     status: "new",
-    createdAt: "2025-12-20T08:00:00.000Z",
+    internalNotes: "",
+    contactShared: false,
+    createdAt: "2026-12-20T08:00:00.000Z",
   },
   {
     id: "enq-05",
@@ -646,9 +1389,17 @@ export const seedEnquiries: Enquiry[] = [
     customerName: "Omar Haddad",
     customerEmail: "omar.haddad@proton.me",
     petName: "Luna",
+    petSpecies: "Cats",
+    petAge: "Senior (8+ yrs)",
+    serviceRequired: "Dermatology referral",
+    location: "Charlotte, NC",
     message: "Luna's had recurring hot spots for months — our regular vet suggested we see a dermatology specialist.",
-    status: "contacted",
-    createdAt: "2025-12-04T11:00:00.000Z",
+    status: "in_review",
+    assignedTo: "PetConnect Care Team",
+    internalNotes: "Waiting on the referral letter from the regular vet before sharing contact details.",
+    contactShared: false,
+    createdAt: "2026-12-04T11:00:00.000Z",
+    updatedAt: "2026-12-05T09:00:00.000Z",
   },
   {
     id: "enq-06",
@@ -656,8 +1407,88 @@ export const seedEnquiries: Enquiry[] = [
     customerName: "Grace Lindholm",
     customerEmail: "grace.lindholm@gmail.com",
     petName: "Tofu",
+    petSpecies: "Cats",
+    petAge: "Adult (3–7 yrs)",
+    serviceRequired: "Cat sitting (daily visits)",
+    preferredDate: "2027-01-18",
+    location: "Burlington, VT",
     message: "We're traveling for a week in January and need daily cat-sitting visits for Tofu.",
     status: "new",
-    createdAt: "2025-12-21T09:30:00.000Z",
+    internalNotes: "",
+    contactShared: false,
+    createdAt: "2026-12-21T09:30:00.000Z",
+  },
+  {
+    id: "enq-07",
+    profileId: "p27",
+    customerName: "Theo Lambert",
+    customerEmail: "theo.lambert@gmail.com",
+    petName: "Mochi",
+    petSpecies: "Dogs",
+    petAge: "Young adult",
+    serviceRequired: "Mini portrait session",
+    preferredDate: "2027-01-09",
+    location: "Asheville, NC",
+    message: "Mochi turns one in January and I'd love a golden-hour mini session with the two of us.",
+    status: "qualified",
+    assignedTo: "PetConnect Care Team",
+    internalNotes: "Date and location confirmed. Deposit paid directly to Tessa.",
+    contactShared: true,
+    createdAt: "2026-12-10T16:00:00.000Z",
+    updatedAt: "2026-12-11T10:30:00.000Z",
+  },
+  {
+    id: "enq-08",
+    profileId: "p29",
+    customerName: "Promo Team",
+    customerEmail: "deals@spam-example.net",
+    petSpecies: "Dogs",
+    petAge: "Not sure yet",
+    serviceRequired: "Wholesale inquiry",
+    location: "N/A",
+    message: "Buy cheap harnesses in bulk from our factory!!",
+    status: "spam",
+    internalNotes: "Bulk wholesale spam. Marked as spam.",
+    contactShared: false,
+    createdAt: "2026-12-17T03:14:00.000Z",
+    updatedAt: "2026-12-17T08:00:00.000Z",
+  },
+  {
+    id: "enq-09",
+    profileId: "p30",
+    customerName: "Alicia Moreno",
+    customerEmail: "alicia.moreno@gmail.com",
+    customerPhone: "(201) 555-0133",
+    petName: "Rocco",
+    petSpecies: "Dogs",
+    petAge: "Young adult",
+    serviceRequired: "Midday group walks",
+    preferredDate: "2027-01-05",
+    location: "Jersey City, NJ",
+    message: "Rocco is a friendly two-year-old boxer mix. I go back to the office in January and need midday walks Tuesday to Thursday.",
+    status: "new",
+    internalNotes: "",
+    contactShared: false,
+    createdAt: "2026-12-21T09:30:00.000Z",
+  },
+  {
+    id: "enq-10",
+    profileId: "p08",
+    customerId: "user-customer-1",
+    customerName: "Jamie Alcott",
+    customerEmail: "jamie.alcott@gmail.com",
+    petName: "Pepper",
+    petSpecies: "Dogs",
+    petAge: "Adult (3–7 yrs)",
+    serviceRequired: "Full groom & de-shedding",
+    preferredDate: "2027-01-08",
+    location: "Columbus, OH",
+    message: "Pepper is a shaggy rescue mix who needs a full groom and a de-shedding session before the winter coat sets in.",
+    status: "contacted",
+    assignedTo: "PetConnect Care Team",
+    internalNotes: "Contact details shared with the studio; awaiting a confirmed slot.",
+    contactShared: true,
+    createdAt: "2026-12-18T10:00:00.000Z",
+    updatedAt: "2026-12-18T11:30:00.000Z",
   },
 ];

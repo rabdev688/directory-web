@@ -23,7 +23,7 @@ export function RoleSwitcher() {
 
   useEffect(() => {
     getUsers().then(setUsers);
-  }, []);
+  }, [open]);
 
   function handleSelect(id: string) {
     setCurrentUserId(id);

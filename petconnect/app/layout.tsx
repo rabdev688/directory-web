@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
-import { Fredoka, Nunito } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Literata, Nunito } from "next/font/google";
 import "./globals.css";
 import { ToastProvider } from "@/components/ui/Toast";
 import { RoleSwitcher } from "@/components/RoleSwitcher";
 
-const fredoka = Fredoka({
-  variable: "--font-fredoka",
+const literata = Literata({
+  variable: "--font-literata",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 const nunito = Nunito({
@@ -17,15 +17,25 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "PetConnect — Find trusted care for your pet",
-  description: "A warm, friendly directory of vets, groomers, boarders, trainers and sitters near you.",
+  title: {
+    default: "PetConnect — Find trusted care for your pet",
+    template: "%s · PetConnect",
+  },
+  description:
+    "A warm, friendly directory of vets, groomers, boarders, trainers, sitters and more — reviewed by our care team.",
   icons: { icon: "/favicon.svg" },
+  manifest: "/manifest.webmanifest",
+  appleWebApp: { capable: true, title: "PetConnect", statusBarStyle: "default" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#fff9f2",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${fredoka.variable} ${nunito.variable} antialiased`}>
+    <html lang="en" className={`${literata.variable} ${nunito.variable}`}>
+      <body className="antialiased">
         <ToastProvider>
           {children}
           <RoleSwitcher />
