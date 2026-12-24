@@ -55,7 +55,7 @@ export function Navbar() {
             </Link>
           ) : null}
           <Link href={user?.role === "provider" ? "/dashboard" : "/register?type=provider"}>
-            <Button size="sm">{user?.role === "provider" ? "My Dashboard" : "List Your Practice"}</Button>
+            <Button size="sm">{user?.role === "provider" ? "My Dashboard" : "Join as a Provider"}</Button>
           </Link>
         </div>
 
@@ -101,7 +101,7 @@ export function Navbar() {
                   </Link>
                 ) : null}
                 <Link href={user?.role === "provider" ? "/dashboard" : "/register?type=provider"} onClick={() => setOpen(false)}>
-                  <Button className="w-full">{user?.role === "provider" ? "My Dashboard" : "List Your Practice"}</Button>
+                  <Button className="w-full">{user?.role === "provider" ? "My Dashboard" : "Join as a Provider"}</Button>
                 </Link>
               </div>
             </div>

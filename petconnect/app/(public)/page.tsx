@@ -530,7 +530,7 @@ export default function LandingPage() {
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link href="/register?type=provider">
                   <Button variant="secondary" size="lg">
-                    List Your Practice
+                    Join as a Provider
                   </Button>
                 </Link>
                 <Link href="/signin" className="inline-flex items-center px-4 py-3 text-sm font-semibold text-white underline-offset-4 hover:underline">

@@ -66,7 +66,7 @@ export default function AboutPage() {
           <p className="mt-1 text-sm text-ink-secondary">Build a profile in a few short steps and send it to our care team.</p>
         </div>
         <Link href="/register?type=provider">
-          <Button>List Your Practice</Button>
+          <Button>Join as a Provider</Button>
         </Link>
       </div>
     </div>
