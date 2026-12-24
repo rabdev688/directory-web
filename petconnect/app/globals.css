@@ -55,6 +55,96 @@ body {
   transform: translateY(-2px);
 }
 
+/* From Uiverse.io by gharsh11032000 - https://uiverse.io/gharsh11032000/red-hound-90
+   MIT License, Copyright (c) gharsh11032000 (Harsh Gupta) */
+.petconnect-category-transition {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    scale 0.85s cubic-bezier(0.42, 0, 1, 1),
+    transform 0.85s cubic-bezier(0.42, 0, 1, 1),
+    box-shadow 0.85s cubic-bezier(0.42, 0, 1, 1),
+    border-color 0.85s cubic-bezier(0.42, 0, 1, 1);
+}
+
+.petconnect-category-transition::before,
+.petconnect-category-transition::after {
+  position: absolute;
+  z-index: 0;
+  width: 10.4rem;
+  height: 10.4rem;
+  border-radius: 50%;
+  background: var(--color-coral-deep);
+  content: "";
+  opacity: 0;
+  transition:
+    scale 0.9s cubic-bezier(0.42, 0, 1, 1),
+    opacity 0.55s cubic-bezier(0.42, 0, 1, 1);
+  pointer-events: none;
+}
+
+.petconnect-category-transition::before {
+  top: -5.2rem;
+  right: -5.2rem;
+}
+
+.petconnect-category-transition::after {
+  bottom: -5.2rem;
+  left: -5.2rem;
+  transition-delay: 0.1s;
+}
+
+.petconnect-category-transition:hover::before,
+.petconnect-category-transition:hover::after {
+  scale: 7;
+  opacity: 1;
+}
+
+.petconnect-category-transition__heading,
+.petconnect-category-transition__description {
+  position: relative;
+  z-index: 1;
+  transition: color 0.65s cubic-bezier(0.42, 0, 1, 1);
+}
+
+.petconnect-category-transition:hover .petconnect-category-transition__heading,
+.petconnect-category-transition:hover .petconnect-category-transition__description {
+  color: #ffffff;
+}
+
+.petconnect-category-transition__icon,
+.petconnect-category-transition__arrow {
+  position: relative;
+  z-index: 1;
+  transition:
+    color 0.65s cubic-bezier(0.42, 0, 1, 1),
+    background-color 0.65s cubic-bezier(0.42, 0, 1, 1),
+    opacity 0.5s cubic-bezier(0.42, 0, 1, 1),
+    transform 0.5s cubic-bezier(0.42, 0, 1, 1);
+}
+
+.petconnect-category-transition:hover .petconnect-category-transition__icon {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.petconnect-category-transition:hover .petconnect-category-transition__arrow {
+  color: #ffffff;
+}
+
+.petconnect-category-transition:hover {
+  z-index: 2;
+  border-color: var(--color-coral-deep);
+  box-shadow:
+    0 6px 13px rgba(0, 0, 0, 0.1),
+    0 24px 24px rgba(0, 0, 0, 0.09),
+    0 55px 33px rgba(0, 0, 0, 0.05),
+    0 97px 39px rgba(0, 0, 0, 0.01),
+    0 152px 43px rgba(0, 0, 0, 0);
+  scale: 1.05;
+}
+
 .pill-btn {
   border-radius: 9999px;
   position: relative;

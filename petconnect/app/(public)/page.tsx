@@ -273,25 +273,25 @@ export default function LandingPage() {
             const Icon = CATEGORY_ICONS[c.name];
             return (
               <BlurFade key={c.slug} delay={(i % 4) * 0.05} className="h-full">
-                <SpotlightCard className="card-soft h-full border border-ink-primary/[0.05] bg-bg-surface">
+                <SpotlightCard className="petconnect-category-transition card-soft h-full border border-ink-primary/[0.05] bg-bg-surface">
                   <Link
                     href={`/directory?service=${encodeURIComponent(c.name)}`}
                     className="group relative z-10 flex h-full flex-col gap-5 p-5"
                   >
                     <span
                       className={cn(
-                        "flex h-12 w-12 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105",
+                        "petconnect-category-transition__icon flex h-12 w-12 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105",
                         TONE_STYLES[c.tone]
                       )}
                     >
                       <Icon className="h-5 w-5" strokeWidth={2} />
                     </span>
                     <div className="mt-auto">
-                      <p className="font-display text-base font-medium leading-snug">{c.name}</p>
-                      <p className="mt-1 flex items-center gap-1 text-xs text-ink-secondary">
+                      <p className="petconnect-category-transition__heading font-display text-base font-medium leading-snug">{c.name}</p>
+                      <p className="petconnect-category-transition__description mt-1 flex items-center gap-1 text-xs text-ink-secondary">
                         {profiles === null ? "…" : `${counts.get(c.name) ?? 0} providers`}
                         <ArrowRight
-                          className="h-3.5 w-3.5 text-coral-deep opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100"
+                          className="petconnect-category-transition__arrow h-3.5 w-3.5 text-coral-deep opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100"
                           aria-hidden="true"
                         />
                       </p>
