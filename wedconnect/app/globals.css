@@ -1,23 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg-base: #fffdfb;
+  --color-bg-base: #fbf8f4;
   --color-bg-surface: #ffffff;
-  --color-ink-primary: #2e2521;
-  --color-ink-secondary: #8c7b72;
+  --color-ink-primary: #1f1a17;
+  --color-ink-secondary: #6b5d54;
   --color-blush-primary: #e8c4c4;
-  --color-blush-tint: #f7ebeb;
-  --color-champagne-accent: #c9a66b;
-  --color-champagne-tint: #f3e9d7;
+  --color-blush-tint: #f3ece3;
+  --color-champagne-accent: #8a3b4a;
+  --color-champagne-accent-hover: #6f2e3a;
+  --color-champagne-tint: #f3ece3;
   --color-sage-muted: #a9b49a;
   --color-sage-tint: #eef1ea;
-  --color-success: #7c9473;
-  --color-success-tint: #e9efe6;
+  --color-success: #3d6b4a;
+  --color-success-tint: #e3efe6;
   --color-danger: #b5786b;
   --color-danger-tint: #f6e9e6;
 
-  --font-serif: "Erode", "Cormorant Garamond", serif;
-  --font-sans: "General Sans", "Lato", sans-serif;
+  --color-border-card: #ede5da;
+  --color-border-input: #dccfc2;
+  --color-divider: #e7ded3;
+  --color-featured-badge: #f3e4e6;
+  --color-callout-bg: #fbf3e6;
+  --color-callout-border: #efdfc6;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", serif;
+  --font-sans: var(--font-manrope), "Manrope", sans-serif;
   --font-script: var(--font-gochi), cursive;
 }
 
@@ -27,7 +35,7 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.7;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .font-display {
@@ -39,7 +47,6 @@ body {
   font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-champagne-accent);
   font-weight: 500;
 }
 
@@ -64,8 +71,9 @@ body {
 
 .card-elegant {
   background: var(--color-bg-surface);
-  border-radius: 16px;
-  box-shadow: 0 8px 32px rgba(46, 37, 33, 0.08);
+  border: 1px solid var(--color-border-card);
+  border-radius: 22px;
+  box-shadow: 0 8px 32px rgba(31, 26, 23, 0.06);
   transition: box-shadow 500ms ease-out, transform 500ms ease-out;
 }
 
@@ -82,7 +90,8 @@ body {
   transition: all 450ms ease-out;
 }
 .btn-pill-outline:hover {
-  background: var(--color-champagne-accent);
+  background: var(--color-champagne-accent-hover);
+  border-color: var(--color-champagne-accent-hover);
   color: white;
 }
 

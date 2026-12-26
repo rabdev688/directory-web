@@ -47,8 +47,8 @@ export function FeaturedWedding() {
   return (
     <section className="mx-auto max-w-[1400px] px-6 py-24">
       <div className="mb-14 text-center">
-        <p className="eyebrow mb-3">A real wedding</p>
-        <h2 className="font-display text-3xl font-medium sm:text-4xl">The Wildflower Barn, hour by hour.</h2>
+        <p className="eyebrow mb-3 text-champagne-accent">A real wedding</p>
+        <h2 className="font-display text-3xl font-normal sm:text-4xl">The Wildflower Barn, hour by hour.</h2>
         <p className="mx-auto mt-3 max-w-md text-sm text-ink-secondary">
           One real WedConnect wedding, from the first morning nerves to the last song.{" "}
           <Link href="/profile/the-wildflower-barn-p01" className="text-champagne-accent underline-offset-2 hover:underline">

@@ -93,7 +93,7 @@ export function RealWeddingsAlbum() {
       {/* Hero */}
       <div className="flex w-[70vw] max-w-[640px] flex-none flex-col gap-6 sm:w-[46vw]">
         <p className="font-script text-2xl text-champagne-accent/80 sm:text-3xl">real weddings</p>
-        <h2 className="font-display text-4xl font-medium leading-[1.1] text-ink-primary sm:text-5xl">
+        <h2 className="font-display text-4xl font-normal leading-[1.1] text-ink-primary sm:text-5xl">
           Real weddings, <span className="italic">worth falling in love with.</span>
         </h2>
         <p className="max-w-[32ch] text-sm leading-relaxed text-ink-secondary">
@@ -151,7 +151,7 @@ export function RealWeddingsAlbum() {
           <Image src={IMAGES.sky} alt="" fill className="object-cover opacity-70" sizes="48vw" />
         </div>
         <div className="relative flex w-[70vw] max-w-[520px] flex-col gap-6 pl-[8vw] pr-[6vw]">
-          <h2 className="font-display text-4xl font-medium leading-[1.1] text-ink-primary sm:text-[2.75rem]">
+          <h2 className="font-display text-4xl font-normal leading-[1.1] text-ink-primary sm:text-[2.75rem]">
             Find the people who&apos;ll make your day unforgettable.
           </h2>
           <Link href="/directory" className="w-fit">

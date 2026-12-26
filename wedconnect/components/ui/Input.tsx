@@ -12,7 +12,7 @@ interface FieldWrapProps {
 export function FieldWrap({ label, htmlFor, error, hint, children }: FieldWrapProps) {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={htmlFor} className="block text-sm font-medium text-ink-primary">
+      <label htmlFor={htmlFor} className="block text-[13px] font-medium text-ink-primary">
         {label}
       </label>
       {children}
@@ -30,8 +30,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(({ className, erro
   <input
     ref={ref}
     className={cn(
-      "w-full rounded-2xl border bg-bg-surface px-4 py-2.5 text-sm text-ink-primary outline-none transition-colors",
-      "border-ink-secondary/20 focus:border-champagne-accent",
+      "h-[46px] w-full rounded-xl border bg-bg-surface px-4 text-sm text-ink-primary outline-none transition-colors",
+      "border-border-input focus:border-champagne-accent",
       error && "border-danger",
       className
     )}
@@ -49,8 +49,8 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(({ classN
     ref={ref}
     rows={4}
     className={cn(
-      "w-full rounded-2xl border bg-bg-surface px-4 py-2.5 text-sm text-ink-primary outline-none transition-colors",
-      "border-ink-secondary/20 focus:border-champagne-accent",
+      "w-full rounded-xl border bg-bg-surface px-4 py-3 text-sm text-ink-primary outline-none transition-colors",
+      "border-border-input focus:border-champagne-accent",
       error && "border-danger",
       className
     )}

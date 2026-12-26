@@ -20,7 +20,7 @@ export function Footer() {
             </div>
           </div>
           <div>
-            <p className="eyebrow mb-4">Categories</p>
+            <p className="eyebrow mb-4 text-champagne-accent">Categories</p>
             <ul className="space-y-2.5 text-sm text-ink-secondary">
               {CATEGORY_OPTIONS.map((c) => (
                 <li key={c}>
@@ -32,14 +32,16 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <p className="eyebrow mb-4">For Couples</p>
+            <p className="eyebrow mb-4 text-champagne-accent">For Couples</p>
             <ul className="space-y-2.5 text-sm text-ink-secondary">
               <li><Link href="/directory" className="transition-colors hover:text-champagne-accent">Find Vendors</Link></li>
+              <li><Link href="/dresses" className="transition-colors hover:text-champagne-accent">Dress Catalogue</Link></li>
+              <li><Link href="/destinations" className="transition-colors hover:text-champagne-accent">Destination Weddings</Link></li>
               <li><Link href="/dashboard" className="transition-colors hover:text-champagne-accent">My Dashboard</Link></li>
             </ul>
           </div>
           <div>
-            <p className="eyebrow mb-4">For Vendors</p>
+            <p className="eyebrow mb-4 text-champagne-accent">For Vendors</p>
             <ul className="space-y-2.5 text-sm text-ink-secondary">
               <li><Link href="/onboarding/1" className="transition-colors hover:text-champagne-accent">List Your Business</Link></li>
               <li><Link href="/admin" className="transition-colors hover:text-champagne-accent">Review Team</Link></li>

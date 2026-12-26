@@ -73,8 +73,9 @@ export function EnquiryForm({ profileId, vendorName }: { profileId: string; vend
         <Textarea id="message" placeholder="A little about your vision, your venue, anything that helps" {...register("message")} error={errors.message?.message} />
       </FieldWrap>
       <Button type="submit" className="w-full" disabled={isSubmitting}>
-        {isSubmitting ? "Sending…" : "Request Details"}
+        {isSubmitting ? "Sending…" : "Send enquiry"}
       </Button>
+      <p className="text-center text-xs text-ink-secondary">Free · Goes straight to {vendorName}</p>
     </form>
   );
 }

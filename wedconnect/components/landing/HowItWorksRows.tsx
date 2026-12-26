@@ -25,8 +25,8 @@ export function HowItWorksRows() {
   return (
     <section className="mx-auto max-w-[1400px] px-6 py-20">
       <div className="mb-12">
-        <p className="eyebrow mb-3">How it works</p>
-        <h2 className="font-display text-3xl font-medium sm:text-4xl">Three ways to find your people.</h2>
+        <p className="eyebrow mb-3 text-champagne-accent">How it works</p>
+        <h2 className="font-display text-3xl font-normal sm:text-4xl">Three ways to find your people.</h2>
       </div>
       <div>
         {STEPS.map((step, i) => (

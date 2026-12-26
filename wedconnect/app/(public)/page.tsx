@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { Check } from "lucide-react";
 import { getPublishedProfiles } from "@/lib/storage";
 import type { Profile } from "@/lib/types";
 import { CATEGORY_OPTIONS } from "@/lib/types";
@@ -14,21 +15,75 @@ import { ActivityCard } from "@/components/landing/ActivityCard";
 import { RealWeddingsAlbum } from "@/components/landing/RealWeddingsAlbum";
 import { FeaturedWedding } from "@/components/landing/FeaturedWedding";
 import { NumberTicker } from "@/components/magicui/number-ticker";
+import { RecommendedVenues } from "@/components/landing/RecommendedVenues";
 import { HowItWorksRows } from "@/components/landing/HowItWorksRows";
 import { WhatsIncluded } from "@/components/landing/WhatsIncluded";
 import { Testimonials } from "@/components/landing/Testimonials";
 import { FAQAccordion } from "@/components/landing/FAQAccordion";
+import { IdeasAdvice } from "@/components/landing/IdeasAdvice";
+import { DressCatalogue } from "@/components/landing/DressCatalogue";
+import { DestinationWeddings } from "@/components/landing/DestinationWeddings";
 import { OrnamentDivider } from "@/components/ui/Card";
 import { SparklesText } from "@/components/magicui/sparkles-text";
+import { ShufflingImage, type ShufflingPhoto } from "@/components/landing/ShufflingImage";
+
+const BASE_TRUST_POINTS = ["Free for couples", "No sign-up needed to enquire"];
+const POPULAR_CATEGORIES = ["Venue", "Photography", "Entertainment", "Florals", "Beauty & Makeup"];
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 const HEADLINE_LINES = ["Your day,", "beautifully planned."];
 
+const HERO_ARCH_PHOTOS: ShufflingPhoto[] = [
+  {
+    src: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&q=80&w=1400",
+    alt: "A couple embracing on the shore after their wedding",
+  },
+  {
+    src: "https://images.pexels.com/photos/6679832/pexels-photo-6679832.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    alt: "A bride and groom embracing on their wedding day indoors",
+  },
+  {
+    src: "https://images.pexels.com/photos/37380420/pexels-photo-37380420.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    alt: "A smiling bride and groom posing for an outdoor wedding portrait",
+  },
+];
+
+const HERO_TOP_RIGHT_PHOTOS: ShufflingPhoto[] = [
+  {
+    src: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&q=80&w=900",
+    alt: "A couple getting ready on their wedding morning",
+  },
+  {
+    src: "https://images.pexels.com/photos/19681533/pexels-photo-19681533.jpeg?auto=compress&cs=tinysrgb&w=900",
+    alt: "A smiling bride and groom embracing in elegant wedding attire",
+  },
+  {
+    src: "https://images.pexels.com/photos/11450703/pexels-photo-11450703.jpeg?auto=compress&cs=tinysrgb&w=900",
+    alt: "A bride smiling joyfully while embracing her groom indoors",
+  },
+];
+
+const HERO_BOTTOM_RIGHT_PHOTOS: ShufflingPhoto[] = [
+  {
+    src: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&q=75&w=900",
+    alt: "Confetti thrown over newlyweds",
+  },
+  {
+    src: "https://images.pexels.com/photos/33066869/pexels-photo-33066869.jpeg?auto=compress&cs=tinysrgb&w=900",
+    alt: "A joyful bride and groom in a picturesque outdoor wedding portrait",
+  },
+  {
+    src: "https://images.pexels.com/photos/28144651/pexels-photo-28144651.png?auto=compress&cs=tinysrgb&w=900",
+    alt: "A happy bride and groom embracing outdoors in front of a fountain",
+  },
+];
+
 export default function LandingPage() {
   const router = useRouter();
   const [profiles, setProfiles] = useState<Profile[] | null>(null);
-  const [search, setSearch] = useState("");
+  const [lookingFor, setLookingFor] = useState("");
+  const [where, setWhere] = useState("");
 
   useEffect(() => {
     getPublishedProfiles().then(setProfiles);
@@ -47,29 +102,34 @@ export default function LandingPage() {
     };
   }, [profiles]);
 
+  const trustPoints = useMemo(() => {
+    const vendorPoint = profiles ? `${profiles.length} vendors to discover` : "Every category covered";
+    return [...BASE_TRUST_POINTS, vendorPoint];
+  }, [profiles]);
+
   return (
     <div>
       {/* Hero */}
       <section className="relative overflow-hidden pb-16 pt-16 sm:pt-20">
-        <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-start gap-12 px-6 lg:grid-cols-[1fr_0.95fr] lg:gap-16">
           <div>
-            <motion.div
+            <motion.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
-              className="eyebrow mb-6 inline-flex w-fit items-center gap-2 rounded-full bg-champagne-tint px-4 py-2"
+              className="eyebrow text-champagne-accent"
             >
-              Now featuring {stats ? `${stats.vendors}+` : "120+"} wedding vendors
-            </motion.div>
+              The Wedding Directory
+            </motion.p>
 
-            <h1 className="font-display text-5xl font-medium leading-[1.05] text-ink-primary sm:text-6xl lg:text-[4.2rem]">
+            <h1 className="mt-4 font-display text-5xl font-normal leading-[1.05] text-ink-primary sm:text-6xl lg:text-[4.2rem]">
               {HEADLINE_LINES.map((line, i) => (
                 <span key={line} className="block overflow-hidden pb-1">
                   <motion.span
                     initial={{ y: "100%", opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.15 + i * 0.12 }}
-                    className={i === 1 ? "inline-block italic" : "inline-block"}
+                    className={i === 1 ? "inline-block italic text-champagne-accent" : "inline-block"}
                   >
                     {i === 1 ? <SparklesText sparklesCount={6}>{line}</SparklesText> : line}
                   </motion.span>
@@ -83,7 +143,7 @@ export default function LandingPage() {
               transition={{ duration: 0.6, ease: "easeOut", delay: 0.45 }}
               className="mt-6 max-w-md text-base leading-relaxed text-ink-secondary"
             >
-              Discover venues, photographers, planners, and artisans who will help you say yes to every detail — all in one elegant directory.
+              Venues, photographers, florists, bands and more — trusted wedding vendors across every region.
             </motion.p>
 
             <motion.form
@@ -92,18 +152,50 @@ export default function LandingPage() {
               transition={{ duration: 0.6, ease: "easeOut", delay: 0.6 }}
               onSubmit={(e) => {
                 e.preventDefault();
-                router.push(`/directory?q=${encodeURIComponent(search)}`);
+                const params = new URLSearchParams();
+                if (lookingFor) params.set("category", lookingFor);
+                if (where) params.set("region", where);
+                router.push(`/directory?${params.toString()}`);
               }}
-              className="mt-8 flex max-w-md items-center gap-2 rounded-full border border-champagne-accent/30 bg-white p-1.5 shadow-sm"
+              className="mt-8 flex max-w-lg flex-col gap-1 rounded-[20px] border border-border-input bg-white p-2 shadow-sm sm:flex-row sm:items-center"
             >
-              <input
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search venues, photographers, florals…"
-                className="flex-1 bg-transparent px-4 py-2 text-sm outline-none placeholder:text-ink-secondary"
-              />
+              <div className="flex-1 px-4 py-1.5">
+                <label htmlFor="hero-looking-for" className="block text-[10px] font-medium uppercase tracking-wide text-ink-secondary/70">
+                  Looking for
+                </label>
+                <input
+                  id="hero-looking-for"
+                  list="hero-categories"
+                  value={lookingFor}
+                  onChange={(e) => setLookingFor(e.target.value)}
+                  placeholder="e.g. Photographer"
+                  className="w-full bg-transparent text-sm text-ink-primary outline-none placeholder:text-ink-secondary/60"
+                />
+                <datalist id="hero-categories">
+                  {CATEGORY_OPTIONS.map((c) => (
+                    <option key={c} value={c} />
+                  ))}
+                </datalist>
+              </div>
+              <div className="h-px w-full bg-divider sm:h-8 sm:w-px" />
+              <div className="flex-1 px-4 py-1.5">
+                <label htmlFor="hero-where" className="block text-[10px] font-medium uppercase tracking-wide text-ink-secondary/70">
+                  Where
+                </label>
+                <input
+                  id="hero-where"
+                  value={where}
+                  onChange={(e) => setWhere(e.target.value)}
+                  placeholder="Town, county or postcode"
+                  className="w-full bg-transparent text-sm text-ink-primary outline-none placeholder:text-ink-secondary/60"
+                />
+              </div>
               <MagneticButton>
-                <Button type="submit" size="sm">
+                <Button
+                  type="submit"
+                  size="md"
+                  className="w-full rounded-xl border-champagne-accent bg-champagne-accent text-white hover:bg-champagne-accent-hover sm:w-auto"
+                >
                   Search
                 </Button>
               </MagneticButton>
@@ -113,65 +205,62 @@ export default function LandingPage() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: "easeOut", delay: 0.75 }}
-              className="mt-7 flex items-center gap-3"
+              className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2"
             >
-              <Link href="/directory">
-                <MagneticButton>
-                  <Button size="lg">Browse Vendors</Button>
-                </MagneticButton>
-              </Link>
-              <Link href="/onboarding/1">
-                <MagneticButton>
-                  <Button variant="ghost" size="lg">
-                    List Your Business →
-                  </Button>
-                </MagneticButton>
-              </Link>
+              {trustPoints.map((point) => (
+                <span key={point} className="flex items-center gap-1.5 text-xs text-ink-secondary">
+                  <Check className="h-3.5 w-3.5 text-champagne-accent" />
+                  {point}
+                </span>
+              ))}
             </motion.div>
 
-            {stats && (
-              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
-                {[
-                  { value: stats.vendors, suffix: "+", label: "Vetted vendors" },
-                  { value: stats.totalReviews, suffix: "+", label: "Enquiries sent" },
-                  { value: stats.avgRating, decimalPlaces: 1, suffix: "★", label: "Average rating" },
-                ].map((fact, i) => (
-                  <motion.div
-                    key={fact.label}
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, ease: "easeOut", delay: 0.9 + i * 0.1 }}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: "easeOut", delay: 0.85 }}
+              className="mt-7"
+            >
+              <p className="mb-3 text-xs text-ink-secondary">Popular:</p>
+              <div className="flex flex-wrap gap-2">
+                {POPULAR_CATEGORIES.map((c) => (
+                  <Link
+                    key={c}
+                    href={`/directory?category=${encodeURIComponent(c)}`}
+                    className="rounded-full border border-champagne-accent/25 bg-champagne-tint/60 px-4 py-1.5 text-xs text-ink-primary transition-colors hover:border-champagne-accent hover:bg-champagne-tint"
                   >
-                    <p className="font-display text-xl font-medium text-ink-primary">
-                      <NumberTicker
-                        value={fact.value}
-                        decimalPlaces={fact.decimalPlaces ?? 0}
-                        suffix={fact.suffix}
-                        delay={0.9 + i * 0.1}
-                      />
-                    </p>
-                    <p className="text-xs text-ink-secondary">{fact.label}</p>
-                  </motion.div>
+                    {c}
+                  </Link>
                 ))}
               </div>
-            )}
+            </motion.div>
           </div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 1.08 }}
+            initial={{ opacity: 0, scale: 1.05 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.1, ease: EASE_OUT, delay: 0.2 }}
-            className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] shadow-2xl sm:aspect-[5/6]"
+            className="grid grid-cols-[1.3fr_1fr] gap-4"
           >
-            <Image
-              src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&q=80&w=1400"
-              alt="A couple embracing on the shore after their wedding"
-              fill
-              priority
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink-primary/35 via-transparent to-transparent" />
-            <ActivityCard className="absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-6 sm:right-auto sm:w-72" />
+            <div className="relative aspect-[263/430] overflow-hidden rounded-t-[999px] rounded-b-[28px] shadow-2xl">
+              <ShufflingImage photos={HERO_ARCH_PHOTOS} priority className="object-cover" intervalMs={5000}>
+                <div className="absolute inset-0 bg-gradient-to-t from-ink-primary/35 via-transparent to-transparent" />
+              </ShufflingImage>
+            </div>
+
+            <div className="flex flex-col gap-4">
+              <div className="relative aspect-[263/272] overflow-hidden rounded-[24px] shadow-xl">
+                <ShufflingImage photos={HERO_TOP_RIGHT_PHOTOS} className="object-cover" intervalMs={6000} />
+              </div>
+              <div className="relative aspect-[263/272] overflow-hidden rounded-[24px] shadow-xl">
+                <ShufflingImage photos={HERO_BOTTOM_RIGHT_PHOTOS} className="object-cover" intervalMs={7000}>
+                  <div className="absolute inset-0 bg-ink-primary/35" />
+                  <p className="absolute bottom-3 left-3 right-3 font-display text-sm leading-snug text-white">
+                    Every vendor you need, all in one place.
+                  </p>
+                </ShufflingImage>
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>
@@ -197,6 +286,9 @@ export default function LandingPage() {
         </section>
       )}
 
+      {/* Recommended venues */}
+      <RecommendedVenues profiles={profiles} />
+
       {/* How it works — three row-style steps */}
       <HowItWorksRows />
 
@@ -210,11 +302,20 @@ export default function LandingPage() {
         <OrnamentDivider />
       </div>
 
+      {/* Dress catalogue */}
+      <DressCatalogue />
+
       {/* Testimonials */}
       {profiles && <Testimonials profiles={profiles} />}
 
       {/* What's included */}
       <WhatsIncluded />
+
+      {/* Destination weddings */}
+      <DestinationWeddings />
+
+      {/* Ideas & advice */}
+      <IdeasAdvice />
 
       {/* FAQ */}
       <FAQAccordion />
@@ -247,7 +348,7 @@ export default function LandingPage() {
               </Link>
               <Link href="/onboarding/1">
                 <MagneticButton>
-                  <Button size="lg" variant="secondary" className="border-white/70 text-white hover:border-white hover:bg-white/15 hover:text-white">
+                  <Button size="lg" variant="secondary" className="text-black border-white/70  hover:border-white hover:bg-white/15 hover:text-white">
                     List Your Business
                   </Button>
                 </MagneticButton>

@@ -27,8 +27,8 @@ export function WhatsIncluded() {
   return (
     <section className="mx-auto max-w-[1400px] px-6 py-20">
       <div className="mb-12">
-        <p className="eyebrow mb-3">What&apos;s included</p>
-        <h2 className="font-display text-3xl font-medium sm:text-4xl">Hand the busywork over.</h2>
+        <p className="eyebrow mb-3 text-champagne-accent">What&apos;s included</p>
+        <h2 className="font-display text-3xl font-normal sm:text-4xl">Hand the busywork over.</h2>
       </div>
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.4fr_1fr]">
         <div>

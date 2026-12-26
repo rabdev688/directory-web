@@ -34,8 +34,8 @@ export function FAQAccordion() {
   return (
     <section className="mx-auto max-w-3xl px-6 py-24">
       <div className="mb-12 text-center">
-        <p className="eyebrow mb-3">Questions couples ask</p>
-        <h2 className="font-display text-3xl font-medium sm:text-4xl">Good to know.</h2>
+        <p className="eyebrow mb-3 text-champagne-accent">Questions couples ask</p>
+        <h2 className="font-display text-3xl font-normal sm:text-4xl">Good to know.</h2>
       </div>
       <div>
         {FAQS.map((item, i) => {

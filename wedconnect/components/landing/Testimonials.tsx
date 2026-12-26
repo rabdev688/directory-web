@@ -20,8 +20,8 @@ export function Testimonials({ profiles }: { profiles: Profile[] }) {
   return (
     <section className="mx-auto max-w-[1400px] px-6 py-24">
       <div className="mb-14 text-center">
-        <p className="eyebrow mb-3">From real weddings</p>
-        <h2 className="font-display text-3xl font-medium sm:text-4xl">Couples say it best.</h2>
+        <p className="eyebrow mb-3 text-champagne-accent">From real weddings</p>
+        <h2 className="font-display text-3xl font-normal sm:text-4xl">Couples say it best.</h2>
       </div>
       <div
         className={
