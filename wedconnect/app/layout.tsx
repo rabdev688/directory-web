@@ -1,35 +1,57 @@
-import type { Metadata } from "next";
-import { Cormorant_Garamond, Lato } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond, Gochi_Hand, Manrope } from "next/font/google";
 import "./globals.css";
 import { ToastProvider } from "@/components/ui/Toast";
 import { RoleSwitcher } from "@/components/RoleSwitcher";
+import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
+import { InstallPrompt } from "@/components/pwa/InstallPrompt";
 
-const cormorant = Cormorant_Garamond({
+const gochiHand = Gochi_Hand({
+  variable: "--font-gochi",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const cormorantGaramond = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
 });
 
-const lato = Lato({
-  variable: "--font-lato",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["300", "400", "700"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
   title: "WedConnect — Your day, beautifully planned.",
   description: "An elegant directory of wedding venues, photographers, planners, and more.",
-  icons: { icon: "/favicon.svg" },
+  icons: {
+    icon: "/favicon.png",
+    apple: "/icons/apple-touch-icon.png",
+  },
+  appleWebApp: {
+    capable: true,
+    title: "WedConnect",
+    statusBarStyle: "default",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#fbf8f4",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${cormorant.variable} ${lato.variable} antialiased`}>
+      <body className={`${gochiHand.variable} ${cormorantGaramond.variable} ${manrope.variable} antialiased`}>
         <ToastProvider>
+          {process.env.NODE_ENV !== "production" && <RoleSwitcher />}
           {children}
-          <RoleSwitcher />
+          <ServiceWorkerRegister />
+          <InstallPrompt />
         </ToastProvider>
       </body>
     </html>

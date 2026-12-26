@@ -96,15 +96,15 @@ function DashboardContent() {
 
       <div className="mb-10 grid grid-cols-2 gap-4 sm:grid-cols-3">
         <div className="card-elegant p-5 text-center">
-          <p className="eyebrow mb-1">Profile Views</p>
+          <p className="eyebrow mb-1 text-champagne-accent">Profile Views</p>
           <p className="font-display text-3xl font-medium">312</p>
         </div>
         <div className="card-elegant p-5 text-center">
-          <p className="eyebrow mb-1">Enquiries</p>
+          <p className="eyebrow mb-1 text-champagne-accent">Enquiries</p>
           <p className="font-display text-3xl font-medium">{enquiries?.length ?? 0}</p>
         </div>
         <div className="card-elegant p-5 text-center">
-          <p className="eyebrow mb-1">Avg. Response</p>
+          <p className="eyebrow mb-1 text-champagne-accent">Avg. Response</p>
           <p className="font-display text-3xl font-medium">6h</p>
         </div>
       </div>

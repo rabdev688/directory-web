@@ -22,10 +22,24 @@ function AdminContent() {
   const [stats, setStats] = useState({ totalProfiles: 0, publishedProfiles: 0, totalEnquiries: 0 });
   const [modalFor, setModalFor] = useState<{ profile: Profile; mode: ModalMode } | null>(null);
   const [notes, setNotes] = useState("");
-  const [reloadKey, setReloadKey] = useState(0);
+  const [actingOn, setActingOn] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const { show } = useToast();
 
-  const load = () => setReloadKey((k) => k + 1);
+  async function refetch() {
+    try {
+      const [p, all, enquiries] = await Promise.all([getPendingProfiles(), getProfiles(), getEnquiries()]);
+      setPending(p);
+      setError(false);
+      setStats({
+        totalProfiles: all.length,
+        publishedProfiles: all.filter((x) => x.status === "published").length,
+        totalEnquiries: enquiries.length,
+      });
+    } catch {
+      setError(true);
+    }
+  }
 
   useEffect(() => {
     Promise.all([getPendingProfiles(), getProfiles(), getEnquiries()])
@@ -39,16 +53,19 @@ function AdminContent() {
         });
       })
       .catch(() => setError(true));
-  }, [reloadKey]);
+  }, []);
 
   async function handleApprove(p: Profile) {
+    setActingOn(p.id);
     await setProfileStatus(p.id, "published");
     show(`${p.name}'s profile is now live for couples to discover.`);
-    load();
+    await refetch();
+    setActingOn(null);
   }
 
   async function handleConfirmModal() {
     if (!modalFor) return;
+    setSubmitting(true);
     if (modalFor.mode === "reject") {
       await setProfileStatus(modalFor.profile.id, "rejected", { rejectionReason: notes });
       show(`${modalFor.profile.name}'s profile was not approved.`);
@@ -58,7 +75,8 @@ function AdminContent() {
     }
     setModalFor(null);
     setNotes("");
-    load();
+    await refetch();
+    setSubmitting(false);
   }
 
   return (
@@ -67,22 +85,22 @@ function AdminContent() {
 
       <div className="mb-10 grid grid-cols-3 gap-4">
         <div className="card-elegant p-5 text-center">
-          <p className="eyebrow mb-1">Total Vendors</p>
+          <p className="eyebrow mb-1 text-champagne-accent">Total Vendors</p>
           <p className="font-display text-2xl font-medium">{stats.totalProfiles}</p>
         </div>
         <div className="card-elegant p-5 text-center">
-          <p className="eyebrow mb-1">Published</p>
+          <p className="eyebrow mb-1 text-champagne-accent">Published</p>
           <p className="font-display text-2xl font-medium">{stats.publishedProfiles}</p>
         </div>
         <div className="card-elegant p-5 text-center">
-          <p className="eyebrow mb-1">Total Enquiries</p>
+          <p className="eyebrow mb-1 text-champagne-accent">Total Enquiries</p>
           <p className="font-display text-2xl font-medium">{stats.totalEnquiries}</p>
         </div>
       </div>
 
       <h2 className="mb-5 font-display text-2xl font-medium">Pending Review ({pending?.length ?? 0})</h2>
 
-      {error && <ErrorState onRetry={load} />}
+      {error && <ErrorState onRetry={refetch} />}
       {!error && pending === null && <ProfileGridSkeleton count={2} />}
       {!error && pending !== null && pending.length === 0 && (
         <InboxEmptyState title="All caught up." description="Submitted profiles will show up here for review." />
@@ -102,14 +120,24 @@ function AdminContent() {
                 <p className="text-xs text-ink-secondary">{p.region} · Submitted {timeAgo(p.updatedAt)}</p>
               </div>
               <div className="flex gap-2">
-                <Button size="sm" variant="danger" onClick={() => setModalFor({ profile: p, mode: "reject" })}>
+                <Button
+                  size="sm"
+                  variant="danger"
+                  disabled={actingOn === p.id}
+                  onClick={() => setModalFor({ profile: p, mode: "reject" })}
+                >
                   Reject
                 </Button>
-                <Button size="sm" variant="secondary" onClick={() => setModalFor({ profile: p, mode: "changes" })}>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  disabled={actingOn === p.id}
+                  onClick={() => setModalFor({ profile: p, mode: "changes" })}
+                >
                   Request Changes
                 </Button>
-                <Button size="sm" onClick={() => handleApprove(p)}>
-                  Approve
+                <Button size="sm" disabled={actingOn === p.id} onClick={() => handleApprove(p)}>
+                  {actingOn === p.id ? "Approving…" : "Approve"}
                 </Button>
               </div>
             </div>
@@ -133,11 +161,15 @@ function AdminContent() {
           </p>
           <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Your notes" />
           <div className="flex justify-end gap-2">
-            <Button variant="ghost" onClick={() => setModalFor(null)}>
+            <Button variant="ghost" onClick={() => setModalFor(null)} disabled={submitting}>
               Cancel
             </Button>
-            <Button variant={modalFor?.mode === "reject" ? "danger" : "primary"} onClick={handleConfirmModal} disabled={!notes.trim()}>
-              Submit
+            <Button
+              variant={modalFor?.mode === "reject" ? "danger" : "primary"}
+              onClick={handleConfirmModal}
+              disabled={!notes.trim() || submitting}
+            >
+              {submitting ? "Submitting…" : "Submit"}
             </Button>
           </div>
         </div>

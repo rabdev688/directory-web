@@ -1,4 +1,5 @@
 import { seedEnquiries, seedProfiles, seedUsers } from "./seed-data";
+import { loginAccounts } from "./accounts-data";
 import type { Enquiry, EnquiryStatus, Profile, ProfileStatus, User } from "./types";
 import { randomLatency } from "./utils";
 
@@ -8,7 +9,76 @@ const KEYS = {
   users: "wedconnect:users",
   currentUser: "wedconnect:currentUser",
   simulateErrors: "wedconnect:simulateErrors",
+  savedVendors: "wedconnect:savedVendors",
+  planner: "wedconnect:planner",
+  session: "wedconnect:session",
 };
+
+const isProd = process.env.NODE_ENV === "production";
+
+export function getSavedVendorIds(): string[] {
+  if (typeof window === "undefined") return [];
+  return JSON.parse(localStorage.getItem(KEYS.savedVendors) ?? "[]");
+}
+
+export function isVendorSaved(profileId: string): boolean {
+  return getSavedVendorIds().includes(profileId);
+}
+
+export function toggleSavedVendor(profileId: string): boolean {
+  const ids = getSavedVendorIds();
+  const idx = ids.indexOf(profileId);
+  if (idx >= 0) {
+    ids.splice(idx, 1);
+  } else {
+    ids.push(profileId);
+  }
+  localStorage.setItem(KEYS.savedVendors, JSON.stringify(ids));
+  window.dispatchEvent(new CustomEvent("wedconnect:saved-vendors-changed"));
+  return idx < 0;
+}
+
+export interface PlannerData {
+  name: string;
+  email: string;
+  weddingDate?: string;
+  createdAt: string;
+  checklist: { id: string; label: string; done: boolean }[];
+}
+
+const DEFAULT_CHECKLIST = [
+  "Book your venue",
+  "Book a photographer",
+  "Choose your florist",
+  "Book entertainment for the reception",
+  "Sort hair & makeup trials",
+  "Send save-the-dates",
+  "Finalize your guest list",
+  "Book a planner or coordinator",
+].map((label, i) => ({ id: `item-${i}`, label, done: false }));
+
+export function getPlanner(): PlannerData | null {
+  if (typeof window === "undefined") return null;
+  const raw = localStorage.getItem(KEYS.planner);
+  return raw ? JSON.parse(raw) : null;
+}
+
+export function createPlanner(data: { name: string; email: string; weddingDate?: string }): PlannerData {
+  const planner: PlannerData = {
+    ...data,
+    createdAt: new Date().toISOString(),
+    checklist: DEFAULT_CHECKLIST,
+  };
+  localStorage.setItem(KEYS.planner, JSON.stringify(planner));
+  return planner;
+}
+
+export function updatePlannerChecklist(itemId: string, done: boolean) {
+  const planner = getPlanner();
+  if (!planner) return;
+  planner.checklist = planner.checklist.map((item) => (item.id === itemId ? { ...item, done } : item));
+  localStorage.setItem(KEYS.planner, JSON.stringify(planner));
+}
 
 function ensureSeeded() {
   if (typeof window === "undefined") return;
@@ -211,12 +281,48 @@ export async function getUsers(): Promise<User[]> {
   return readUsers();
 }
 
+export interface Session {
+  userId: string;
+}
+
+export function getSession(): Session | null {
+  if (typeof window === "undefined") return null;
+  const raw = localStorage.getItem(KEYS.session);
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as Session;
+  } catch {
+    return null;
+  }
+}
+
 export function getCurrentUserId(): string {
   ensureSeeded();
+  if (isProd) {
+    return getSession()?.userId ?? "user-visitor-1";
+  }
   return localStorage.getItem(KEYS.currentUser) ?? "user-visitor-1";
 }
 
 export function setCurrentUserId(id: string) {
   localStorage.setItem(KEYS.currentUser, id);
+  window.dispatchEvent(new CustomEvent("wedconnect:user-changed"));
+}
+
+export function loginWithAccount(userId: string): User | null {
+  ensureSeeded();
+  const account = loginAccounts.find((a) => a.userId === userId);
+  if (!account) return null;
+  const user = readUsers().find((u) => u.id === account.userId);
+  if (!user) return null;
+  localStorage.setItem(KEYS.session, JSON.stringify({ userId: user.id }));
+  localStorage.setItem(KEYS.currentUser, user.id);
+  window.dispatchEvent(new CustomEvent("wedconnect:user-changed"));
+  return user;
+}
+
+export function logout() {
+  localStorage.removeItem(KEYS.session);
+  localStorage.setItem(KEYS.currentUser, "user-visitor-1");
   window.dispatchEvent(new CustomEvent("wedconnect:user-changed"));
 }

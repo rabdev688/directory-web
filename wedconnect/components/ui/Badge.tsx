@@ -17,6 +17,42 @@ export function PriceChip({ label, className }: { label: string; className?: str
   );
 }
 
+export function FilterChip({
+  label,
+  count,
+  active,
+  onClick,
+  variant = "filled",
+}: {
+  label: string;
+  count?: number;
+  active?: boolean;
+  onClick?: () => void;
+  variant?: "filled" | "outline";
+}) {
+  const base = "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm transition-colors";
+  const filled = active
+    ? "border border-champagne-accent bg-champagne-tint text-champagne-accent"
+    : "border border-transparent bg-champagne-tint/60 text-ink-primary hover:border-champagne-accent/40";
+  const outline = active
+    ? "border border-champagne-accent bg-champagne-tint text-champagne-accent"
+    : "border border-border-input bg-bg-surface text-ink-primary hover:border-champagne-accent/50";
+  return (
+    <button type="button" onClick={onClick} className={cn(base, variant === "filled" ? filled : outline)}>
+      {label}
+      {typeof count === "number" && <span className="text-xs text-ink-secondary">({count})</span>}
+    </button>
+  );
+}
+
+export function FeaturedBadge({ className }: { className?: string }) {
+  return (
+    <span className={cn("inline-flex items-center rounded-full bg-featured-badge px-3 py-1 text-xs font-medium text-champagne-accent", className)}>
+      Featured
+    </span>
+  );
+}
+
 const STATUS_STYLES: Record<ProfileStatus, { label: string; className: string }> = {
   draft: { label: "Draft", className: "bg-ink-secondary/20 text-ink-secondary" },
   pending: { label: "Being finalized", className: "bg-champagne-tint text-champagne-accent" },
