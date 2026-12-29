@@ -11,12 +11,14 @@ interface EmptyStateProps {
 
 export function EmptyState({ icon: Icon = SearchX, title, description, actionLabel, onAction }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 border-t border-line-hairline py-24 text-center">
-      <Icon className="h-6 w-6 text-accent-clay" strokeWidth={1.25} />
-      <h3 className="font-display text-xl">{title}</h3>
-      <p className="max-w-sm text-sm text-ink-secondary">{description}</p>
+    <div className="glass flex flex-col items-start gap-3 rounded-panel px-6 py-14 sm:items-center sm:px-10 sm:py-20 sm:text-center">
+      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent">
+        <Icon className="h-5 w-5" strokeWidth={1.5} />
+      </span>
+      <h3 className="font-display text-2xl sm:text-3xl">{title}</h3>
+      <p className="max-w-md text-sm leading-relaxed text-ink-soft">{description}</p>
       {actionLabel && onAction && (
-        <Button variant="text" size="sm" onClick={onAction} className="mt-2">
+        <Button variant="glass" size="sm" onClick={onAction} className="mt-3">
           {actionLabel}
         </Button>
       )}

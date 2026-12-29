@@ -68,6 +68,9 @@ export interface Enquiry {
   customerEmail: string;
   message: string;
   goal?: string;
+  budgetRange?: string;
+  deadline?: string;
+  location?: string;
   status: EnquiryStatus;
   createdAt: string;
 }

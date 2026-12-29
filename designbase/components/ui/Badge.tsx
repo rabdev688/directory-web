@@ -8,15 +8,22 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const colorClasses: Record<BadgeColor, string> = {
-  clay: "text-accent-clay",
-  success: "text-success",
-  danger: "text-danger",
-  neutral: "text-ink-secondary",
+  clay: "text-accent bg-accent/10",
+  success: "text-success bg-success/10",
+  danger: "text-danger bg-danger/10",
+  neutral: "text-ink-soft bg-white/45",
 };
 
 export function Badge({ className, color = "neutral", children, ...props }: BadgeProps) {
   return (
-    <span className={cn("eyebrow", colorClasses[color], className)} {...props}>
+    <span
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium tabular",
+        colorClasses[color],
+        className
+      )}
+      {...props}
+    >
       {children}
     </span>
   );

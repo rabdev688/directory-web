@@ -8,7 +8,6 @@ const KEYS = {
   profiles: "designbase:profiles",
   enquiries: "designbase:enquiries",
   users: "designbase:users",
-  currentUserId: "designbase:currentUserId",
   simulateErrors: "designbase:simulateErrors",
 } as const;
 
@@ -33,7 +32,10 @@ function ensureSeeded() {
   if (!window.localStorage.getItem(KEYS.profiles)) writeJSON(KEYS.profiles, seedProfiles);
   if (!window.localStorage.getItem(KEYS.enquiries)) writeJSON(KEYS.enquiries, seedEnquiries);
   if (!window.localStorage.getItem(KEYS.users)) writeJSON(KEYS.users, seedUsers);
-  if (!window.localStorage.getItem(KEYS.currentUserId)) writeJSON(KEYS.currentUserId, "user-visitor-1");
+}
+
+export function ensureStoreSeeded() {
+  ensureSeeded();
 }
 
 async function maybeFail() {
@@ -115,7 +117,7 @@ export async function saveProfileDraft(
     tagline: data.tagline ?? "",
     bio: data.bio ?? "",
     avatarUrl: data.avatarUrl ?? "https://i.pravatar.cc/200",
-    heroImageUrl: data.heroImageUrl ?? "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1400&q=80",
+    heroImageUrl: data.heroImageUrl ?? "/images/studiomarchetti-hero.jpg",
     discipline: data.discipline ?? "Interior Design",
     projectGalleries: data.projectGalleries ?? [],
     portfolioLinks: data.portfolioLinks ?? [],
@@ -182,6 +184,9 @@ export interface CreateEnquiryInput {
   customerEmail: string;
   message: string;
   goal?: string;
+  budgetRange?: string;
+  deadline?: string;
+  location?: string;
 }
 
 export async function createEnquiry(input: CreateEnquiryInput): Promise<Enquiry> {
@@ -205,26 +210,13 @@ export async function setEnquiryStatus(id: string, status: EnquiryStatus): Promi
   return all[index];
 }
 
-// ---------- Users / current-user role switcher ----------
+// ---------- Users ----------
 
-export async function getUsers(): Promise<User[]> {
+export function readUsers(): User[] {
   ensureSeeded();
-  await randomLatency(80, 150);
   return readJSON<User[]>(KEYS.users, []);
 }
 
-export function getCurrentUserId(): string {
-  ensureSeeded();
-  return readJSON(KEYS.currentUserId, "user-visitor-1");
-}
-
-export function setCurrentUserId(id: string) {
-  writeJSON(KEYS.currentUserId, id);
-  window.dispatchEvent(new Event("designbase:user-changed"));
-}
-
-export async function getCurrentUser(): Promise<User> {
-  const users = await getUsers();
-  const id = getCurrentUserId();
-  return users.find((u) => u.id === id) ?? users[0];
+export function writeUsers(users: User[]) {
+  writeJSON(KEYS.users, users);
 }

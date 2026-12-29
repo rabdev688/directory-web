@@ -18,7 +18,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Quiet, material-led interiors for people who've stopped chasing trends.",
     bio: "Studio Marchetti is a two-person interior design practice working mostly on single-family renovations across Los Angeles. The work leans heavily on natural materials — limewash, white oak, unlacquered brass — left to age honestly rather than restored to a showroom finish.",
     avatarUrl: "https://i.pravatar.cc/200?img=44",
-    heroImageUrl: img("photo-1618221195710-dd6b41faaea6"),
+    heroImageUrl: "/images/studiomarchetti-hero.jpg",
     discipline: "Interior Design",
     projectGalleries: [
       {
@@ -27,7 +27,7 @@ const rawProfiles: SeedInput[] = [
         location: "Los Angeles, CA",
         description:
           "A 1962 post-and-beam house stripped back to its original structure and rebuilt around a single material palette. The kitchen's white oak cabinetry was left unfinished so it would warm and darken with use over the first year.",
-        images: [img("photo-1600210492486-724fe5c67fb0"), img("photo-1600585152220-90363fe7e115")],
+        images: ["/images/studiomarchetti-laurel-canyon-01.jpg", img("photo-1600585152220-90363fe7e115")],
       },
       {
         title: "Silver Lake Bungalow",
@@ -58,7 +58,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Interiors built around what you already own, not a showroom catalog.",
     bio: "Nettle & Stone starts every project with an inventory of what the client already owns and loves, then designs around keeping — not replacing — most of it. The studio is known in Portland for quietly excellent lighting plans and a near-total refusal to specify anything disposable.",
     avatarUrl: "https://i.pravatar.cc/200?img=31",
-    heroImageUrl: img("photo-1616486338812-3dadae4b4ace"),
+    heroImageUrl: "/images/nettle-stone-hero.jpg",
     discipline: "Interior Design",
     projectGalleries: [
       {
@@ -95,7 +95,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Remote interior design for renovations you're managing yourself.",
     bio: "Bellweather works entirely remotely with clients managing their own contractors, providing detailed drawing packages, material boards, and weekly video walkthroughs instead of on-site visits. The model keeps fees lower than a traditional full-service studio while still delivering construction-ready detail.",
     avatarUrl: "https://i.pravatar.cc/200?img=25",
-    heroImageUrl: img("photo-1615874959474-d609969a20ed"),
+    heroImageUrl: "/images/bellweather-hero.jpg",
     discipline: "Interior Design",
     projectGalleries: [
       {
@@ -130,7 +130,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Warm-climate interiors built around how Austin light actually moves.",
     bio: "Casa Lumen designs specifically for Central Texas light — deep-set shading, cross-ventilation planning, and material choices that stay cool to the touch in August. The studio partners closely with local architects rather than working in isolation from the shell of the house.",
     avatarUrl: "https://i.pravatar.cc/200?img=19",
-    heroImageUrl: img("photo-1600566752355-35792bedcfea"),
+    heroImageUrl: "/images/casa-lumen-hero.jpg",
     discipline: "Interior Design",
     projectGalleries: [
       {
@@ -167,7 +167,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Interiors for mountain homes that don't try to look like ski lodges.",
     bio: "Form & Field works almost exclusively on mountain and foothill properties around Denver, deliberately avoiding the exposed-timber-and-antler cliché most clients expect. The studio favors restrained material palettes that let the landscape outside stay the visual focus.",
     avatarUrl: "https://i.pravatar.cc/200?img=56",
-    heroImageUrl: img("photo-1600121848594-d8644e57abab"),
+    heroImageUrl: "/images/form-field-hero.jpg",
     discipline: "Interior Design",
     projectGalleries: [
       {
@@ -204,7 +204,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Fully remote interior consulting for small apartments and rentals.",
     bio: "Ostrowski Interior Atelier specializes in renter-friendly interiors — projects where walls can't move and paint has to be approved by a landlord. The practice has become known for creative, fully reversible solutions: tension-rod room dividers, peel-and-stick everything done well, and furniture arrangements that solve genuinely awkward layouts.",
     avatarUrl: "https://i.pravatar.cc/200?img=37",
-    heroImageUrl: img("photo-1600566752355-35792bedcfea"),
+    heroImageUrl: "/images/ostrowski-hero.jpg",
     discipline: "Interior Design",
     projectGalleries: [
       {
@@ -234,7 +234,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Residential and small civic architecture, built to last a hundred years.",
     bio: "Halvorsen Architecture is a fifteen-person firm known across Denver for civic-scale thinking applied to private homes — durable envelopes, generous daylighting, and a refusal to specify anything that can't be repaired in fifty years. The firm also designs several small public buildings a year for local municipalities.",
     avatarUrl: "https://i.pravatar.cc/200?img=12",
-    heroImageUrl: img("photo-1487958449943-2429e8be8625"),
+    heroImageUrl: "/images/halvorsen-hero.jpg",
     discipline: "Architecture",
     projectGalleries: [
       {
@@ -271,7 +271,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Small-footprint, high-performance houses in the Pacific Northwest.",
     bio: "Atelier Dunmore designs exclusively Passive House-certified residences, treating energy performance as a design constraint rather than an afterthought bolted on at the end. The firm's work is compact by choice — most projects are under 1,800 square feet.",
     avatarUrl: "https://i.pravatar.cc/200?img=48",
-    heroImageUrl: img("photo-1449844908441-8829872d2607"),
+    heroImageUrl: "/images/dunmore-hero.jpg",
     discipline: "Architecture",
     projectGalleries: [
       {
@@ -308,7 +308,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Adaptive reuse specialists — old buildings, new programs.",
     bio: "Reyes Moreno Architects focuses on adaptive reuse: former warehouses, churches, and auto shops converted into homes and small commercial spaces across Central Texas. The firm's drawings always preserve and expose as much of a building's original structure as the new program allows.",
     avatarUrl: "https://i.pravatar.cc/200?img=63",
-    heroImageUrl: img("photo-1503387762-592deb58ef4e"),
+    heroImageUrl: "/images/reyes-moreno-hero.jpg",
     discipline: "Architecture",
     projectGalleries: [
       {
@@ -345,7 +345,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Remote architectural design for self-builders and owner-contractors.",
     bio: "Linden & Vance works with clients who are acting as their own general contractor, producing fully permit-ready drawing sets with a level of construction detail most firms reserve for their own site visits. All coordination happens over video call and shared model review.",
     avatarUrl: "https://i.pravatar.cc/200?img=22",
-    heroImageUrl: img("photo-1506744038136-46273834b3fb"),
+    heroImageUrl: "/images/linden-vance-hero.jpg",
     discipline: "Architecture",
     projectGalleries: [
       {
@@ -373,7 +373,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Stone, concrete, and steel residences built into Colorado hillsides.",
     bio: "Quarry Hill specializes in homes built into steep or difficult sites around the Front Range, where foundation and drainage engineering shape the design as much as the client's program does. The firm maintains an in-house structural engineer rather than outsourcing that coordination.",
     avatarUrl: "https://i.pravatar.cc/200?img=28",
-    heroImageUrl: img("photo-1449157291145-7efd050a4d0e"),
+    heroImageUrl: "/images/quarry-hill-hero.jpg",
     discipline: "Architecture",
     projectGalleries: [
       {
@@ -402,7 +402,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Small commercial and hospitality architecture across Central Texas.",
     bio: "Studio Obregón focuses on restaurants, cafes, and small hotels, treating back-of-house workflow as seriously as the public-facing design. The firm's principal spent five years working restaurant kitchens before becoming an architect, and it shows in the floor plans.",
     avatarUrl: "https://i.pravatar.cc/200?img=70",
-    heroImageUrl: img("photo-1497366754035-f200968a6e72"),
+    heroImageUrl: "/images/obregon-hero.jpg",
     discipline: "Architecture",
     projectGalleries: [
       {
@@ -433,7 +433,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Product design for fintech and healthtech teams shipping fast.",
     bio: "Pixel & Pace embeds directly into early-stage product teams for three-to-six month engagements, usually alongside an engineering team already in motion. The studio is known for turning around high-fidelity, dev-ready Figma files within a single week of a kickoff call.",
     avatarUrl: "https://i.pravatar.cc/200?img=5",
-    heroImageUrl: img("photo-1559028006-448665bd7c7f"),
+    heroImageUrl: "/images/pixel-pace-hero.jpg",
     discipline: "UI/UX Design",
     projectGalleries: [
       {
@@ -441,14 +441,14 @@ const rawProfiles: SeedInput[] = [
         year: 2025,
         description:
           "A full redesign of a banking app's core transfer flow, cutting the steps to send money from seven screens to three. Post-launch, the client reported a 22% drop in support tickets related to failed transfers.",
-        images: [img("photo-1551288049-bebda4e38f71")],
+        images: ["/images/pixel-pace-ledgerly-01.png"],
       },
       {
         title: "Carepath Patient Portal",
         year: 2024,
         description:
           "An accessibility-first redesign of a patient portal used heavily by an older demographic, including a full type-scale and contrast overhaul that brought the product to WCAG AA compliance across every screen.",
-        images: [img("photo-1551434678-e076c223a692")],
+        images: ["/images/pixel-pace-carepath-01.png"],
       },
     ],
     portfolioLinks: [{ label: "Studio Site", url: "https://pixelandpace.example.com" }],
@@ -468,7 +468,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "B2B SaaS design, from zero-to-one to scaling design systems.",
     bio: "Northfield specializes in early B2B SaaS products that need their first real design system, not just a prettier mockup. The team has built and documented design systems now in production at over a dozen Portland-area startups.",
     avatarUrl: "https://i.pravatar.cc/200?img=61",
-    heroImageUrl: img("photo-1460925895917-afdab827c52f"),
+    heroImageUrl: "/images/northfield-hero.jpg",
     discipline: "UI/UX Design",
     projectGalleries: [
       {
@@ -497,7 +497,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Research-first UX — no wireframe before five user interviews.",
     bio: "Clearview refuses to start visual design before running structured user research, usually five to eight interviews minimum. Clients occasionally push back on the timeline, but the studio holds the line, pointing to a near-total absence of post-launch redesigns across its project history.",
     avatarUrl: "https://i.pravatar.cc/200?img=52",
-    heroImageUrl: img("photo-1522071820081-009f0129c71c"),
+    heroImageUrl: "/images/clearview-hero.jpg",
     discipline: "UI/UX Design",
     projectGalleries: [
       {
@@ -505,7 +505,7 @@ const rawProfiles: SeedInput[] = [
         year: 2024,
         description:
           "Eight user interviews with field researchers revealed that the app's core workflow needed offline-first syncing, a requirement the client hadn't scoped before the research phase, saving a costly post-launch rebuild.",
-        images: [img("photo-1551434678-e076c223a692")],
+        images: ["/images/clearview-fieldnote-01.png"],
       },
     ],
     portfolioLinks: [{ label: "Studio Site", url: "https://clearviewux.example.com" }],
@@ -525,7 +525,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Brand and product design for direct-to-consumer companies.",
     bio: "Studio Anneke works at the intersection of brand identity and product UI, usually brought in when a company's visual identity and its app have drifted out of sync. The studio's deliverables always include both a brand refresh and the resulting component library.",
     avatarUrl: "https://i.pravatar.cc/200?img=39",
-    heroImageUrl: img("photo-1561070791-2526d30994b5"),
+    heroImageUrl: "/images/anneke-hero.jpg",
     discipline: "UI/UX Design",
     projectGalleries: [
       {
@@ -554,7 +554,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "UX for outdoor and travel brands, built for spotty connectivity.",
     bio: "Driftwood designs for apps used by people in the backcountry or mid-flight — meaning every flow is designed offline-first from day one, not patched in later. The studio's own team tests prototypes on real trailheads before calling anything done.",
     avatarUrl: "https://i.pravatar.cc/200?img=41",
-    heroImageUrl: img("photo-1551434678-e076c223a692"),
+    heroImageUrl: "/images/driftwood-hero.jpg",
     discipline: "UI/UX Design",
     projectGalleries: [
       {
@@ -583,7 +583,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Solo product designer for pre-seed founders, one project at a time.",
     bio: "Kessler Interface Studio is a single designer taking on one client at a time, deliberately limiting scope to avoid the context-switching that hurts quality on multi-client freelance work. Engagements are capped at six weeks by design.",
     avatarUrl: "https://i.pravatar.cc/200?img=66",
-    heroImageUrl: img("photo-1460925895917-afdab827c52f"),
+    heroImageUrl: "/images/kessler-hero.jpg",
     discipline: "UI/UX Design",
     projectGalleries: [
       {
@@ -613,7 +613,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Botanical and editorial illustration, ink-first and hand-finished.",
     bio: "Marigold Ink Studio works almost entirely in traditional ink before any digital color pass, giving every piece a visible hand even in commercial work. Clients include food and wellness brands who specifically want to avoid a vector-flat, overly digital look.",
     avatarUrl: "https://i.pravatar.cc/200?img=9",
-    heroImageUrl: img("photo-1513364776144-60967b0f800f"),
+    heroImageUrl: "/images/marigold-ink-hero.jpg",
     discipline: "Illustration",
     projectGalleries: [
       {
@@ -644,7 +644,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Editorial illustration for long-form journalism and essays.",
     bio: "Tomas Weir illustrates almost exclusively for magazines and long-form journalism, working fast — usually a 48-hour turnaround from manuscript to final art — without sacrificing the conceptual read each piece needs. His work has appeared in several national outlets' print and digital editions.",
     avatarUrl: "https://i.pravatar.cc/200?img=14",
-    heroImageUrl: img("photo-1513364776144-60967b0f800f"),
+    heroImageUrl: "/images/tomas-weir-hero.jpg",
     discipline: "Illustration",
     projectGalleries: [
       {
@@ -672,7 +672,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "A four-person studio for brand mascots and character systems.",
     bio: "Birchmark builds full character and mascot systems for brands, not just a single hero illustration — meaning every character ships with a documented expression sheet, pose library, and usage guidelines. The studio's work shows up across packaging, app icons, and animated spots.",
     avatarUrl: "https://i.pravatar.cc/200?img=47",
-    heroImageUrl: img("photo-1513364776144-60967b0f800f"),
+    heroImageUrl: "/images/birchmark-hero.jpg",
     discipline: "Illustration",
     projectGalleries: [
       {
@@ -701,7 +701,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Risograph-style illustration for independent publishers.",
     bio: "Ines Calloway designs specifically for risograph reproduction, limiting palettes to two or three flat spot colors from the start rather than converting full-color work after the fact. Independent publishers hire her precisely because the work is built for the medium's constraints, not despite them.",
     avatarUrl: "https://i.pravatar.cc/200?img=20",
-    heroImageUrl: img("photo-1513364776144-60967b0f800f"),
+    heroImageUrl: "/images/ines-calloway-hero.jpg",
     discipline: "Illustration",
     projectGalleries: [
       {
@@ -729,7 +729,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Textile-pattern illustration for home goods and apparel.",
     bio: "Thistle & Thread designs repeat patterns specifically engineered for textile printing — seamless tiling, pre-tested colorway variants, and production-ready files handed directly to mills. The three-person studio has pattern work currently in production at several mid-size home goods brands.",
     avatarUrl: "https://i.pravatar.cc/200?img=58",
-    heroImageUrl: img("photo-1513364776144-60967b0f800f"),
+    heroImageUrl: "/images/thistle-thread-hero.jpg",
     discipline: "Illustration",
     projectGalleries: [
       {
@@ -758,7 +758,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Scientific and natural-history illustration, field-sketched first.",
     bio: "Rowan Voss illustrates for natural history museums, field guides, and conservation nonprofits, beginning every commission with field sketching rather than photo reference alone. The resulting work is used in exhibit graphics as often as print.",
     avatarUrl: "https://i.pravatar.cc/200?img=3",
-    heroImageUrl: img("photo-1513364776144-60967b0f800f"),
+    heroImageUrl: "/images/rowan-voss-hero.jpg",
     discipline: "Illustration",
     projectGalleries: [
       {
@@ -789,7 +789,7 @@ const rawProfiles: SeedInput[] = [
     tagline: "Interior design for small hospitality and boutique retail.",
     bio: "Harlow & Finch designs small boutique hotels and retail spaces, bringing a residential sensibility to spaces that usually default to a generic hospitality look. The studio is newly independent after its founders spent six years at a larger hospitality design firm.",
     avatarUrl: "https://i.pravatar.cc/200?img=65",
-    heroImageUrl: img("photo-1618221195710-dd6b41faaea6"),
+    heroImageUrl: "/images/harlow-finch-hero.jpg",
     discipline: "Interior Design",
     projectGalleries: [
       {

@@ -1,36 +1,48 @@
-import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
-import { RoleSwitcher } from "@/components/RoleSwitcher";
 import { ToastProvider } from "@/components/ui/Toast";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+const switzer = localFont({
+  src: [
+    { path: "./fonts/Switzer-Variable.woff2", weight: "100 900", style: "normal" },
+    { path: "./fonts/Switzer-VariableItalic.woff2", weight: "100 900", style: "italic" },
+  ],
+  variable: "--font-switzer",
+  display: "swap",
+  fallback: ["Helvetica Neue", "Arial", "sans-serif"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
+const description =
+  "DesignBase is a directory of independent design studios — interiors, architecture, interface and illustration. Look at the work, then talk to the people who made it.";
 
 export const metadata: Metadata = {
-  title: "DesignBase — A directory of independent design studios",
-  description:
-    "DesignBase is a curated directory of interior designers, architects, UI/UX designers, and illustrators. Browse the work.",
+  title: {
+    default: "DesignBase — Independent design studios",
+    template: "%s — DesignBase",
+  },
+  description,
+  applicationName: "DesignBase",
+  openGraph: {
+    title: "DesignBase — Independent design studios",
+    description,
+    type: "website",
+    siteName: "DesignBase",
+  },
   icons: { icon: "/favicon.svg" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ececec",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-bg-base text-ink-primary">
+    <html lang="en" className={`${switzer.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col bg-stage font-body text-ink">
         <ToastProvider>
           {children}
-          <RoleSwitcher />
+          <div className="grain" aria-hidden="true" />
         </ToastProvider>
       </body>
     </html>

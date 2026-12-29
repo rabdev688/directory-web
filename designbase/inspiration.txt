@@ -1,0 +1,20 @@
+https://github.com/iurvish/uselayouts
+Accordion Gallery
+Testimonial Switcher
+https://horizonx.so/tools/road-path
+https://codepen.io/KevinGutowski/pen/QwNZYzL
+https://animate-ui.com/docs/skills
+https://uselayouts.com/docs/components/wheel-carousel
+https://uselayouts.com/docs/components/stacked-list
+https://uselayouts.com/docs/components/stack-scroll-reveal
+https://uselayouts.com/docs/components/card-folder
+https://motion.dev/examples/react-curtains-iris-clickhttps://uselayouts.com/docs/components/photo-albums
+https://uselayouts.com/docs/components/overlapping-slider
+https://uselayouts.com/docs/components/feature-carousel
+https://uselayouts.com/docs/components/app-profile
+
+fonts
+https://www.fontshare.com/fonts/zodiak
+https://www.fontshare.com/fonts/telma
+https://www.fontshare.com/fonts/britney
+https://www.fontshare.com/fonts/zina

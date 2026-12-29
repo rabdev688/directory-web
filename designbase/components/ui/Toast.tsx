@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check, AlertTriangle, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +25,7 @@ export function useToast() {
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const reduce = useReducedMotion();
 
   const show = useCallback((message: string, variant: "success" | "error" = "success") => {
     const id = Date.now() + Math.random();
@@ -35,32 +36,36 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={{ show }}>
       {children}
-      <div className="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 w-[calc(100%-2rem)] max-w-sm">
+      <div className="fixed bottom-4 right-4 z-[100] flex w-[calc(100%-2rem)] max-w-sm flex-col gap-2">
         <AnimatePresence>
           {toasts.map((t) => (
             <motion.div
               key={t.id}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
+              initial={reduce ? false : { opacity: 0, y: 16, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.97 }}
+              transition={reduce ? { duration: 0.01 } : { type: "spring", stiffness: 300, damping: 26 }}
               className={cn(
-                "flex items-start gap-3 border bg-bg-surface px-4 py-3 shadow-[0_8px_32px_rgba(46,37,33,0.08)]",
-                t.variant === "success" ? "border-line-hairline" : "border-danger/40"
+                "glass-strong flex items-start gap-3 rounded-card px-4 py-3",
+                t.variant === "error" && "ring-1 ring-danger/30"
               )}
             >
               {t.variant === "success" ? (
-                <Check className="h-4 w-4 shrink-0 mt-0.5 text-accent-clay" />
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/12 text-accent">
+                  <Check className="h-3.5 w-3.5" strokeWidth={2} />
+                </span>
               ) : (
-                <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-danger" />
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-danger/12 text-danger">
+                  <AlertTriangle className="h-3.5 w-3.5" strokeWidth={2} />
+                </span>
               )}
-              <p className="text-sm flex-1 text-ink-primary">{t.message}</p>
+              <p className="flex-1 text-sm text-ink">{t.message}</p>
               <button
                 onClick={() => setToasts((prev) => prev.filter((x) => x.id !== t.id))}
-                className="text-ink-secondary hover:text-ink-primary"
+                className="cursor-pointer text-ink-soft transition-colors hover:text-ink"
                 aria-label="Dismiss"
               >
-                <X className="h-3.5 w-3.5" />
+                <X className="h-4 w-4" />
               </button>
             </motion.div>
           ))}

@@ -61,20 +61,23 @@ function AdminContent() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-14 sm:px-10">
-      <h1 className="font-display mb-10 text-4xl">Editorial Review</h1>
+    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-8 sm:py-14">
+      <p className="meta">Review queue</p>
+      <h1 className="mt-2 font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[0.94] tracking-[-0.05em]">
+        Review studios.
+      </h1>
 
-      <div className="mb-14 grid grid-cols-3 gap-6 border-b border-line-hairline pb-8">
-        <Stat label="Total Studios" value={String(stats.totalProfiles)} />
+      <div className="mt-7 grid grid-cols-3 gap-2.5 sm:gap-4">
+        <Stat label="Total studios" value={String(stats.totalProfiles)} />
         <Stat label="Published" value={String(stats.publishedProfiles)} />
-        <Stat label="Total Enquiries" value={String(stats.totalEnquiries)} />
+        <Stat label="Enquiries" value={String(stats.totalEnquiries)} />
       </div>
 
-      <h2 className="font-display mb-6 text-2xl">Pending Review</h2>
+      <h2 className="mt-9 mb-3 font-display text-xl">Pending review</h2>
 
       {error && <ErrorState onRetry={load} />}
       {!error && pending === null && (
-        <div>
+        <div className="space-y-3">
           <ListRowSkeleton />
           <ListRowSkeleton />
         </div>
@@ -84,30 +87,21 @@ function AdminContent() {
       )}
 
       {!error && pending && pending.length > 0 && (
-        <table className="w-full text-left text-sm">
-          <thead>
-            <tr className="border-b border-line-hairline text-ink-secondary">
-              <th className="pb-3 font-normal">Studio</th>
-              <th className="pb-3 font-normal">Discipline</th>
-              <th className="pb-3 font-normal">Submitted</th>
-              <th className="pb-3 font-normal text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {pending.map((p) => (
-              <tr key={p.id} className="border-b border-line-hairline">
-                <td className="py-4 font-medium">{p.name}</td>
-                <td className="py-4 text-ink-secondary">{p.discipline}</td>
-                <td className="py-4 text-ink-secondary">{timeAgo(p.updatedAt)}</td>
-                <td className="py-4 text-right">
-                  <button onClick={() => setPanel({ profile: p, mode: "review" })} className="text-sm underline-grow text-accent-clay">
-                    Review
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <ul className="space-y-3">
+          {pending.map((p) => (
+            <li key={p.id} className="glass-soft flex flex-wrap items-center justify-between gap-4 rounded-card p-4 sm:p-5">
+              <div className="min-w-0">
+                <p className="font-display text-lg leading-tight">{p.name}</p>
+                <p className="meta mt-1">
+                  {p.discipline} · submitted {timeAgo(p.updatedAt)}
+                </p>
+              </div>
+              <Button variant="glass" size="sm" onClick={() => setPanel({ profile: p, mode: "review" })}>
+                Review
+              </Button>
+            </li>
+          ))}
+        </ul>
       )}
 
       <Modal
@@ -119,27 +113,29 @@ function AdminContent() {
         title={panel?.profile.name ?? ""}
       >
         {panel?.mode === "review" && (
-          <div className="space-y-6">
+          <div className="space-y-5">
             <div>
-              <p className="eyebrow mb-1">Tagline</p>
+              <p className="meta mb-1">Tagline</p>
               <p className="text-sm">{panel.profile.tagline}</p>
             </div>
             <div>
-              <p className="eyebrow mb-1">Bio</p>
-              <p className="text-sm text-ink-secondary">{panel.profile.bio}</p>
+              <p className="meta mb-1">Bio</p>
+              <p className="text-sm text-ink-soft">{panel.profile.bio}</p>
             </div>
             <div>
-              <p className="eyebrow mb-1">Projects ({panel.profile.projectGalleries.length})</p>
-              <ul className="space-y-1 text-sm text-ink-secondary">
+              <p className="meta mb-1">Projects ({panel.profile.projectGalleries.length})</p>
+              <ul className="space-y-1 text-sm text-ink-soft">
                 {panel.profile.projectGalleries.map((g) => (
-                  <li key={g.title}>• {g.title || "Untitled project"} ({g.year})</li>
+                  <li key={g.title}>
+                    • {g.title || "Untitled project"} ({g.year})
+                  </li>
                 ))}
               </ul>
             </div>
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-wrap gap-2 pt-2">
               <Button onClick={() => handleApprove(panel.profile)}>Approve</Button>
-              <Button variant="text" onClick={() => setPanel({ profile: panel.profile, mode: "changes" })}>
-                Request Changes
+              <Button variant="glass" onClick={() => setPanel({ profile: panel.profile, mode: "changes" })}>
+                Request changes
               </Button>
               <Button variant="danger" onClick={() => setPanel({ profile: panel.profile, mode: "reject" })}>
                 Reject
@@ -150,17 +146,21 @@ function AdminContent() {
 
         {(panel?.mode === "reject" || panel?.mode === "changes") && (
           <div className="space-y-4">
-            <p className="text-sm text-ink-secondary">
+            <p className="text-sm text-ink-soft">
               {panel.mode === "reject"
                 ? `Tell ${panel.profile.name} why this profile isn't a fit for DesignBase.`
                 : `Tell ${panel.profile.name} what needs to change before this can be published.`}
             </p>
             <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Reviewer notes…" />
-            <div className="flex justify-end gap-3">
-              <Button variant="text" onClick={() => setPanel({ profile: panel.profile, mode: "review" })}>
+            <div className="flex justify-end gap-2">
+              <Button variant="glass" onClick={() => setPanel({ profile: panel.profile, mode: "review" })}>
                 Cancel
               </Button>
-              <Button variant={panel.mode === "reject" ? "danger" : "primary"} onClick={handleConfirmPanel} disabled={!notes.trim()}>
+              <Button
+                variant={panel.mode === "reject" ? "danger" : "primary"}
+                onClick={handleConfirmPanel}
+                disabled={!notes.trim()}
+              >
                 Confirm
               </Button>
             </div>
@@ -173,9 +173,9 @@ function AdminContent() {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div>
-      <p className="eyebrow mb-1">{label}</p>
-      <p className="font-display text-3xl">{value}</p>
+    <div className="glass-soft rounded-tile px-4 py-4 sm:px-5">
+      <p className="meta">{label}</p>
+      <p className="tabular mt-1 font-display text-[clamp(1.6rem,3vw,2.2rem)] leading-none">{value}</p>
     </div>
   );
 }

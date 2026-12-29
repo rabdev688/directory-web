@@ -37,7 +37,7 @@ function DashboardContent() {
 
   if (error) {
     return (
-      <div className="mx-auto max-w-3xl px-6 py-14 sm:px-10">
+      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-8 sm:py-14">
         <ErrorState onRetry={load} />
       </div>
     );
@@ -45,7 +45,7 @@ function DashboardContent() {
 
   if (profile === undefined) {
     return (
-      <div className="mx-auto max-w-3xl px-6 py-14 sm:px-10">
+      <div className="mx-auto max-w-3xl space-y-3 px-4 py-10 sm:px-8 sm:py-14">
         <ListRowSkeleton />
         <ListRowSkeleton />
       </div>
@@ -54,12 +54,16 @@ function DashboardContent() {
 
   if (!profile) {
     return (
-      <div className="mx-auto max-w-lg px-6 py-28 text-center sm:px-10">
-        <h1 className="font-display mb-3 text-2xl">No portfolio page yet.</h1>
-        <p className="mb-6 text-sm text-ink-secondary">Create your DesignBase profile so clients can find your work.</p>
-        <Link href="/onboarding/1">
-          <Button>Start Your Portfolio</Button>
-        </Link>
+      <div className="mx-auto max-w-xl px-4 py-14 sm:px-8 sm:py-20">
+        <div className="glass-strong rounded-panel px-6 py-12 text-center sm:px-10">
+          <h1 className="font-display text-2xl">No portfolio page yet.</h1>
+          <p className="mt-2 mb-7 text-sm text-ink-soft">
+            Create your DesignBase profile so clients can find your work.
+          </p>
+          <Link href="/onboarding/1">
+            <Button variant="accent">Start your portfolio</Button>
+          </Link>
+        </div>
       </div>
     );
   }
@@ -70,61 +74,77 @@ function DashboardContent() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-14 sm:px-10">
-      <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-8 sm:py-14">
+      <div className="glass-strong flex flex-wrap items-start justify-between gap-4 rounded-panel p-6 sm:p-8">
         <div>
-          <h1 className="font-display text-3xl">Your Dashboard</h1>
-          <p className="mt-2 text-sm text-ink-secondary">
-            <StatusBadge status={profile.status} /> · Last updated {timeAgo(profile.updatedAt)}
+          <p className="meta">Provider dashboard</p>
+          <h1 className="mt-2 font-display text-3xl">Your dashboard</h1>
+          <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-ink-soft">
+            <StatusBadge status={profile.status} />
+            <span>Last updated {timeAgo(profile.updatedAt)}</span>
           </p>
         </div>
         <Link href="/onboarding/1">
-          <Button variant="text">Edit portfolio</Button>
+          <Button variant="glass">Edit portfolio</Button>
         </Link>
       </div>
 
       {profile.status === "changes_requested" && profile.reviewerNotes && (
-        <div className="mb-10 border-l-2 border-danger pl-4 text-sm">
-          <p className="mb-1 font-medium">Changes requested</p>
-          <p className="text-ink-secondary">{profile.reviewerNotes}</p>
+        <div className="mt-4 rounded-card bg-danger/8 p-5 text-sm ring-1 ring-danger/20">
+          <p className="mb-1 font-semibold text-danger">Changes requested</p>
+          <p className="text-ink-soft">{profile.reviewerNotes}</p>
         </div>
       )}
       {profile.status === "rejected" && profile.rejectionReason && (
-        <div className="mb-10 border-l-2 border-danger pl-4 text-sm">
-          <p className="mb-1 font-medium">Profile rejected</p>
-          <p className="text-ink-secondary">{profile.rejectionReason}</p>
+        <div className="mt-4 rounded-card bg-danger/8 p-5 text-sm ring-1 ring-danger/20">
+          <p className="mb-1 font-semibold text-danger">Profile rejected</p>
+          <p className="text-ink-soft">{profile.rejectionReason}</p>
         </div>
       )}
 
-      <h2 className="font-display mb-4 text-xl">Enquiries</h2>
+      <h2 className="mt-9 mb-3 font-display text-xl">Enquiries</h2>
       {enquiries === null && (
-        <div>
+        <div className="space-y-3">
           <ListRowSkeleton />
           <ListRowSkeleton />
         </div>
       )}
       {enquiries !== null && enquiries.length === 0 && (
-        <InboxEmptyState title="No enquiries yet." description="Once your page is published, messages from clients appear here." />
+        <InboxEmptyState
+          title="No enquiries yet."
+          description="Once your page is published, messages from clients appear here."
+        />
       )}
-      {enquiries !== null &&
-        enquiries.map((e) => (
-          <div key={e.id} className="flex flex-col gap-3 border-b border-line-hairline py-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2">
-                <p className="font-medium">{e.customerName}</p>
-                <span className="text-xs text-ink-secondary">{timeAgo(e.createdAt)}</span>
+      {enquiries !== null && enquiries.length > 0 && (
+        <div className="space-y-3">
+          {enquiries.map((e) => (
+            <div
+              key={e.id}
+              className="glass-soft flex flex-col gap-3 rounded-card p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
+            >
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2">
+                  <p className="font-medium">{e.customerName}</p>
+                  <span className="text-xs text-ink-soft">{timeAgo(e.createdAt)}</span>
+                </div>
+                <p className="mt-1 line-clamp-1 text-sm text-ink-soft">{e.message}</p>
               </div>
-              <p className="mt-1 line-clamp-1 text-sm text-ink-secondary">{e.message}</p>
+              <div className="w-40 shrink-0">
+                <Select
+                  value={e.status}
+                  onChange={(ev) => handleStatusChange(e.id, ev.target.value as Enquiry["status"])}
+                  aria-label={`Status for enquiry from ${e.customerName}`}
+                  className="h-11 rounded-full text-[13px]"
+                >
+                  <option value="new">New</option>
+                  <option value="contacted">Contacted</option>
+                  <option value="closed">Closed</option>
+                </Select>
+              </div>
             </div>
-            <div className="w-40">
-              <Select value={e.status} onChange={(ev) => handleStatusChange(e.id, ev.target.value as Enquiry["status"])}>
-                <option value="new">New</option>
-                <option value="contacted">Contacted</option>
-                <option value="closed">Closed</option>
-              </Select>
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
+      )}
     </div>
   );
 }

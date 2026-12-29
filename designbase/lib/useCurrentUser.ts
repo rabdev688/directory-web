@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { User } from "./types";
-import { getCurrentUser } from "./storage";
+import { getSessionUser } from "./auth";
 
 export function useCurrentUser() {
   const [user, setUser] = useState<User | null>(null);
@@ -11,8 +11,7 @@ export function useCurrentUser() {
   useEffect(() => {
     let active = true;
     async function load() {
-      setLoading(true);
-      const u = await getCurrentUser();
+      const u = await getSessionUser();
       if (active) {
         setUser(u);
         setLoading(false);
@@ -20,9 +19,11 @@ export function useCurrentUser() {
     }
     load();
     window.addEventListener("designbase:user-changed", load);
+    window.addEventListener("storage", load);
     return () => {
       active = false;
       window.removeEventListener("designbase:user-changed", load);
+      window.removeEventListener("storage", load);
     };
   }, []);
 
