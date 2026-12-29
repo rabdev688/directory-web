@@ -47,7 +47,7 @@ function ensureSeeded() {
 async function maybeFail() {
   const shouldFail = readJSON(KEYS.simulateErrors, false);
   if (shouldFail) {
-    throw new Error("Simulated network error — the directory service is temporarily unreachable.");
+    throw new Error("Network error — the directory service is temporarily unreachable.");
   }
 }
 

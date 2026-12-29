@@ -63,7 +63,7 @@ export default function ProfileDetailPage() {
       </div>
 
       <div className="mx-auto max-w-[1200px] px-5 pb-20 sm:px-8">
-        <div className="-mt-14 flex items-end gap-4">
+        <div className="flex items-end gap-4">
           <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-[12px] border-4 border-bg-base">
             <Image src={p.avatarUrl} alt={p.name} fill className="object-cover" />
           </div>

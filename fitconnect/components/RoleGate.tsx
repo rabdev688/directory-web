@@ -25,12 +25,16 @@ export function RoleGate({ allow, children }: { allow: Role[]; children: React.R
         <ShieldAlert className="h-10 w-10 text-neon-magenta" />
         <h1 className="font-display text-2xl font-bold">This area&apos;s locked for your current role.</h1>
         <p className="text-sm text-text-muted">
-          Switch your demo role with the control in the corner to view this page as a{" "}
-          {allow.join(" or ")}.
+          Sign in with an account that has {allow.join(" or ")} access to view this page.
         </p>
-        <Link href="/">
-          <Button variant="secondary">Back to home</Button>
-        </Link>
+        <div className="flex gap-3">
+          <Link href="/sign-in">
+            <Button variant="primary">Sign in</Button>
+          </Link>
+          <Link href="/">
+            <Button variant="secondary">Back to home</Button>
+          </Link>
+        </div>
       </div>
     );
   }

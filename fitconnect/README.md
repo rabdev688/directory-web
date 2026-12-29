@@ -17,14 +17,16 @@ npm run dev
 
 Then open http://localhost:3000.
 
-## Role switcher
+## Signing in / switching accounts
 
-A small utility control is pinned to the bottom-left corner of every page (never part of the product chrome). It lets you jump between the four demo roles without real authentication:
+There's no real backend yet, so `/sign-in` lists the available accounts to continue as instead of a password form:
 
-- **Visitor** — browses the public directory.
-- **Customer** (Jordan Pierce) — same as visitor, for enquiry-flow context.
+- **Guest** — browses the public directory with no account.
+- **Customer** (Jordan Pierce) — searches the directory and submits enquiries.
 - **Provider** (Reyes Performance Coaching) — has a profile in `pending` status; visit `/dashboard` to see it, or `/onboarding/1` to edit it.
-- **Staff / Admin** — visit `/admin` to review the pending queue (approve, reject, or request changes).
+- **Staff** — visit `/admin` to review the pending queue (approve, reject, or request changes).
+
+The account menu in the top-right of the nav lets you switch accounts or sign out at any time.
 
 ## Resetting seed data
 
@@ -37,6 +39,6 @@ localStorage.removeItem("fitconnect:users");
 location.reload();
 ```
 
-## Simulating an error state
+## Exercising the error state
 
 `lib/storage.ts` exposes `setSimulateErrors(true)` — call it from the console to make every storage call reject, to exercise the error/retry UI, then `setSimulateErrors(false)` to restore normal behavior.
