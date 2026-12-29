@@ -492,7 +492,7 @@ const rawProfiles: SeedInput[] = [
     reviewCount: 94,
     responseTimeHours: 9,
   },
-  // Non-published, for demoing the review workflow.
+  // Non-published; exercises the review workflow.
   {
     seedKey: "p25",
     ownerId: "user-provider-1",

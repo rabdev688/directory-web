@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg-base: #0a0a0f;
-  --color-bg-surface: #15151c;
-  --color-bg-surface-raised: #1e1e28;
-  --color-neon-lime: #c6ff3a;
-  --color-neon-magenta: #ff3ac6;
-  --color-neon-cyan: #3af0ff;
-  --color-text-primary: #f5f5f7;
-  --color-text-muted: #9a9aa8;
-  --color-border-subtle: #2a2a35;
-  --color-success: #4ade80;
-  --color-danger: #ff4d4d;
+  --color-bg-base: #05080b;
+  --color-bg-surface: #0e141c;
+  --color-bg-surface-raised: #141b24;
+  --color-neon-lime: #7fe3ff;
+  --color-neon-magenta: #ffb648;
+  --color-neon-cyan: #6fd6f2;
+  --color-text-primary: #f4f7fa;
+  --color-text-muted: #8a97a6;
+  --color-border-subtle: #1a212b;
+  --color-success: #6ee7b7;
+  --color-danger: #f2545b;
 
-  --font-display: var(--font-space-grotesk), "Space Grotesk", sans-serif;
-  --font-body: var(--font-inter), "Inter", sans-serif;
+  --font-display: var(--font-archivo), "Archivo", sans-serif;
+  --font-body: var(--font-nunito), "Nunito", sans-serif;
   --font-stat: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
 
   --radius-athletic: 12px;
@@ -39,13 +39,18 @@ body {
   font-family: var(--font-display);
 }
 
+.font-condensed {
+  font-family: var(--font-display);
+  font-stretch: 78%;
+}
+
 .font-stat {
   font-family: var(--font-stat);
   font-variant-numeric: tabular-nums;
 }
 
 .glow-lime {
-  box-shadow: 0 0 24px rgba(198, 255, 58, 0.25);
+  box-shadow: 0 0 24px rgba(127, 227, 255, 0.25);
 }
 
 .gradient-lime-cyan {

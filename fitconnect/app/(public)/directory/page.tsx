@@ -4,6 +4,7 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
 import { SlidersHorizontal, X } from "lucide-react";
 import { getPublishedProfiles } from "@/lib/storage";
 import type { DeliveryMode, Profile } from "@/lib/types";
@@ -11,6 +12,7 @@ import { SPECIALTY_OPTIONS } from "@/lib/types";
 import { ProfileGridSkeleton } from "@/components/ui/Skeleton";
 import { EmptyState, ErrorState } from "@/components/ui/EmptyState";
 import { Button } from "@/components/ui/Button";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils";
 
@@ -177,62 +179,87 @@ function DirectoryContent() {
 
           {!error && filtered.length > 0 && (
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {filtered.map((p) => (
-                <Link
-                  key={p.id}
-                  href={`/profile/${p.slug}`}
-                  className="group rounded-[12px] border border-border-subtle bg-bg-surface p-4 transition-all hover:-translate-y-1 hover:border-neon-lime/60 hover:shadow-[0_0_24px_rgba(198,255,58,0.25)]"
-                >
-                  <div className="relative mb-4 h-40 w-full overflow-hidden rounded-[8px]">
-                    <Image
-                      src={p.heroImageUrl}
-                      alt={p.name}
-                      fill
-                      className="object-cover"
-                      sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-                    />
-                  </div>
-                  <div className="mb-2 flex items-start justify-between gap-2">
-                    <h3 className="font-display font-bold group-hover:text-neon-lime">{p.name}</h3>
-                    <span className="font-stat shrink-0 text-xs text-neon-lime">★ {p.rating.toFixed(1)}</span>
-                  </div>
-                  <p className="mb-3 line-clamp-2 text-xs text-text-muted">{p.tagline}</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {p.specialties.slice(0, 2).map((s) => (
-                      <Badge key={s} color="magenta">
-                        {s}
-                      </Badge>
-                    ))}
-                    <Badge color="cyan">{p.location ? p.location.city : "Online"}</Badge>
-                  </div>
-                </Link>
-              ))}
+              <AnimatePresence mode="popLayout">
+                {filtered.map((p, i) => (
+                  <motion.div
+                    key={p.id}
+                    layout
+                    initial={{ opacity: 0, y: 36, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.45, delay: Math.min(i, 8) * 0.05 } }}
+                    exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.18 } }}
+                    transition={{ layout: { type: "spring", stiffness: 260, damping: 28 } }}
+                  >
+                    <TiltCard>
+                      <Link
+                        href={`/profile/${p.slug}`}
+                        className="group block p-4 outline-none"
+                      >
+                        <div className="relative mb-4 h-40 w-full overflow-hidden rounded-[8px]">
+                          <Image
+                            src={p.heroImageUrl}
+                            alt={p.name}
+                            fill
+                            loading={i < 3 ? "eager" : "lazy"}
+                            className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                            sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+                          />
+                        </div>
+                        <div className="mb-2 flex items-start justify-between gap-2">
+                          <h3 className="font-display font-bold group-hover:text-neon-lime">{p.name}</h3>
+                          <span className="font-stat shrink-0 text-xs text-neon-lime">★ {p.rating.toFixed(1)}</span>
+                        </div>
+                        <p className="mb-3 line-clamp-2 text-xs text-text-muted">{p.tagline}</p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {p.specialties.slice(0, 2).map((s) => (
+                            <Badge key={s} color="magenta">
+                              {s}
+                            </Badge>
+                          ))}
+                          <Badge color="cyan">{p.location ? p.location.city : "Online"}</Badge>
+                        </div>
+                      </Link>
+                    </TiltCard>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
             </div>
           )}
         </div>
       </div>
 
-      {mobileFiltersOpen && (
-        <div className="fixed inset-0 z-[85] flex items-end bg-black/70 sm:hidden" onClick={() => setMobileFiltersOpen(false)}>
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[85vh] w-full overflow-y-auto rounded-t-[16px] border-t border-border-subtle bg-bg-surface-raised p-5 pb-24"
+      <AnimatePresence>
+        {mobileFiltersOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setMobileFiltersOpen(false)}
+            className="fixed inset-0 z-[85] flex items-end bg-black/70 sm:hidden"
           >
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-display text-lg font-bold">Filters</h2>
-              <button onClick={() => setMobileFiltersOpen(false)} aria-label="Close filters">
-                <X className="h-5 w-5 text-text-muted" />
-              </button>
-            </div>
-            {FilterPanel}
-            <div className="fixed inset-x-0 bottom-0 border-t border-border-subtle bg-bg-surface-raised p-4">
-              <Button className="w-full" onClick={() => setMobileFiltersOpen(false)}>
-                Apply Filters
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
+            <motion.div
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "100%" }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[85vh] w-full overflow-y-auto rounded-t-[16px] border-t border-border-subtle bg-bg-surface-raised px-5 pt-5"
+            >
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="font-display text-lg font-bold">Filters</h2>
+                <button onClick={() => setMobileFiltersOpen(false)} aria-label="Close filters">
+                  <X className="h-5 w-5 text-text-muted" />
+                </button>
+              </div>
+              {FilterPanel}
+              <div className="sticky bottom-0 -mx-5 mt-6 border-t border-border-subtle bg-bg-surface-raised p-4">
+                <Button className="w-full" onClick={() => setMobileFiltersOpen(false)}>
+                  Apply Filters
+                </Button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

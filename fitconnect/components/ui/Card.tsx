@@ -11,9 +11,9 @@ export function Card({ className, hoverGlow = true, children, ...props }: CardPr
   return (
     <div
       className={cn(
-        "rounded-[12px] border border-border-subtle bg-bg-surface transition-all duration-200",
+        "rounded-[16px] border border-white/[0.08] bg-bg-surface transition-all duration-200",
         hoverGlow &&
-          "hover:-translate-y-1 hover:border-neon-lime/60 hover:shadow-[0_0_24px_rgba(198,255,58,0.25)]",
+          "hover:-translate-y-1 hover:border-neon-lime/50 hover:shadow-[0_0_24px_rgba(127,227,255,0.2)]",
         className
       )}
       {...props}
