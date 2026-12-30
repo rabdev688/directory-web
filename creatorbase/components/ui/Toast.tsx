@@ -29,35 +29,43 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   const show = useCallback((message: string, variant: "success" | "error" = "success") => {
     const id = Date.now() + Math.random();
     setToasts((prev) => [...prev, { id, message, variant }]);
-    setTimeout(() => setToasts((prev) => prev.filter((t) => t.id !== id)), 4000);
+    setTimeout(() => setToasts((prev) => prev.filter((t) => t.id !== id)), 4200);
   }, []);
 
   return (
     <ToastContext.Provider value={{ show }}>
       {children}
-      <div className="fixed bottom-6 right-6 z-[100] flex flex-col gap-2">
+      <div className="pointer-events-none fixed bottom-6 right-6 z-[100] flex flex-col gap-2">
         <AnimatePresence>
           {toasts.map((t) => (
             <motion.div
               key={t.id}
-              initial={{ opacity: 0, x: 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 24 }}
-              transition={{ duration: 0.18, ease: "easeOut" }}
+              initial={{ opacity: 0, x: 28, scale: 0.96 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{ opacity: 0, x: 28, scale: 0.96 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               className={cn(
-                "flex items-center gap-2 rounded-lg border bg-bg-surface px-4 py-3 text-sm shadow-sm",
-                t.variant === "success" ? "border-signal-teal/40" : "border-danger/40"
+                "pointer-events-auto flex max-w-sm items-center gap-3 rounded-xl border bg-bg-surface px-4 py-3 text-sm shadow-[0_16px_40px_-24px_rgba(0,0,0,0.5)]",
+                t.variant === "success" ? "border-border-subtle" : "border-danger/40"
               )}
             >
-              {t.variant === "success" ? (
-                <CheckCircle2 className="h-4 w-4 text-signal-teal" />
-              ) : (
-                <AlertCircle className="h-4 w-4 text-danger" />
-              )}
-              <span>{t.message}</span>
+              <span
+                className={cn(
+                  "flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full",
+                  t.variant === "success" ? "bg-signal-teal-tint" : "bg-[#fde8e8]"
+                )}
+              >
+                {t.variant === "success" ? (
+                  <CheckCircle2 className="h-4 w-4 text-[#0b8f80]" />
+                ) : (
+                  <AlertCircle className="h-4 w-4 text-danger" />
+                )}
+              </span>
+              <span className="flex-1 leading-snug">{t.message}</span>
               <button
                 onClick={() => setToasts((prev) => prev.filter((x) => x.id !== t.id))}
-                className="ml-1 text-ink-secondary hover:text-ink-primary"
+                aria-label="Dismiss"
+                className="text-ink-tertiary transition-colors hover:text-ink-primary"
               >
                 <X className="h-3.5 w-3.5" />
               </button>

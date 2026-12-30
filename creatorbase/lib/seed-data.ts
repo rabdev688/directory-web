@@ -1,6 +1,6 @@
 import type { Enquiry, Profile, User } from "./types";
 
-function demo(
+function demographics(
   youngSkew: boolean,
   topCountries: [string, string, string]
 ): Profile["audienceDemographics"] {
@@ -60,7 +60,7 @@ const seeds: Seed[] = [
     name: "Mara Jettinger",
     tagline: "Clean-girl skincare routines that actually cite the studies.",
     bio: "Mara reviews skincare actives with ingredient breakdowns and before/after tracking over 8-12 week windows, not single-use \"first impression\" videos. She's worked with 14 beauty brands on launch content, with every partnership disclosed in the first three seconds of the video. Her audience skews toward people who read INCI lists before buying.",
-    avatarUrl: "https://i.pravatar.cc/300?img=47",
+    avatarUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Beauty"],
     platforms: [
       { platform: "Instagram", handle: "@mara.skinfiles", followers: 184000, engagementRate: 4.8, avgViews: 62000 },
@@ -84,7 +84,7 @@ const seeds: Seed[] = [
     name: "Devon Okafor",
     tagline: "Phone and laptop reviews for people who keep devices 4+ years.",
     bio: "Devon tests durability and long-term software support, not day-one benchmarks — his teardown of three-year-old flagship phones still still gets cited in buying guides. He runs a public spreadsheet of every device he's reviewed with battery health logged monthly. Brands send him units knowing the review won't be flattering just because it's sponsored.",
-    avatarUrl: "https://i.pravatar.cc/300?img=12",
+    avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Tech Reviews"],
     platforms: [
       { platform: "YouTube", handle: "@devonteardown", followers: 221000, engagementRate: 5.2, avgViews: 98000 },
@@ -107,7 +107,7 @@ const seeds: Seed[] = [
     name: "Priya Shenoy",
     tagline: "Speedrun commentary and build guides for RPG completionists.",
     bio: "Priya streams blind RPG playthroughs four nights a week and posts edited highlight reels the next morning, so brands get both a live-audience read and an evergreen asset from one booking. She's known for turning down loot-box and gambling-adjacent sponsors outright, which her community brings up unprompted in comments. Her Discord has 19,000 members who actually discuss the games, not just clip drama.",
-    avatarUrl: "https://i.pravatar.cc/300?img=32",
+    avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Gaming"],
     platforms: [
       { platform: "YouTube", handle: "@priyaplaysrpgs", followers: 156000, engagementRate: 7.4, avgViews: 71000 },
@@ -130,7 +130,7 @@ const seeds: Seed[] = [
     name: "Theo Marsh",
     tagline: "Marathon training logs with the splits, not just the medal photo.",
     bio: "Theo posts full workout data (pace, heart rate zones, recovery notes) alongside every training video, aimed at mid-pack runners rather than elite athletes. He's paced three different brands' shoe launches through a full marathon training block instead of a single unboxing. His engagement comes mostly from long-form YouTube comments debating training philosophy.",
-    avatarUrl: "https://i.pravatar.cc/300?img=14",
+    avatarUrl: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Fitness"],
     platforms: [
       { platform: "Instagram", handle: "@theo.runs.data", followers: 67000, engagementRate: 5.9, avgViews: 21000 },
@@ -153,7 +153,7 @@ const seeds: Seed[] = [
     name: "Isla Novak",
     tagline: "Thrifted-to-styled outfit rebuilds, cost breakdown included.",
     bio: "Isla buys one thrifted piece per video and builds three outfits around it, showing total spend on screen the entire time. Her sponsors get folded into the \"one new piece\" slot rather than a separate ad read, which she says keeps completion rates high. She's turned a slow-fashion stance into a specific, repeatable format rather than a vague value statement.",
-    avatarUrl: "https://i.pravatar.cc/300?img=5",
+    avatarUrl: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Lifestyle"],
     platforms: [
       { platform: "TikTok", handle: "@isla.rebuilds", followers: 412000, engagementRate: 8.2, avgViews: 580000 },
@@ -176,7 +176,7 @@ const seeds: Seed[] = [
     name: "Reuben Katz",
     tagline: "Index-fund-first money talk for people starting from zero.",
     bio: "Reuben's content is built around a single repeated premise — most people need a boring, automated portfolio, not a hot stock tip — which he says costs him engagement but keeps his audience's trust. He's an ex-credit-analyst who shows real (anonymized) spreadsheet breakdowns of debt payoff plans viewers submit. He turns down every crypto and forex sponsor that reaches out, publicly, in the comments.",
-    avatarUrl: "https://i.pravatar.cc/300?img=33",
+    avatarUrl: "https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Finance"],
     platforms: [
       { platform: "YouTube", handle: "@reubenkatzmoney", followers: 134000, engagementRate: 4.4, avgViews: 51000 },
@@ -199,7 +199,7 @@ const seeds: Seed[] = [
     name: "Camille Fournier",
     tagline: "One ingredient, five weeknight dinners, under 30 minutes.",
     bio: "Camille builds each week's content around a single seasonal ingredient on sale that week at major grocery chains, which she says makes sponsor integrations feel useful instead of forced. She trained at a culinary school but dropped the fine-dining plating in favor of pans she admits she doesn't wash between shots. Her saved-post rate is unusually high for the niche, which she attributes to genuinely repeatable recipes.",
-    avatarUrl: "https://i.pravatar.cc/300?img=26",
+    avatarUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Food"],
     platforms: [
       { platform: "Instagram", handle: "@camille.one.ingredient", followers: 298000, engagementRate: 5.6, avgViews: 88000 },
@@ -222,7 +222,7 @@ const seeds: Seed[] = [
     name: "Noah Pryce",
     tagline: "Slow travel on points, with the exact redemption math shown.",
     bio: "Noah posts the actual point valuations and transfer ratios behind every trip, which has made him a go-to source for travel-rewards accuracy rather than destination inspiration alone. He stays a minimum of five nights everywhere he films to avoid the \"highlight reel\" problem he criticizes in the niche. Airlines and hotel groups work with him knowing he'll flag blackout dates and fine print on camera.",
-    avatarUrl: "https://i.pravatar.cc/300?img=51",
+    avatarUrl: "https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Travel"],
     platforms: [
       { platform: "YouTube", handle: "@noahpointsmath", followers: 92000, engagementRate: 4.9, avgViews: 34000 },
@@ -245,7 +245,7 @@ const seeds: Seed[] = [
     name: "Zuri Adebayo",
     tagline: "Drugstore dupes tested side-by-side against the $60 original.",
     bio: "Zuri films every comparison under the same ring light and camera settings so skin-tone and texture results stay comparable week to week, a format she built after getting tired of inconsistent dupe content. She discloses her exact wear-test duration (always 10 hours) in every caption. Her comment section functions almost like a product-testing forum at this point.",
-    avatarUrl: "https://i.pravatar.cc/300?img=20",
+    avatarUrl: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Beauty"],
     platforms: [
       { platform: "TikTok", handle: "@zuri.dupe.tests", followers: 526000, engagementRate: 9.4, avgViews: 710000 },
@@ -268,7 +268,7 @@ const seeds: Seed[] = [
     name: "Lukas Reinhardt",
     tagline: "Mechanical keyboard builds, sound-tested before and after.",
     bio: "Lukas records raw typing-sound audio before and after every mod so viewers can judge improvements themselves instead of taking his word for it. He maintains a public parts-sourcing doc for every build, including the ones brands didn't pay for. His audience is small but converts at an unusually high rate on affiliate links, per three separate brand reports he's shared publicly.",
-    avatarUrl: "https://i.pravatar.cc/300?img=8",
+    avatarUrl: "https://images.unsplash.com/photo-1546525848-3ce03ca516f6?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Tech Reviews"],
     platforms: [
       { platform: "YouTube", handle: "@lukasbuilds", followers: 38000, engagementRate: 8.9, avgViews: 22000 },
@@ -287,7 +287,7 @@ const seeds: Seed[] = [
     name: "Hana Takamori",
     tagline: "Cozy co-op games, full commentary, zero jump-scares promised.",
     bio: "Hana built her channel specifically for viewers who find most gaming content too loud or stressful, and she's explicit in every video description about tone before anyone presses play. Her co-op playthroughs with her partner have become a recurring \"series\" format brands can sponsor across multiple episodes. She caps sponsor reads at 45 seconds, no exceptions, which she states up front in rate conversations.",
-    avatarUrl: "https://i.pravatar.cc/300?img=44",
+    avatarUrl: "https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Gaming"],
     platforms: [
       { platform: "YouTube", handle: "@hanaplayscozy", followers: 83000, engagementRate: 6.8, avgViews: 29000 },
@@ -307,7 +307,7 @@ const seeds: Seed[] = [
     name: "Oscar Lindqvist",
     tagline: "Home gym builds for small apartments, under $800 total spend.",
     bio: "Oscar films exclusively in his own 400-square-foot apartment setup, which he says keeps the content honest about what's actually realistic for most renters. Every equipment review includes a noise-level test recorded at 11pm, since that's when most of his audience trains. He's declined supplement sponsorships twice on camera, explaining his reasoning in full.",
-    avatarUrl: "https://i.pravatar.cc/300?img=15",
+    avatarUrl: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Fitness"],
     platforms: [
       { platform: "TikTok", handle: "@oscar.small.gym", followers: 156000, engagementRate: 7.1, avgViews: 198000 },
@@ -327,7 +327,7 @@ const seeds: Seed[] = [
     name: "Beatrix Collard",
     tagline: "Capsule wardrobes built to last five years, cost-per-wear tracked",
     bio: "Beatrix tracks and publishes cost-per-wear on every garment in her capsule a full year after purchase, which has made her one of the few creators in the niche with real longevity data instead of launch-day impressions. She only accepts brand partners whose pieces she's willing to track for that long. Her community spreadsheet template for cost-per-wear tracking has been downloaded over 40,000 times.",
-    avatarUrl: "https://i.pravatar.cc/300?img=29",
+    avatarUrl: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Lifestyle"],
     platforms: [
       { platform: "Instagram", handle: "@beatrix.capsule", followers: 141000, engagementRate: 3.9, avgViews: 31000 },
@@ -346,7 +346,7 @@ const seeds: Seed[] = [
     name: "Sana Rahman",
     tagline: "Behavioral money habits explained with real client stories.",
     bio: "Sana, a former financial counselor, builds every video around a specific anonymized client scenario rather than abstract advice, which she says makes the behavioral traps easier to recognize in your own spending. She discloses exactly how much any sponsor paid directly in the video, a practice she adopted after an FTC complaint hit a competitor. Brands that have worked with her report unusually low unsubscribe/unfollow rates after sponsored posts.",
-    avatarUrl: "https://i.pravatar.cc/300?img=23",
+    avatarUrl: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Finance"],
     platforms: [
       { platform: "TikTok", handle: "@sana.money.stories", followers: 189000, engagementRate: 6.6, avgViews: 240000 },
@@ -366,7 +366,7 @@ const seeds: Seed[] = [
     name: "Finn Harcourt",
     tagline: "Street food city guides, one neighborhood per video.",
     bio: "Finn spends a minimum of four days in a single neighborhood before filming, talking to vendors in person rather than relying on \"best of\" lists compiled online. He includes exact prices in local currency and a map overlay for every stop, which tourism boards specifically request from him. He's turned down two destination partnerships after visiting because the experience didn't match the pitch.",
-    avatarUrl: "https://i.pravatar.cc/300?img=52",
+    avatarUrl: "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Travel", "Food"],
     platforms: [
       { platform: "YouTube", handle: "@finneatscities", followers: 112000, engagementRate: 5.1, avgViews: 42000 },
@@ -386,7 +386,7 @@ const seeds: Seed[] = [
     name: "Odalys Marín",
     tagline: "Indie horror games played with the lights on, commentary-first.",
     bio: "Odalys plays almost exclusively indie horror titles under 50,000 wishlists, which she says gives small studios the kind of coverage they can't get from bigger channels. Her reaction content is deliberately restrained — she's spoken openly about not wanting to perform fear for clicks. Developers routinely credit her playthroughs with meaningful spikes in wishlist conversions.",
-    avatarUrl: "https://i.pravatar.cc/300?img=38",
+    avatarUrl: "https://images.unsplash.com/photo-1499996860823-5214fcc65f8f?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Gaming"],
     platforms: [
       { platform: "YouTube", handle: "@odalysplays", followers: 64000, engagementRate: 6.2, avgViews: 26000 },
@@ -406,7 +406,7 @@ const seeds: Seed[] = [
     name: "Grant Oyelaran",
     tagline: "Calisthenics progressions filmed from day one of each skill.",
     bio: "Grant documents every skill (planche, front lever, handstand) from the very first failed attempt, not just the final clean rep, which he says is the content most requested by his audience. He runs a free progression tracker spreadsheet that over 60,000 people have copied. He turns most brand pitches into multi-week documented progressions rather than single posts, which brands increasingly request specifically.",
-    avatarUrl: "https://i.pravatar.cc/300?img=11",
+    avatarUrl: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Fitness"],
     platforms: [
       { platform: "Instagram", handle: "@grant.progressions", followers: 234000, engagementRate: 5.3, avgViews: 71000 },
@@ -426,7 +426,7 @@ const seeds: Seed[] = [
     name: "Wren Castellano",
     tagline: "Rental-friendly home updates, all fully reversible.",
     bio: "Wren only shows updates that don't violate a standard lease — peel-and-stick everything, tension rods, no drilling — after years of renters asking for alternatives to homeowner-focused content. Every video lists total cost and time-to-complete up front, in the first ten seconds. Her removable-wallpaper breakdown has become something of a reference video that brands ask to be compared against.",
-    avatarUrl: "https://i.pravatar.cc/300?img=19",
+    avatarUrl: "https://images.unsplash.com/photo-1541101767792-f9b2b1c4f127?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Lifestyle"],
     platforms: [
       { platform: "TikTok", handle: "@wren.rental.friendly", followers: 367000, engagementRate: 8.7, avgViews: 495000 },
@@ -446,7 +446,7 @@ const seeds: Seed[] = [
     name: "Milo Vance",
     tagline: "Side-by-side laptop benchmarks under real creative workloads.",
     bio: "Milo runs every laptop he reviews through the same three editing/rendering benchmarks on camera, timed, rather than citing manufacturer specs. He maintains a public comparison spreadsheet across 40+ devices he's tested since 2022. His review of thermal throttling under sustained load is frequently linked in r/buildapc-adjacent communities as a reference.",
-    avatarUrl: "https://i.pravatar.cc/300?img=7",
+    avatarUrl: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Tech Reviews"],
     platforms: [
       { platform: "YouTube", handle: "@milobenchmarks", followers: 298000, engagementRate: 4.6, avgViews: 112000 },
@@ -465,7 +465,7 @@ const seeds: Seed[] = [
     name: "Nadia Brennan",
     tagline: "Budget skincare dupes with pH strips, not just vibes.",
     bio: "Nadia tests pH and basic formulation claims with strips and a cheap refractometer on camera, which has made her one of the few beauty creators actually measuring anything rather than describing texture. Dermatologist followers occasionally correct her methodology in comments, and she pins and responds to those corrections rather than deleting them. Her \"receipts\" format has been copied by several larger accounts.",
-    avatarUrl: "https://i.pravatar.cc/300?img=41",
+    avatarUrl: "https://images.unsplash.com/photo-1554151228-14d9def656e4?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Beauty"],
     platforms: [
       { platform: "Instagram", handle: "@nadia.receipts", followers: 76000, engagementRate: 5.7, avgViews: 24000 },
@@ -485,7 +485,7 @@ const seeds: Seed[] = [
     name: "Casimir Dubois",
     tagline: "Co-op board game teaches, filmed with first-time players.",
     bio: "Casimir teaches each game to genuine first-timers on camera, unedited reaction and all, instead of a scripted rules explainer — he says confusion is the most useful signal for whether a game's onboarding actually works. Publishers specifically request he not pre-brief his players. His rulebook \"first five minutes\" format has become a standard ask from board game publishers launching on Kickstarter.",
-    avatarUrl: "https://i.pravatar.cc/300?img=17",
+    avatarUrl: "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Gaming"],
     platforms: [
       { platform: "YouTube", handle: "@casimirplays", followers: 51000, engagementRate: 6.9, avgViews: 19000 },
@@ -504,7 +504,7 @@ const seeds: Seed[] = [
     name: "Esme Falcón",
     tagline: "Mobility and joint-care routines for people who sit all day.",
     bio: "Esme, a physical therapist by training, builds every routine around desk-job-specific joint complaints submitted by her audience rather than generic stretching content. She cites the specific mechanism (not just \"it feels good\") behind every movement she posts. Equipment brands send her products knowing she'll flag anything she thinks is unsafe for beginners, on camera, before agreeing to post.",
-    avatarUrl: "https://i.pravatar.cc/300?img=36",
+    avatarUrl: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Fitness"],
     platforms: [
       { platform: "Instagram", handle: "@esme.mobility", followers: 198000, engagementRate: 6.4, avgViews: 54000 },
@@ -524,7 +524,7 @@ const seeds: Seed[] = [
     name: "Tobias Lindgren",
     tagline: "Crypto-skeptic explainer breaking down what the whitepapers skip.",
     bio: "Tobias reads project whitepapers in full on camera and flags specific omissions — team vesting schedules, token unlock cliffs — that marketing material leaves out. He's rejected sponsorship from every token project that's approached him, a policy he states in every video description. His content is cited more often by skeptics than true believers, which he says is exactly the audience he wants.",
-    avatarUrl: "https://i.pravatar.cc/300?img=4",
+    avatarUrl: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Finance", "Tech Reviews"],
     platforms: [
       { platform: "YouTube", handle: "@tobiasreadswhitepapers", followers: 87000, engagementRate: 5.5, avgViews: 31000 },
@@ -544,7 +544,7 @@ const seeds: Seed[] = [
     name: "Juniper Ashworth",
     tagline: "Solo-female road trips through places her followers suggest.",
     bio: "Juniper lets her audience vote on her next stop via a poll a week in advance, then films whatever happens, planned or not. She's explicit about costs, safety precautions and what went wrong on each leg, including footage she could easily have cut. Tourism boards in smaller, less-visited regions have specifically sought her out because of that unpolished, vote-driven format.",
-    avatarUrl: "https://i.pravatar.cc/300?img=48",
+    avatarUrl: "https://images.unsplash.com/photo-1564564321837-a57b7070ac4f?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Travel"],
     platforms: [
       { platform: "TikTok", handle: "@juniper.votes.next", followers: 289000, engagementRate: 8.1, avgViews: 380000 },
@@ -559,13 +559,13 @@ const seeds: Seed[] = [
     status: "published",
     createdAt: "2025-07-29T10:00:00.000Z",
   },
-  // 25: pending, owned by the provider fixture
+  // Profile awaiting review — owned by the creator workspace account
   {
     id: "p25",
     name: "Arlo Benedetti",
     tagline: "Weeknight pasta from scratch, timed against the grocery-store box.",
     bio: "Arlo makes fresh pasta on a 25-minute clock, racing it directly against a store-bought box cooking in parallel, to make the case that from-scratch isn't as slow as people assume. He posts the full ingredient cost per serving every time. He's building toward a sponsor-ready rate card but hasn't run a paid partnership yet.",
-    avatarUrl: "https://i.pravatar.cc/300?img=55",
+    avatarUrl: "https://images.unsplash.com/photo-1463453091185-61582044d556?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Food"],
     platforms: [
       { platform: "TikTok", handle: "@arlo.pasta.clock", followers: 31000, engagementRate: 6.8, avgViews: 42000 },
@@ -580,13 +580,13 @@ const seeds: Seed[] = [
     ownerId: "user-provider-1",
     createdAt: "2025-12-18T12:00:00.000Z",
   },
-  // 26: changes_requested
+  // Profile with review feedback from the Trust & Safety team
   {
     id: "p26",
     name: "Dash Okonkwo",
     tagline: "Courtside breakdowns of rookie contracts and cap-space math.",
     bio: "Dash explains basketball front-office decisions through the actual salary-cap mechanics, not just hot takes about who should have been drafted. He's requested changes to his media kit twice to make his sponsorship disclosures clearer after editorial review flagged ambiguous phrasing. His audience leans heavily toward fans who also follow the business side of the league.",
-    avatarUrl: "https://i.pravatar.cc/300?img=59",
+    avatarUrl: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=300&h=300&q=80",
     niche: ["Lifestyle"],
     platforms: [
       { platform: "YouTube", handle: "@dashcapmath", followers: 58000, engagementRate: 5.0, avgViews: 20000 },
@@ -615,7 +615,7 @@ export const seedProfiles: Profile[] = seeds.map((s) => ({
   avatarUrl: s.avatarUrl,
   niche: s.niche,
   platforms: s.platforms,
-  audienceDemographics: demo(s.youngSkew, s.countries),
+  audienceDemographics: demographics(s.youngSkew, s.countries),
   mediaKitUrl: s.mediaKitUrl,
   collaborationTypes: s.collaborationTypes,
   rateCard: s.rateCard,

@@ -1,77 +1,268 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg-base: #f6f7fb;
+  /* Surfaces */
+  --color-bg-base: #f4f4f4;
   --color-bg-surface: #ffffff;
-  --color-bg-dark-panel: #111827;
-  --color-ink-primary: #0f1222;
-  --color-ink-secondary: #6b7280;
-  --color-signal-violet: #6d5ef8;
-  --color-signal-violet-tint: #efecfe;
+  --color-bg-dark-panel: #141414;
+  --color-bg-navy: #262659;
+
+  /* Ink */
+  --color-ink-primary: #0d0d0d;
+  --color-ink-secondary: #6b6b6b;
+  --color-ink-tertiary: #a1a1a6;
+
+  /* Brand signals */
+  --color-signal-violet: #5b4bf5;
+  --color-signal-violet-tint: #ece9ff;
+  --color-signal-lavender: #c9b8ff;
+  --color-signal-pink: #ffa3d1;
   --color-signal-teal: #14c9b5;
-  --color-signal-teal-tint: #e3faf7;
+  --color-signal-teal-tint: #e0f7f4;
   --color-signal-amber: #f5a623;
-  --color-border-subtle: #e4e6ed;
+
+  /* Lines & status */
+  --color-border-subtle: #e6e6e8;
   --color-success: #17b26a;
   --color-danger: #f04438;
 
-  --font-display: var(--font-grotesk);
-  --font-body: var(--font-grotesk);
-  --font-mono: var(--font-plex-mono);
+  /* Type — Clash Grotesk (display) + Switzer (body), from Fontshare */
+  --font-display: "Clash Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Switzer", ui-sans-serif, system-ui, sans-serif;
 }
 
-body {
-  background: var(--color-bg-base);
-  color: var(--color-ink-primary);
-  font-family: var(--font-body);
-  font-size: 14px;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-bg-base);
+    color: var(--color-ink-primary);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-signal-lavender);
+    color: var(--color-ink-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal-violet);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #d4d4d8;
+    border: 3px solid var(--color-bg-base);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a6;
+  }
 }
 
-.font-display {
-  font-family: var(--font-display);
-  letter-spacing: -0.01em;
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .font-tabular {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  .eyebrow {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ink-secondary);
+  }
+
+  .text-gradient {
+    background: linear-gradient(100deg, #5b4bf5 0%, #9b7bff 45%, #ffa3d1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-dark {
+    background: linear-gradient(100deg, #ffffff 0%, #c9b8ff 55%, #ffa3d1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .dot-grid-bg {
+    background-image: radial-gradient(circle, rgba(13, 13, 13, 0.09) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  .dot-grid-dark {
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .mesh-blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(70px);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .card-hover {
+    transition:
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.25s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-3px);
+    border-color: rgba(13, 13, 13, 0.14);
+    box-shadow: 0 18px 40px -24px rgba(13, 13, 13, 0.35);
+  }
+
+  .metric-card-hover {
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.25s ease;
+  }
+
+  .metric-card-hover::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-signal-violet), var(--color-signal-pink));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .metric-card-hover:hover::before {
+    transform: scaleX(1);
+  }
+
+  .metric-card-hover:hover {
+    transform: translateY(-3px);
+    border-color: rgba(13, 13, 13, 0.14);
+    box-shadow: 0 18px 40px -24px rgba(13, 13, 13, 0.35);
+  }
+
+  .animate-marquee {
+    animation: marquee 42s linear infinite;
+  }
+
+  .animate-marquee-fast {
+    animation: marquee 26s linear infinite;
+  }
+
+  .animate-float {
+    animation: float 7s ease-in-out infinite;
+  }
+
+  .animate-gradient-x {
+    background-size: 200% 200%;
+    animation: gradient-shift 8s ease infinite;
+  }
+
+  .skeleton-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skeleton-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+    animation: shimmer 1.6s infinite;
+  }
 }
 
-.font-mono-num {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
-.eyebrow {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-ink-secondary);
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
 }
 
-.metric-card-hover {
-  position: relative;
-  overflow: hidden;
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
-.metric-card-hover::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--color-signal-violet);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.2s ease;
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
 }
 
-.metric-card-hover:hover::before {
-  transform: scaleX(1);
-}
-
-.metric-card-hover:hover {
-  border-color: var(--color-signal-violet);
-}
-
-.dot-grid-bg {
-  background-image: radial-gradient(circle, var(--color-border-subtle) 1px, transparent 1px);
-  background-size: 16px 16px;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
