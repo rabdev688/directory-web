@@ -5,12 +5,19 @@ import type { Profile } from "@/lib/types";
 import { CardBody, CardContainer, CardItem } from "@/components/aceternity/3d-card";
 import { PlatformBadge } from "@/components/ui/Badge";
 import { CreatorCardSkeleton } from "@/components/ui/Skeleton";
-import { formatFollowers, formatPercent } from "@/lib/utils";
+import { formatFollowers, formatPercent, parseMinRate } from "@/lib/utils";
 import { Reveal } from "./Reveal";
+
+const MIN_FOLLOWERS = 100_000;
 
 export function TopCreators({ profiles }: { profiles: Profile[] | null }) {
   const top = profiles
-    ?.map((p) => ({ profile: p, best: p.platforms.reduce((a, b) => (b.engagementRate > a.engagementRate ? b : a)) }))
+    ?.flatMap((p) => {
+      const large = p.platforms.filter((s) => s.followers >= MIN_FOLLOWERS);
+      return large.length
+        ? [{ profile: p, best: large.reduce((a, b) => (b.engagementRate > a.engagementRate ? b : a)) }]
+        : [];
+    })
     .sort((a, b) => b.best.engagementRate - a.best.engagementRate)
     .slice(0, 4);
 
@@ -18,7 +25,7 @@ export function TopCreators({ profiles }: { profiles: Profile[] | null }) {
     <section id="featured" className="scroll-mt-24 mx-auto max-w-[1400px] px-6 pb-24 sm:pb-32">
       <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <h2 className="font-display text-4xl leading-[1.08] font-bold tracking-[-0.03em] sm:text-5xl">
-          Highest engagement right now.
+          Over 100K followers, and still engaged.
         </h2>
         <Link
           href="/directory"
@@ -51,13 +58,26 @@ export function TopCreators({ profiles }: { profiles: Profile[] | null }) {
                         <h3 className="font-display text-base font-semibold">{p.name}</h3>
                         <PlatformBadge platform={best.platform} />
                       </CardItem>
+                      <p className="mt-1 text-xs text-ink-secondary">
+                        {best.handle} · {p.location}
+                      </p>
                       <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-secondary">{p.tagline}</p>
                       <CardItem
                         translateZ={24}
-                        className="w-full font-tabular mt-auto flex items-baseline justify-between pt-5"
+                        className="w-full font-tabular mt-auto pt-5"
                       >
-                        <span className="text-2xl font-semibold">{formatPercent(best.engagementRate)}</span>
-                        <span className="text-sm text-ink-secondary">{formatFollowers(best.followers)}</span>
+                        <dl className="grid grid-cols-3 gap-2 border-t border-border-subtle pt-4">
+                          {[
+                            ["Followers", formatFollowers(best.followers)],
+                            ["Engagement", formatPercent(best.engagementRate)],
+                            ["Rates from", `$${parseMinRate(p.rateCard).toLocaleString("en-US")}`],
+                          ].map(([label, value]) => (
+                            <div key={label} className="flex flex-col-reverse">
+                              <dt className="text-xs text-ink-secondary">{label}</dt>
+                              <dd className="text-lg font-semibold">{value}</dd>
+                            </div>
+                          ))}
+                        </dl>
                       </CardItem>
                     </Link>
                   </CardBody>

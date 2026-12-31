@@ -10,6 +10,7 @@ import { createEnquiry } from "@/lib/storage";
 import { FieldWrap, Input, Textarea } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
+import { formatHours } from "@/lib/utils";
 
 const schema = z.object({
   brandName: z.string().min(2, "Enter your brand or agency name."),
@@ -20,7 +21,15 @@ const schema = z.object({
 
 type FormValues = z.infer<typeof schema>;
 
-export function EnquiryForm({ profileId, creatorName }: { profileId: string; creatorName: string }) {
+export function EnquiryForm({
+  profileId,
+  creatorName,
+  replyHours,
+}: {
+  profileId: string;
+  creatorName: string;
+  replyHours?: number;
+}) {
   const [sent, setSent] = useState(false);
   const { show } = useToast();
   const {
@@ -52,7 +61,7 @@ export function EnquiryForm({ profileId, creatorName }: { profileId: string; cre
         </span>
         <p className="font-display text-[15px] font-semibold">Request sent to {creatorName}</p>
         <p className="mt-1.5 text-sm text-ink-secondary">
-          They&apos;ll reply to the email on your request — average first response is 18 hours.
+          They&apos;ll reply to the email on your request{replyHours ? `, usually within ${formatHours(replyHours)}` : ""}.
         </p>
         <button
           onClick={() => setSent(false)}
@@ -105,7 +114,7 @@ export function EnquiryForm({ profileId, creatorName }: { profileId: string; cre
         {!isSubmitting && <Send className="h-4 w-4" />}
       </Button>
       <p className="text-center text-[11px] text-ink-tertiary">
-        Typical reply time: 18 hours · No fee to browse
+        {replyHours ? `Usually replies within ${formatHours(replyHours)} · ` : ""}No fee to browse
       </p>
     </form>
   );

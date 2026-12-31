@@ -1,8 +1,12 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+/** The server renders the hidden state, so reduced motion has to be handled in CSS to stay visible. */
+const REDUCED = "motion-reduce:opacity-100! motion-reduce:transform-none!";
 
 interface RevealProps {
   children: React.ReactNode;
@@ -14,12 +18,9 @@ interface RevealProps {
 
 /** Scroll-triggered fade + rise. Respects prefers-reduced-motion. */
 export function Reveal({ children, delay = 0, y = 26, className, once = true }: RevealProps) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
-
   return (
     <motion.div
-      className={className}
+      className={cn(REDUCED, className)}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once, margin: "-70px" }}
@@ -44,9 +45,6 @@ export function RevealGroup({
   delay?: number;
   once?: boolean;
 }) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
-
   return (
     <motion.div
       className={className}
@@ -71,7 +69,7 @@ export function RevealItem({
 }) {
   return (
     <motion.div
-      className={className}
+      className={cn(REDUCED, className)}
       variants={{ hidden: { opacity: 0, y }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } }}
     >
       {children}

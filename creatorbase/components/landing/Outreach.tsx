@@ -6,6 +6,7 @@ import { FileCheck2 } from "lucide-react";
 import type { Profile } from "@/lib/types";
 import { AnimatedBeam } from "@/components/magicui/animated-beam";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { formatHours } from "@/lib/utils";
 import { Reveal } from "./Reveal";
 
 const STEPS = [
@@ -40,7 +41,9 @@ const CreatorNode = forwardRef<HTMLDivElement, { profile?: Profile }>(({ profile
         <Image src={profile.avatarUrl} alt="" width={40} height={40} className="h-10 w-10 rounded-md object-cover" />
         <span className="hidden sm:block">
           <span className="block text-sm font-semibold">{profile.name}</span>
-          <span className="block text-xs text-ink-secondary">{profile.collaborationTypes[0]}</span>
+          <span className="block text-xs text-ink-secondary">
+            {profile.replyHours ? `Replies within ${formatHours(profile.replyHours)}` : profile.location}
+          </span>
         </span>
       </>
     ) : (
@@ -51,6 +54,7 @@ const CreatorNode = forwardRef<HTMLDivElement, { profile?: Profile }>(({ profile
 CreatorNode.displayName = "CreatorNode";
 
 export function Outreach({ profiles }: { profiles: Profile[] | null }) {
+  const matches = profiles?.filter((p) => p.niche.includes("Beauty"));
   const container = useRef<HTMLDivElement>(null);
   const brief = useRef<HTMLDivElement>(null);
   const hub = useRef<HTMLDivElement>(null);
@@ -69,19 +73,25 @@ export function Outreach({ profiles }: { profiles: Profile[] | null }) {
             className="relative z-10 w-24 rounded-2xl border border-border-subtle bg-bg-surface p-3 sm:w-40 sm:p-4"
           >
             <FileCheck2 className="mb-3 h-5 w-5 text-signal-violet" />
-            <p className="text-sm font-semibold">Your brief</p>
-            <p className="mt-1 hidden text-xs text-ink-secondary sm:block">Sponsored post, spring launch</p>
+            <p className="text-sm font-semibold">Vitamin C serum launch</p>
+            <p className="mt-1 hidden text-xs text-ink-secondary sm:block">Two TikToks and one Reel, live in March</p>
           </div>
           <div
             ref={hub}
-            className="font-display relative z-10 flex h-14 w-14 items-center justify-center rounded-xl bg-bg-dark-panel text-xl font-bold text-white sm:h-16 sm:w-16"
+            className="font-display relative z-10 flex h-14 w-14 items-center justify-center rounded-xl border border-border-subtle bg-bg-surface sm:h-16 sm:w-16"
           >
-            C
+            <Image
+              src="/logo-wordmark.png"
+              alt="CreatorBase"
+              width={1436}
+              height={196}
+              className="h-7 w-[26px] object-cover object-right"
+            />
           </div>
           <div className="flex flex-col gap-8">
-            <CreatorNode ref={a} profile={profiles?.[6]} />
-            <CreatorNode ref={b} profile={profiles?.[7]} />
-            <CreatorNode ref={c} profile={profiles?.[8]} />
+            <CreatorNode ref={a} profile={matches?.[0]} />
+            <CreatorNode ref={b} profile={matches?.[1]} />
+            <CreatorNode ref={c} profile={matches?.[2]} />
           </div>
           <AnimatedBeam {...BEAM} containerRef={container} fromRef={brief} toRef={hub} />
           <AnimatedBeam {...BEAM} containerRef={container} fromRef={hub} toRef={a} curvature={60} delay={0.5} />

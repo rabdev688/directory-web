@@ -15,7 +15,7 @@ import { Tabs } from "@/components/ui/Tabs";
 import { EnquiryForm } from "@/components/features/EnquiryForm";
 import { CreatorCard } from "@/components/features/CreatorCard";
 import { Reveal } from "@/components/motion/Reveal";
-import { formatFollowers, formatPercent } from "@/lib/utils";
+import { formatFollowers, formatHours, formatPercent, timeAgo } from "@/lib/utils";
 
 const BAR_COLORS = {
   violet: "linear-gradient(90deg,#5b4bf5,#9b7bff)",
@@ -129,15 +129,15 @@ export default function ProfileDetailPage() {
 
         <div className="px-6 pb-6 sm:px-8">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div className="flex flex-col gap-4 sm:-mt-11 sm:flex-row sm:items-end">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
               <Avatar
                 src={p.avatarUrl}
                 name={p.name}
                 size="xl"
                 priority
-                className="border-4 border-bg-surface shadow-[0_18px_40px_-24px_rgba(0,0,0,0.6)]"
+                className="relative -mt-11 shrink-0 border-4 border-bg-surface shadow-[0_18px_40px_-24px_rgba(0,0,0,0.6)]"
               />
-              <div className="sm:pb-1.5">
+              <div className="sm:pt-4 sm:pb-1.5">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <h1 className="font-display text-[clamp(1.6rem,3vw,2.25rem)] font-semibold leading-tight">{p.name}</h1>
                   {p.platforms.map((pl) => (
@@ -344,7 +344,7 @@ export default function ProfileDetailPage() {
                     <div className="overflow-hidden rounded-2xl border border-border-subtle bg-bg-surface">
                       <div className="border-b border-border-subtle px-6 py-4">
                         <p className="text-sm font-semibold">Rate card</p>
-                        <p className="text-xs text-ink-secondary">Published by the creator · updated recently</p>
+                        <p className="text-xs text-ink-secondary">Published by the creator · updated {timeAgo(p.updatedAt)}</p>
                       </div>
                       <table className="w-full text-left text-sm">
                         <tbody className="font-tabular">
@@ -372,7 +372,7 @@ export default function ProfileDetailPage() {
 
         {/* -------------------------------------------------------- Side rail */}
         <div id="request" className="space-y-5 lg:sticky lg:top-24 lg:h-fit">
-          <EnquiryForm profileId={p.id} creatorName={p.name} />
+          <EnquiryForm profileId={p.id} creatorName={p.name} replyHours={p.replyHours} />
 
           <div className="rounded-2xl border border-border-subtle bg-bg-surface p-5">
             <p className="eyebrow mb-4">Quick facts</p>
@@ -383,12 +383,14 @@ export default function ProfileDetailPage() {
                 </dt>
                 <dd className="font-medium">{p.location}</dd>
               </div>
-              <div className="flex items-center justify-between gap-3">
-                <dt className="flex items-center gap-2 text-ink-secondary">
-                  <Clock className="h-3.5 w-3.5" /> Avg. reply
-                </dt>
-                <dd className="font-tabular font-medium">18 hours</dd>
-              </div>
+              {p.replyHours && (
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="flex items-center gap-2 text-ink-secondary">
+                    <Clock className="h-3.5 w-3.5" /> Avg. reply
+                  </dt>
+                  <dd className="font-tabular font-medium">{formatHours(p.replyHours)}</dd>
+                </div>
+              )}
               <div className="flex items-center justify-between gap-3">
                 <dt className="flex items-center gap-2 text-ink-secondary">
                   <ShieldCheck className="h-3.5 w-3.5" /> Status

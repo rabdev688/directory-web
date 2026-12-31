@@ -32,7 +32,7 @@ export function SectionHeading({
     >
       <div className={cn("max-w-2xl", centered && "mx-auto")}>
         {eyebrow && (
-          <p className="eyebrow mb-3 flex items-center gap-2 text-ink-secondary">
+          <p className={cn("eyebrow mb-3 flex items-center gap-2 text-ink-secondary", centered && "justify-center")}>
             {eyebrow}
           </p>
         )}

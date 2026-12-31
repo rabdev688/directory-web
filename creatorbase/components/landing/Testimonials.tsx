@@ -1,4 +1,3 @@
-import { Star } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
@@ -49,23 +48,16 @@ export function Testimonials() {
                   : "border-border-subtle bg-bg-surface",
               )}
             >
-              <div className="mb-5 flex gap-1">
-                {Array.from({ length: 5 }).map((_, s) => (
-                  <Star
-                    key={s}
-                    className={cn("h-4 w-4", i === 1 ? "text-signal-pink" : "text-signal-amber")}
-                    fill="currentColor"
-                  />
-                ))}
-              </div>
               <blockquote
                 className={cn("flex-1 text-[15px] leading-relaxed", i === 1 ? "text-white/85" : "text-ink-secondary")}
               >
                 “{t.quote}”
               </blockquote>
               <figcaption
-                className="mt-6 flex items-center gap-3 border-t pt-5"
-                style={{ borderColor: i === 1 ? "rgba(255,255,255,0.12)" : undefined }}
+                className={cn(
+                  "mt-6 flex items-center gap-3 border-t pt-5",
+                  i === 1 ? "border-white/10" : "border-border-subtle",
+                )}
               >
                 <Avatar src={t.avatar} name={t.name} size="sm" />
                 <div className="min-w-0">

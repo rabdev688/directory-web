@@ -33,9 +33,9 @@ const QUERIES: { label: string; query: string; match: (p: Profile, s: PlatformSt
       p.audienceDemographics.topLocations.some((l) => l.location === "United Kingdom"),
   },
   {
-    label: "Under $1,000",
-    query: "Rates starting under $1,000",
-    match: (p) => parseMinRate(p.rateCard) < 1000,
+    label: "Under $500",
+    query: "Rates starting under $500",
+    match: (p) => parseMinRate(p.rateCard) < 500,
   },
 ];
 
@@ -153,7 +153,9 @@ export function LiveSearch({ profiles }: { profiles: Profile[] | null }) {
                   />
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-semibold">{p.name}</span>
-                    <span className="block truncate text-xs text-ink-secondary">{p.niche.join(", ")}</span>
+                    <span className="block truncate text-xs text-ink-secondary">
+                      {stats.handle} · {p.location}
+                    </span>
                   </span>
                 </span>
                 <span className="hidden sm:block">
