@@ -1,0 +1,19 @@
+{
+  "name": "directory-web",
+  "version": "1.0.0",
+  "description": "Six independent, production-feel directory/marketplace apps, each covering a different niche. All six follow one shared architecture and content model ([`specs/MASTER.md`](specs/MASTER.md)) — roles, page types, data shape — but are deliberately styled with zero shared visual DNA: no two look or feel alike.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rabdev688/directory-web.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/rabdev688/directory-web/issues"
+  },
+  "homepage": "https://github.com/rabdev688/directory-web#readme"
+}

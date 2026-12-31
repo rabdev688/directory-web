@@ -8,6 +8,10 @@ Next.js 16 (App Router) + TypeScript + Tailwind CSS v4, `react-hook-form` + `zod
 
 > Tailwind v4 defines the theme in CSS (`app/globals.css`'s `@theme` block) rather than a separate `tailwind.config.ts` — the framework's current idiomatic approach, but it serves the same purpose MASTER.md describes: colors, fonts and spacing are centralized there, never hardcoded in a component.
 
+## Docs
+
+- **[DESIGN-GUIDE.md](./DESIGN-GUIDE.md)** — user-facing guide: login credentials, every page, and how the design, theme, type and motion come together
+
 ## Running it
 
 ```

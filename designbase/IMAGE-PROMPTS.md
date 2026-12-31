@@ -1,11 +1,18 @@
-# DesignBase — Image Generation Prompts (42 assets)
+# DesignBase — Image Generation Prompts (16 remaining)
 
-Ready-to-paste prompts for the 42 assets still needed. Generate each image, save it into
-**`designbase/public/images/`** using the **exact filename** given, then tell me — I'll wire
-every reference into `lib/seed-data.ts`.
+**Status: 29 of 45 assets are done and wired into the app.** 25 heroes + F-01 were generated
+and swapped in; the three UI mockups were rendered from HTML. What's left below:
 
-Three assets are already done and require no generation: `pixel-pace-ledgerly-01.png`,
-`pixel-pace-carepath-01.png`, `clearview-fieldnote-01.png`.
+| Remaining | Count |
+|---|---|
+| **H-26** `vantage-point-hero.jpg` (Part A) | 1 |
+| **Frames F-02…F-14, F-18, F-19** (Part B) | 15 |
+
+Generate each image, save it into **`designbase/public/images/`** using the **exact filename**
+given, then tell me — I'll wire the reference into `lib/seed-data.ts`.
+
+**Already complete, ignore these:** all heroes H-01…H-25, frame F-01, and the three UI mockups
+`pixel-pace-ledgerly-01.png` / `pixel-pace-carepath-01.png` / `clearview-fieldnote-01.png`.
 
 ## How to use
 
@@ -17,7 +24,7 @@ Three assets are already done and require no generation: `pixel-pace-ledgerly-01
 
 ---
 
-# PART A — Studio heroes (26 assets · aspect 3:2
+# PART A — Studio heroes (25 of 26 done · only H-26 below)
 
 These are the most visible assets: they appear on the directory wall, profile hero, folder
 covers, spotlight, navbar and next-studio cards. One image serves all surfaces, so each must
@@ -177,12 +184,13 @@ Interior photograph of a twelve-room boutique inn lobby that reads as someone's 
 ---
 
 ### H-26 · `vantage-point-hero.jpg` · 3:2 · Vantage Point Studio — architectural visualization
+**← STILL NEEDED. This is the only hero not yet generated; `p26` is still on stock imagery.**
 
 A photorealistic architectural visualization render of a contemporary residential exterior for a client presentation: board-formed concrete base, warm timber-clad upper volume, deep full-height glazing reflecting a pale sky, a shallow reflecting pool in the foreground, restrained landscaping of ornamental grasses. Precise global illumination, soft dusk light with warm interior glow, physically accurate materials, subtle atmospheric haze. Wide three-quarter hero view, generous sky. Rendered as a visualization still — no text, no watermark, no render-logo, no sky stamp, no lettering, no numbers, no brand names.
 
 ---
 
-# PART B — Case-study frames (16 assets · aspect 16:9
+# PART B — Case-study frames (1 of 16 done · 15 remaining · aspect 16:9
 
 These sit inside the profile page's accordion gallery and open into a lightbox. They are
 cropped tall in the collapsed accordion view, so **keep the key subject inside the central
@@ -191,6 +199,7 @@ horizontal band** — anything important near the top or bottom edges may be cut
 ---
 
 ### F-01 · `studiomarchetti-laurel-canyon-01.jpg` · 16:9 · Laurel Canyon Renovation — post-and-beam living room
+**← ALREADY DONE** (supplied in the batch, verified and wired in). Prompt kept for reference.
 
 Interior photograph of a stripped-back 1962 post-and-beam living room in Laurel Canyon rebuilt around one material palette: exposed original beam structure, white-oak flooring left unfinished and just beginning to darken, a low sofa in oatmeal linen, a single clay vessel, glass wall opening to canyon scrub. Warm late-afternoon California light cutting across the floor. Muted palette of off-white, pale oak and terracotta. Wide editorial composition with the key subject held in the central horizontal band so a tall crop still reads. No text, no lettering, no numbers, no signage, no logos, no watermarks, no brand names, no people facing camera.
 

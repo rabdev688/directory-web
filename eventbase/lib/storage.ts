@@ -1,3 +1,5 @@
+import { DEMO_PASSWORD_HASH } from "./demo-accounts";
+import { enquirySchema, profileDraftSchema, signUpSchema } from "./schemas";
 import { seedEnquiries, seedProfiles, seedUsers } from "./seed-data";
 import type { AvailabilityStatus, Enquiry, EnquiryStatus, Profile, ProfileStatus, User } from "./types";
 import { randomLatency, slugify } from "./utils";
@@ -6,9 +8,44 @@ const KEYS = {
   profiles: "eventbase:profiles",
   enquiries: "eventbase:enquiries",
   users: "eventbase:users",
+  credentials: "eventbase:credentials",
+  authVersion: "eventbase:authVersion",
   currentUser: "eventbase:currentUser",
   simulateErrors: "eventbase:simulateErrors",
+  favorites: "eventbase:favorites",
 };
+
+const AUTH_VERSION = "2";
+
+export type ProfileDraftInput = Omit<Profile, "id" | "slug" | "ownerId" | "status" | "createdAt" | "updatedAt">;
+export type SignUpData = { name: string; email: string; password: string; role: "customer" | "provider" };
+
+function readJSON<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+/**
+ * Small deterministic hash so local credentials are not kept in plain text.
+ * This is a front-end prototype: auth is per-browser and never sent to a server.
+ */
+function hashPassword(password: string): string {
+  const input = `eventbase:${password}`;
+  let h1 = 0xdeadbeef;
+  let h2 = 0x41c6ce57;
+  for (let i = 0; i < input.length; i++) {
+    const ch = input.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
 
 function ensureSeeded() {
   if (typeof window === "undefined") return;
@@ -18,17 +55,35 @@ function ensureSeeded() {
   if (!localStorage.getItem(KEYS.enquiries)) {
     localStorage.setItem(KEYS.enquiries, JSON.stringify(seedEnquiries));
   }
-  if (!localStorage.getItem(KEYS.users)) {
+
+  // Seed once per auth schema version, keeping any accounts created during signup
+  // and dropping the old passwordless "visitor" placeholder from earlier builds.
+  if (localStorage.getItem(KEYS.authVersion) !== AUTH_VERSION) {
+    const existing = readJSON<User[]>(KEYS.users, []);
+    const seeds = new Set(seedUsers.map((u) => u.id));
+    const seedEmails = new Set(seedUsers.map((u) => u.email.toLowerCase()));
+    const custom = existing.filter(
+      (u) => !seeds.has(u.id) && !seedEmails.has(u.email.toLowerCase()) && (u.role === "customer" || u.role === "provider" || u.role === "admin")
+    );
+    const users = [...seedUsers, ...custom];
+    const credentials = readJSON<Record<string, string>>(KEYS.credentials, {});
+    for (const seed of seedUsers) credentials[seed.id] = DEMO_PASSWORD_HASH;
+    localStorage.setItem(KEYS.users, JSON.stringify(users));
+    localStorage.setItem(KEYS.credentials, JSON.stringify(credentials));
+    localStorage.setItem(KEYS.authVersion, AUTH_VERSION);
+
+    const currentId = localStorage.getItem(KEYS.currentUser);
+    if (currentId && !users.some((u) => u.id === currentId)) {
+      localStorage.removeItem(KEYS.currentUser);
+    }
+  } else if (!localStorage.getItem(KEYS.users)) {
     localStorage.setItem(KEYS.users, JSON.stringify(seedUsers));
-  }
-  if (!localStorage.getItem(KEYS.currentUser)) {
-    localStorage.setItem(KEYS.currentUser, "user-visitor");
   }
 }
 
 function readProfiles(): Profile[] {
   ensureSeeded();
-  return JSON.parse(localStorage.getItem(KEYS.profiles) ?? "[]");
+  return JSON.parse(localStorage.getItem(KEYS.profiles) ?? "[]") as Profile[];
 }
 
 function writeProfiles(profiles: Profile[]) {
@@ -37,7 +92,7 @@ function writeProfiles(profiles: Profile[]) {
 
 function readEnquiries(): Enquiry[] {
   ensureSeeded();
-  return JSON.parse(localStorage.getItem(KEYS.enquiries) ?? "[]");
+  return JSON.parse(localStorage.getItem(KEYS.enquiries) ?? "[]") as Enquiry[];
 }
 
 function writeEnquiries(enquiries: Enquiry[]) {
@@ -46,7 +101,7 @@ function writeEnquiries(enquiries: Enquiry[]) {
 
 function readUsers(): User[] {
   ensureSeeded();
-  return JSON.parse(localStorage.getItem(KEYS.users) ?? "[]");
+  return JSON.parse(localStorage.getItem(KEYS.users) ?? "[]") as User[];
 }
 
 function maybeThrow() {
@@ -63,7 +118,10 @@ export function resetSeedData() {
   localStorage.removeItem(KEYS.profiles);
   localStorage.removeItem(KEYS.enquiries);
   localStorage.removeItem(KEYS.users);
+  localStorage.removeItem(KEYS.credentials);
+  localStorage.removeItem(KEYS.authVersion);
   localStorage.removeItem(KEYS.currentUser);
+  localStorage.removeItem(KEYS.favorites);
 }
 
 export async function getProfiles(): Promise<Profile[]> {
@@ -96,10 +154,8 @@ export async function getPendingProfiles(): Promise<Profile[]> {
   return readProfiles().filter((p) => p.status === "pending");
 }
 
-export async function saveProfileDraft(
-  ownerId: string,
-  data: Omit<Profile, "id" | "slug" | "ownerId" | "status" | "createdAt" | "updatedAt">
-): Promise<Profile> {
+export async function saveProfileDraft(ownerId: string, data: ProfileDraftInput): Promise<Profile> {
+  profileDraftSchema.parse(data);
   await randomLatency();
   maybeThrow();
   const profiles = readProfiles();
@@ -107,7 +163,17 @@ export async function saveProfileDraft(
   const now = new Date().toISOString();
 
   if (existing) {
-    const updated: Profile = { ...existing, ...data, updatedAt: now };
+    const updated: Profile = {
+      ...existing,
+      ...data,
+      // Review history, verification and reviews belong to the platform, not the draft form.
+      verified: existing.verified,
+      verification: existing.verification,
+      rating: existing.rating,
+      reviewCount: existing.reviewCount,
+      reviews: existing.reviews,
+      updatedAt: now,
+    };
     writeProfiles(profiles.map((p) => (p.id === existing.id ? updated : p)));
     return updated;
   }
@@ -119,6 +185,11 @@ export async function saveProfileDraft(
     slug: slugify(data.name, id),
     ownerId,
     status: "draft",
+    rating: 0,
+    reviewCount: 0,
+    reviews: [],
+    verified: false,
+    verification: undefined,
     createdAt: now,
     updatedAt: now,
   };
@@ -151,6 +222,7 @@ export async function setProfileStatus(
             status,
             rejectionReason: notes?.rejectionReason,
             reviewerNotes: notes?.reviewerNotes,
+            verified: status === "published" ? true : p.verified,
             updatedAt: new Date().toISOString(),
           }
         : p
@@ -180,11 +252,12 @@ export async function getEnquiriesForProfile(profileId: string): Promise<Enquiry
 }
 
 export async function createEnquiry(data: Omit<Enquiry, "id" | "status" | "createdAt">): Promise<Enquiry> {
+  const parsed = enquirySchema.parse(data);
   await randomLatency();
   maybeThrow();
   const enquiries = readEnquiries();
   const created: Enquiry = {
-    ...data,
+    ...parsed,
     id: `enq-${Date.now()}`,
     status: "new",
     createdAt: new Date().toISOString(),
@@ -206,13 +279,77 @@ export async function getUsers(): Promise<User[]> {
   return readUsers();
 }
 
-export function getCurrentUserId(): string {
+export function getCurrentUserId(): string | null {
   ensureSeeded();
-  if (typeof window === "undefined") return "user-visitor";
-  return localStorage.getItem(KEYS.currentUser) ?? "user-visitor";
+  if (typeof window === "undefined") return null;
+  return localStorage.getItem(KEYS.currentUser);
 }
 
-export function setCurrentUserId(id: string) {
-  localStorage.setItem(KEYS.currentUser, id);
+function notifyAuthChange() {
   window.dispatchEvent(new CustomEvent("eventbase:user-changed"));
+}
+
+export async function signIn(email: string, password: string): Promise<User> {
+  await randomLatency();
+  maybeThrow();
+  const normalized = email.trim().toLowerCase();
+  const user = readUsers().find((u) => u.email.toLowerCase() === normalized);
+  const credentials = readJSON<Record<string, string>>(KEYS.credentials, {});
+  if (!user || credentials[user.id] !== hashPassword(password)) {
+    throw new Error("Incorrect email or password.");
+  }
+  localStorage.setItem(KEYS.currentUser, user.id);
+  notifyAuthChange();
+  return user;
+}
+
+export async function signUp(data: SignUpData): Promise<User> {
+  const parsed = signUpSchema.parse(data);
+  await randomLatency();
+  maybeThrow();
+  const email = parsed.email.toLowerCase();
+  const users = readUsers();
+  if (users.some((u) => u.email.toLowerCase() === email)) {
+    throw new Error("An account with this email already exists.");
+  }
+  const created: User = {
+    id: `user-${parsed.role}-${Date.now().toString(36)}`,
+    role: parsed.role,
+    name: parsed.name,
+    email,
+  };
+  const credentials = readJSON<Record<string, string>>(KEYS.credentials, {});
+  credentials[created.id] = hashPassword(parsed.password);
+  localStorage.setItem(KEYS.users, JSON.stringify([...users, created]));
+  localStorage.setItem(KEYS.credentials, JSON.stringify(credentials));
+  localStorage.setItem(KEYS.currentUser, created.id);
+  notifyAuthChange();
+  return created;
+}
+
+export function signOut() {
+  if (typeof window === "undefined") return;
+  localStorage.removeItem(KEYS.currentUser);
+  notifyAuthChange();
+}
+
+/* ---------- Saved suppliers (favourites) ---------- */
+
+export function getFavoriteIds(): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    return JSON.parse(localStorage.getItem(KEYS.favorites) ?? "[]") as string[];
+  } catch {
+    return [];
+  }
+}
+
+export function toggleFavoriteId(profileId: string): string[] {
+  const next = new Set(getFavoriteIds());
+  if (next.has(profileId)) next.delete(profileId);
+  else next.add(profileId);
+  const list = Array.from(next);
+  localStorage.setItem(KEYS.favorites, JSON.stringify(list));
+  window.dispatchEvent(new CustomEvent("eventbase:favorites-changed"));
+  return list;
 }

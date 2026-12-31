@@ -11,12 +11,18 @@ export function useCurrentUser() {
 
   useEffect(() => {
     let cancelled = false;
-    getUsers().then((users) => {
-      if (cancelled) return;
-      const id = getCurrentUserId();
-      setUser(users.find((u) => u.id === id) ?? null);
-      setLoading(false);
-    });
+    getUsers()
+      .then((users) => {
+        if (cancelled) return;
+        const id = getCurrentUserId();
+        setUser(users.find((u) => u.id === id) ?? null);
+      })
+      .catch(() => {
+        if (!cancelled) setUser(null);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
     return () => {
       cancelled = true;
     };

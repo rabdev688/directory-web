@@ -1,0 +1,365 @@
+
+
+------------------------------------------------------------------------
+
+# EventBase — Three visual directions
+
+Each concept explores a different brand personality, typography system, composition and customer experience. These are **visual mockups only. No coding has started.**
+
+---
+
+## 01 — Backstage
+**Bold. Editorial. Industry-focused.**
+
+![EventBase Backstage homepage mockup](sandbox:/workspace/generated_images/exec-59c4436f-bb91-4cca-bdaf-8d8850f62053.png)
+
+[View full-resolution mockup](sandbox:/workspace/generated_images/exec-59c4436f-bb91-4cca-bdaf-8d8850f62053.png)
+
+The visual identity draws inspiration from independent design magazines, festival programmes and creative production studios.
+
+| Element | Direction |
+|---|---|
+| Headlines | Bricolage Grotesque ExtraBold |
+| Interface | Source Sans 3 |
+| Background | Warm ivory `#FAF7F0` |
+| Primary | Vermilion `#EC3814` |
+| Text | Ink black `#101010` |
+| Layout | Asymmetric editorial grid |
+| Motion | Subtle image movement and tactile interactions |
+
+**User feeling:** Confidence, creativity, authenticity and professionalism.
+
+**Best for:** Establishing EventBase as a recognizable industry brand that appeals to production companies, agencies and independent professionals.
+
+**Potential weakness:** The bold visual language needs careful adaptation for luxury events and more conservative customers.
+
+---
+
+## 02 — After Dark
+**Cinematic. Sophisticated. Aspirational.**
+
+![EventBase After Dark homepage mockup](sandbox:/workspace/generated_images/exec-0b98e254-a8df-4d43-aa2b-ec7a2712a99b.png)
+
+[View full-resolution mockup](sandbox:/workspace/generated_images/exec-0b98e254-a8df-4d43-aa2b-ec7a2712a99b.png)
+
+This direction uses immersive photography, dramatic lighting, elegant typography and restrained luxury.
+
+| Element | Direction |
+|---|---|
+| Headlines | Bodoni Moda with italic accents |
+| Interface | Manrope |
+| Background | Midnight navy `#071326` |
+| Primary | Champagne gold `#E9C47D` |
+| Text | Pearl white `#FCF8F1` |
+| Layout | Immersive full-width photography |
+| Motion | Cinematic transitions and subtle light effects |
+
+**User feeling:** Exclusivity, excitement, elegance and anticipation.
+
+**Best for:** Luxury weddings, premium venues, corporate galas and high-end event organisers.
+
+**Potential weakness:** Smaller suppliers and customers with modest budgets might assume the platform is outside their price range.
+
+---
+
+## 03 — City Index
+**Expressive. Accessible. Discovery-first.**
+
+![EventBase City Index homepage mockup](sandbox:/workspace/generated_images/exec-23af4c30-8154-4d3d-ad9d-7c6e80587d64.png)
+
+[View full-resolution mockup](sandbox:/workspace/generated_images/exec-23af4c30-8154-4d3d-ad9d-7c6e80587d64.png)
+
+This direction combines an independent cultural publication with a practical, searchable supplier directory.
+
+| Element | Direction |
+|---|---|
+| Headlines | Space Grotesk Bold |
+| Interface | DM Sans |
+| Background | White `#FFFFFF` |
+| Primary | Electric blue `#1014E8` |
+| Accent | Lemon yellow `#FFED00` |
+| Illustration | Lilac `#BE93F5` |
+| Layout | Compact search banner and supplier grid |
+| Motion | Playful illustrations and responsive filtering |
+
+**User feeling:** Friendliness, energy, accessibility and simplicity.
+
+**Best for:** A broad consumer marketplace where customers want to start discovering suppliers immediately.
+
+**Potential weakness:** The playful branding may need refinement for enterprise and corporate audiences.
+
+---
+
+# How they compare
+
+My preliminary design assessment, before user testing.
+
+| Quality | 01 Backstage | 02 After Dark | 03 City Index |
+|---|---|---|---|
+| Brand distinctiveness | Excellent | Strong | Excellent |
+| Premium perception | Strong | Excellent | Moderate |
+| Search usability | Strong | Strong | Excellent |
+| Emotional impact | Strong | Excellent | Strong |
+| Corporate suitability | Excellent | Strong | Moderate |
+| General accessibility | Strong | Moderate | Strong |
+| Dashboard adaptability | Excellent | Moderate | Excellent |
+| Broad marketplace appeal | Excellent | Moderate | Excellent |
+
+## My recommendation
+
+**Direction 01 — Backstage** is the strongest foundation for EventBase as described in your specification.
+
+I would consider refining it with:
+
+- Direction 01's editorial layout and typography.
+- Direction 02's photography quality and cinematic color grading.
+- Direction 03's supplier discovery and filtering experience.
+- Original illustrations for each service category.
+- Subtle print textures and purposeful micro-interactions.
+- More breathing room and refined spacing throughout.
+
+The typography and hex values are proposed design specifications. The generated mockups approximate them, and the displayed supplier names and locations are illustrative.
+
+**Which direction feels closest to your vision — 01, 02, 03, or a combination?** We can also explore an entirely different visual territory before committing to anything.
+
+----------------------------------------------------------------------
+I understand what you're looking for now. **After Dark is our leading direction, but it hasn't earned its place as the final design yet.**
+
+It feels more believable because the photography, lighting, typography and atmosphere work together. However, it still has some characteristics of a conventional luxury website.
+
+I've researched [Fontshare](https://www.fontshare.com/) and [useLayouts](https://uselayouts.com/), including their font families, component documentation and available interaction patterns.
+
+Here's what I think we're missing.
+
+# 1. A more distinctive typography identity
+
+The current After Dark typography is elegant, although somewhat predictable. We can explore something more sophisticated while preserving readability.
+
+### My Fontshare shortlist
+
+| Typeface | Personality | Recommended application |
+|---|---|---|
+| [Boska](https://www.fontshare.com/fonts/boska) | Dramatic, editorial, calligraphic | Hero headlines |
+| [Gambetta](https://www.fontshare.com/fonts/gambetta) | Warm, sophisticated, expressive | Storytelling and section headings |
+| [Zodiak](https://www.fontshare.com/fonts/zodiak) | Refined, structured, authoritative | Supplier names and editorial headings |
+| [Switzer](https://www.fontshare.com/fonts/switzer) | Precise, timeless, understated | Navigation, forms and dashboards |
+| [Satoshi](https://www.fontshare.com/fonts/satoshi) | Contemporary, geometric, confident | Interface and brand typography |
+
+### Three pairings worth testing
+
+| | Display | Interface | Feeling |
+|---|---|---|---|
+| **A — Editorial luxury** | Boska | Switzer | Cinematic and exclusive |
+| **B — Contemporary elegance** | Gambetta | Satoshi | Approachable and sophisticated |
+| **C — Architectural premium** | Zodiak | Switzer | Established and professional |
+
+**My first choice to test is Boska + Switzer.**
+
+Boska was specifically designed for large editorial typography and exhibition graphics. Its calligraphic details could give EventBase a distinctive character.
+
+I would also refine:
+
+- Optical letter spacing.
+- Line-height and headline proportions.
+- Intentional use of italics.
+- Responsive typography.
+- Custom wordmark lettering.
+- Numerals for prices, dates and capacity.
+- Text contrast over photography.
+
+The next typography comparison should use actual font specimens so we can judge the real letterforms accurately.
+
+# 2. Components that feel alive
+
+[useLayouts](https://uselayouts.com/) is particularly relevant here. Its catalog currently lists 82 interactive components built with React, Motion and Tailwind CSS.
+
+I reviewed several patterns that could genuinely improve EventBase.
+
+| Component | EventBase application |
+|---|---|
+| [Expandable Gallery](https://uselayouts.com/docs/components/expandable-gallery) | Expand supplier portfolio images smoothly |
+| [Photo Albums](https://uselayouts.com/docs/components/photo-albums) | Open individual event projects into photo collections |
+| [Filter Interaction](https://uselayouts.com/docs/components/filter-interaction) | Responsive category and search selections |
+| [Transaction Status](https://uselayouts.com/docs/components/transaction-status) | Enquiry submission and confirmation feedback |
+| [Accessible Action](https://uselayouts.com/docs/components/accessible-action) | Interactive actions with visible feedback |
+| [Component library](https://uselayouts.com/components) | Further exploration of navigation, cards and transitions |
+
+Repository — [github.com/iurvish/uselayouts](https://github.com/iurvish/uselayouts)
+
+### How I envision the interactions
+
+**Search experience**
+
+- Selecting a service opens a considered selection panel.
+- Categories respond to hover, focus and touch.
+- Selected preferences remain visible.
+- Search results update without unnecessary visual disruption.
+
+**Supplier cards**
+
+- Photography gently moves closer on hover.
+- Users can preview selected portfolio images.
+- Favourite actions provide subtle feedback.
+- Important information remains visible without hovering.
+
+**Portfolio**
+
+- Individual projects appear as curated albums.
+- Opening an album smoothly expands its cover into the gallery.
+- Users can navigate through touch, keyboard or visible controls.
+
+**Enquiry**
+
+- The action transitions through sending, confirmation and recovery states.
+- The confirmation explains what happens next.
+- Information remains intact if submission fails.
+
+These details create the feeling of a carefully crafted product.
+
+# 3. What is still missing from After Dark?
+
+Looking critically at our existing mockup:
+
+![Current After Dark direction](sandbox:/workspace/generated_images/exec-0b98e254-a8df-4d43-aa2b-ec7a2712a99b.png)
+
+| Element | Current weakness | Proposed improvement |
+|---|---|---|
+| Logo | Conventional serif wordmark | Custom identity and recognizable symbol |
+| Navigation | Familiar luxury website layout | More considered spacing and interaction |
+| Headline | Generic marketing language | EventBase-specific messaging |
+| Photography | Strong atmosphere, limited industry representation | Multiple real-world event disciplines |
+| Search | Standard floating pill | Purpose-designed supplier discovery experience |
+| Supplier cards | Attractive but information-light | Location, capability and quotation context |
+| Background | Predominantly flat navy | Subtle material depth and lighting |
+| Page composition | Hero followed by equal-sized cards | More varied editorial composition |
+| Brand personality | Luxury hospitality | Distinct event-production identity |
+| Trust | Limited visible evidence | Meaningful supplier review and verification information |
+
+---
+
+# 4. Art direction and photography
+
+This is one of the biggest missing pieces.
+
+After Dark currently resembles a luxury venue or wedding platform. EventBase also covers technical production, corporate conferences, equipment rental, staffing, exhibitions and logistics.
+
+We need photography that represents the entire ecosystem.
+
+### Photography direction
+
+- Architectural event spaces.
+- Behind-the-scenes production crews.
+- Lighting technicians preparing stages.
+- Corporate exhibition installations.
+- Chefs preparing food.
+- Florists and decorators working.
+- Live performers captured naturally.
+- AV equipment and production details.
+
+### Color grading
+
+I would explore a more restrained cinematic palette.
+
+| Color | Hex | Purpose |
+|---|---|---|
+| Midnight ink | `#0B1019` | Primary dark canvas |
+| Deep slate | `#151D29` | Elevated surfaces |
+| Warm porcelain | `#F5F1E9` | Light editorial sections |
+| Muted champagne | `#D7BD8C` | Brand accent |
+| Antique brass | `#A98D60` | Decorative detailing |
+| Pearl | `#FBFAF7` | Primary light typography |
+| Mist | `#ADB5C0` | Secondary text |
+
+Natural skin tones, preserved highlights, subtle film grain and realistic shadows should help the site feel authentic.
+
+For the eventual production website, I would prioritize licensed photography and genuine supplier portfolios.
+
+# 5. More resources worth researching
+
+I would expand our research into these areas before finalizing the design system. These are additional research candidates, separate from the resources already reviewed.
+
+| Resource | What I would study |
+|---|---|
+| [Codrops](https://tympanus.net/codrops/) | Experimental interactions and editorial transitions |
+| [Awwwards](https://www.awwwards.com/) | Art direction and unconventional layouts |
+| [Godly](https://godly.website/) | Distinctive web identities |
+| [Land-book](https://land-book.com/) | Homepage composition |
+| [Mobbin](https://mobbin.com/) | Real product workflows and mobile experiences |
+| [Page Flows](https://pageflows.com/) | Onboarding and interaction journeys |
+| [React Bits](https://reactbits.dev/) | Expressive React interactions |
+| [Motion Primitives](https://motion-primitives.com/) | Refined component animation |
+| [Cult UI](https://www.cult-ui.com/) | Creative interface components |
+| [Paper Shaders](https://shaders.paper.design/) | Material effects and subtle textures |
+| [GSAP](https://gsap.com/) | Advanced motion choreography |
+| [Typewolf](https://www.typewolf.com/) | Real-world typography pairings |
+| [Fonts In Use](https://fontsinuse.com/) | Professional typography applications |
+| [The Brand Identity](https://the-brandidentity.com/) | Identity systems and creative direction |
+
+# 6. The most important thing we're missing — a signature experience
+
+EventBase needs something people remember specifically about EventBase.
+
+I have three ideas worth exploring.
+
+### A. The people behind the event
+
+An editorial experience that transitions between the finished event and the professionals who made it possible.
+
+For example, a beautifully lit conference stage reveals the lighting specialist, production company and technical crew behind it.
+
+This communicates the platform's purpose visually.
+
+### B. Explore by occasion
+
+An interactive selection of event environments.
+
+- Corporate conference
+- Wedding
+- Exhibition
+- Festival
+- Private celebration
+- Product launch
+
+Selecting an occasion changes the imagery and suggests relevant supplier categories.
+
+### C. Supplier stories
+
+An immersive editorial feature presenting a completed project, its challenges and the supplier's contribution.
+
+It could provide authentic evidence of supplier capabilities while helping customers discover relevant professionals.
+
+These are proposed experiences. We would decide which fits the initial scope before implementation.
+
+# 7. The design process I recommend next
+
+Instead of producing three more unrelated concepts, I would evolve After Dark into three more sophisticated variations.
+
+| | After Dark 2.1 | After Dark 2.2 | After Dark 2.3 |
+|---|---|---|---|
+| Direction | Cinematic editorial | Modern luxury | Immersive discovery |
+| Typography | Boska + Switzer | Gambetta + Satoshi | Zodiak + Switzer |
+| Layout | Asymmetric editorial | Spacious, architectural | Photography-led exploration |
+| Colors | Ink and champagne | Porcelain and dark bronze | Midnight and restrained luminous accents |
+| Motion | Cinematic transitions | Tactile microinteractions | Interactive galleries |
+| Personality | Artistic | Sophisticated | Experiential |
+
+For each direction, I would eventually show:
+
+- Desktop homepage.
+- Mobile homepage.
+- Actual typography specimens.
+- Search interaction states.
+- Supplier card states.
+- Photography and texture references.
+- Supplier profile preview.
+- Motion references.
+
+---
+
+**My honest assessment:** We have established an aesthetic preference. We still need a distinctive brand identity, a typography system, an interaction language, authentic content and a consistent experience beyond the homepage.
+
+That is what will make EventBase feel like a professionally art-directed digital product.
+
+I would keep After Dark as our foundation, reduce the conventional luxury clichés, and develop an identity that feels unmistakably EventBase.
+
+**No code, implementation, installations or deployment yet.**

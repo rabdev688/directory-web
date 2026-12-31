@@ -1,5 +1,6 @@
-import { FileSearch, Inbox, AlertTriangle } from "lucide-react";
+import { AlertTriangle, FileSearch, Inbox } from "lucide-react";
 import { Button } from "./Button";
+import { cn } from "@/lib/utils";
 
 interface EmptyStateProps {
   icon?: React.ComponentType<{ className?: string; strokeWidth?: number }>;
@@ -7,16 +8,24 @@ interface EmptyStateProps {
   description?: string;
   actionLabel?: string;
   onAction?: () => void;
+  className?: string;
 }
 
-export function EmptyState({ icon: Icon = FileSearch, title, description, actionLabel, onAction }: EmptyStateProps) {
+export function EmptyState({ icon: Icon = FileSearch, title, description, actionLabel, onAction, className }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-[6px] border border-dashed border-border-default bg-bg-surface px-6 py-16 text-center">
-      <Icon className="mb-3 h-8 w-8 text-ink-secondary" strokeWidth={1.5} />
-      <p className="mb-1 text-sm font-semibold">{title}</p>
-      {description && <p className="mb-4 max-w-sm text-sm text-ink-secondary">{description}</p>}
+    <div
+      className={cn(
+        "panel flex flex-col items-center justify-center px-6 py-16 text-center",
+        className
+      )}
+    >
+      <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-ink/12 text-ink-dim">
+        <Icon className="h-5 w-5" strokeWidth={1.5} />
+      </span>
+      <p className="font-display text-[1.6rem] leading-tight tracking-[-0.02em] text-ink">{title}</p>
+      {description && <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-dim">{description}</p>}
       {actionLabel && onAction && (
-        <Button variant="secondary" size="sm" onClick={onAction}>
+        <Button variant="secondary" size="sm" className="mt-6" onClick={onAction}>
           {actionLabel}
         </Button>
       )}
@@ -32,9 +41,9 @@ export function ErrorState({ onRetry }: { onRetry: () => void }) {
   return (
     <EmptyState
       icon={AlertTriangle}
-      title="This data didn't load."
-      description="A network error occurred while loading this page."
-      actionLabel="Retry"
+      title="This page didn't load."
+      description="A connection error stopped the data from arriving. Check your connection and try again."
+      actionLabel="Try again"
       onAction={onRetry}
     />
   );

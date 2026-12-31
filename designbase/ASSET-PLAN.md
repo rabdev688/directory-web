@@ -12,6 +12,7 @@ The remaining 18 case-study frames are deferred — see §7.
 | **Done — 29 / 45** | **25 studio heroes** (H-01…H-25) generated as AI photography/artwork and renamed to the planned filenames; **F-01** `studiomarchetti-laurel-canyon-01.jpg`; **F-15/F-16/F-17** hand-built HTML mockups rendered headlessly at 1600×900. All swapped into `lib/seed-data.ts`. Fallbacks in `lib/storage.ts:120` and `onboarding/[step]/page.tsx:49` repointed to `/images/studiomarchetti-hero.jpg`. |
 | **Blocked — 16 / 45** | **H-26** `vantage-point-hero.jpg` (3D architectural render) not yet generated — `p26` still on stock imagery. **15 deferred frames** (F-02…F-14, F-18, F-19) still on Unsplash — see §7. |
 | **Note** | Source files arrived under tool-generated names and were verified visually via contact sheet, then renamed. One duplicate of H-20 quarantined (two versions of the same prompt were supplied). |
+| **Decided** | **No re-seed.** `storage.ts:32` seeds only when localStorage is empty, and `resetSeedData()` (`storage.ts:52`) has no callers — so existing visitors keep their original stock images until they clear site data. A forced re-seed was rejected because user-created studios share `KEYS.profiles` and would be wiped. New visitors get the new imagery immediately. |
 
 ---
 
