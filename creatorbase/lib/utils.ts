@@ -32,6 +32,14 @@ export function formatPercent(n: number) {
   return `${n.toFixed(1)}%`;
 }
 
+export function parseMinRate(rateCard: { priceRange: string }[]) {
+  const values = rateCard
+    .map((r) => r.priceRange.match(/[\d,]+/)?.[0])
+    .filter((v): v is string => Boolean(v))
+    .map((v) => Number(v.replace(/,/g, "")));
+  return values.length ? Math.min(...values) : 0;
+}
+
 export function timeAgo(iso: string) {
   const diffMs = Date.now() - new Date(iso).getTime();
   const mins = Math.floor(diffMs / 60000);
