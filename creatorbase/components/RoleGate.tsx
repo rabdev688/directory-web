@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import { ShieldAlert } from "lucide-react";
 import { useCurrentUser } from "@/lib/useCurrentUser";
 import type { Role } from "@/lib/types";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
 
 export function RoleGate({ allow, children }: { allow: Role[]; children: React.ReactNode }) {
@@ -21,13 +21,23 @@ export function RoleGate({ allow, children }: { allow: Role[]; children: React.R
   if (!user || !allow.includes(user.role)) {
     return (
       <div className="mx-auto flex max-w-md flex-col items-center px-6 py-28 text-center">
-        <p className="font-display mb-2 text-xl font-semibold">Not available for this role.</p>
+        <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-border-subtle bg-bg-surface shadow-sm">
+          <ShieldAlert className="h-5 w-5 text-ink-secondary" />
+        </div>
+        <p className="font-display mb-2 text-xl font-semibold">This area isn&apos;t available on your account.</p>
         <p className="mb-6 text-sm text-ink-secondary">
-          Switch to the right account using the viewer control in the corner to access this page.
+          Sign in with an account that has access to this workspace, or head back to the directory.
         </p>
-        <Link href="/">
-          <Button variant="secondary">Back to home</Button>
-        </Link>
+        <div className="flex gap-2">
+          <Button
+            onClick={() => window.dispatchEvent(new CustomEvent("creatorbase:signin"))}
+          >
+            Switch account
+          </Button>
+          <ButtonLink href="/" variant="secondary">
+            Back to home
+          </ButtonLink>
+        </div>
       </div>
     );
   }

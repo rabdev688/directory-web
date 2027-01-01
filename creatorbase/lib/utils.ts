@@ -32,6 +32,19 @@ export function formatPercent(n: number) {
   return `${n.toFixed(1)}%`;
 }
 
+export function formatHours(hours: number) {
+  if (hours <= 24) return `${hours} hours`;
+  return `${Math.ceil(hours / 24)} days`;
+}
+
+export function parseMinRate(rateCard: { priceRange: string }[]) {
+  const values = rateCard
+    .map((r) => r.priceRange.match(/[\d,]+/)?.[0])
+    .filter((v): v is string => Boolean(v))
+    .map((v) => Number(v.replace(/,/g, "")));
+  return values.length ? Math.min(...values) : 0;
+}
+
 export function timeAgo(iso: string) {
   const diffMs = Date.now() - new Date(iso).getTime();
   const mins = Math.floor(diffMs / 60000);
@@ -40,5 +53,8 @@ export function timeAgo(iso: string) {
   const hours = Math.floor(mins / 60);
   if (hours < 24) return `${hours}h ago`;
   const days = Math.floor(hours / 24);
-  return `${days}d ago`;
+  if (days < 60) return `${days}d ago`;
+  const months = Math.floor(days / 30);
+  if (months < 12) return `${months}mo ago`;
+  return `${Math.floor(days / 365) || 1}y ago`;
 }

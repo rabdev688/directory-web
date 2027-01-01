@@ -11,8 +11,8 @@ interface EmptyStateProps {
 
 export function EmptyState({ icon: Icon = SearchX, title, description, actionLabel, onAction }: EmptyStateProps) {
   return (
-    <div className="dot-grid-bg flex flex-col items-center justify-center rounded-[10px] border border-dashed border-border-subtle px-6 py-16 text-center">
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-bg-surface">
+    <div className="dot-grid-bg flex flex-col items-center justify-center rounded-2xl border border-dashed border-border-subtle px-6 py-20 text-center">
+      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-border-subtle bg-bg-surface shadow-sm">
         <Icon className="h-5 w-5 text-ink-secondary" />
       </div>
       <p className="font-display mb-1 text-base font-semibold">{title}</p>
@@ -34,8 +34,8 @@ export function ErrorState({ onRetry }: { onRetry: () => void }) {
   return (
     <EmptyState
       icon={AlertTriangle}
-      title="Couldn't load this data."
-      description="Something went wrong fetching this query — try again."
+      title="We couldn't load this data."
+      description="Something went wrong while fetching this view — please try again."
       actionLabel="Retry"
       onAction={onRetry}
     />
