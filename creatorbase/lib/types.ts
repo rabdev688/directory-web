@@ -62,6 +62,8 @@ export interface Profile {
   collaborationTypes: string[];
   rateCard: RateCardItem[];
   location: string;
+  /** Median hours to a first reply. Unset until the creator has answered requests. */
+  replyHours?: number;
   rejectionReason?: string;
   reviewerNotes?: string;
   createdAt: string;
