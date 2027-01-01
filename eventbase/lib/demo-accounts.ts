@@ -17,19 +17,19 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
   {
     role: "customer",
     label: "Planner",
-    name: "Priya Shah",
-    email: "priya.shah@acmecorp.example",
+    name: "Elena Rowe",
+    email: "elena.rowe@northstar-events.example",
   },
   {
     role: "provider",
     label: "Supplier",
     name: "Spectrum Staging & Rigging",
-    email: "ops@spectrumstaging.example",
+    email: "hello@spectrumstaging.example",
   },
   {
     role: "admin",
     label: "Review team",
     name: "EventBase Review Team",
-    email: "reviews@eventbase.app",
+    email: "team@eventbase.app",
   },
 ];

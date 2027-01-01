@@ -45,9 +45,9 @@ export const staffingSeeds: Seed[] = [
     reviewCount: 63,
     reviews: [
       rv(
-        "Priya Shah",
+        "Elena Rowe",
         "Event Programme Manager",
-        "Acme Corp",
+        "Northstar Events",
         5,
         "2026-11-28",
         "The registration line moved faster than any event we have run. The supervisor briefed every attendant before we arrived."

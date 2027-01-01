@@ -41,9 +41,9 @@ Visitors browse freely. **Log in** and **Sign up** live in the hero, the floatin
 
 `/login` and `/signup` are pinned to the visible viewport (`100svh`) and need no scrolling at desktop or phone sizes, including validation errors. Prototype accounts sit behind the **Prototype accounts** row on `/login`, which opens an upward popover inside the card (password `demo1234` for all three):
 
-- **Planner** — `priya.shah@acmecorp.example`. Browses, saves suppliers and sends quote requests.
-- **Supplier** — `ops@spectrumstaging.example` (Spectrum Staging & Rigging). Owns one listing in `pending` status; `/dashboard` shows its state, `/onboarding/1` edits and resubmits it. Approving it from `/admin` publishes it.
-- **Review team** — `reviews@eventbase.app`. Opens `/admin` to review the pending queue.
+- **Planner** — `elena.rowe@northstar-events.example`. Browses, saves suppliers and sends quote requests.
+- **Supplier** — `hello@spectrumstaging.example` (Spectrum Staging & Rigging). Owns one listing in `pending` status; `/dashboard` shows its state, `/onboarding/1` edits and resubmits it. Approving it from `/admin` publishes it.
+- **Review team** — `team@eventbase.app`. Opens `/admin` to review the pending queue.
 
 Signing up as a **Supplier** creates a fresh account (no listing yet) and takes you to the profile builder; signing up as a **Planner** returns you to the directory. `/dashboard` and `/onboarding/*` are wrapped in `RoleGate allow={["provider"]}`; `/admin` in `RoleGate allow={["admin"]}`. Signed-out visitors are invited to log in or create a supplier account; a signed-in user with the wrong role is offered "Use another account".
 

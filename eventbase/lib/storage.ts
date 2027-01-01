@@ -15,7 +15,7 @@ const KEYS = {
   favorites: "eventbase:favorites",
 };
 
-const AUTH_VERSION = "2";
+const AUTH_VERSION = "3";
 
 export type ProfileDraftInput = Omit<Profile, "id" | "slug" | "ownerId" | "status" | "createdAt" | "updatedAt">;
 export type SignUpData = { name: string; email: string; password: string; role: "customer" | "provider" };

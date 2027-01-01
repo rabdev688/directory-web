@@ -58,17 +58,17 @@ function toProfile(s: Seed): Profile {
 export const seedProfiles: Profile[] = seeds.map(toProfile);
 
 export const seedUsers: User[] = [
-  { id: "user-customer-1", role: "customer", name: "Priya Shah", email: "priya.shah@acmecorp.example" },
-  { id: "user-provider-1", role: "provider", name: "Spectrum Staging & Rigging", email: "ops@spectrumstaging.example" },
-  { id: "user-admin-1", role: "admin", name: "EventBase Review Team", email: "reviews@eventbase.app" },
+  { id: "user-customer-1", role: "customer", name: "Elena Rowe", email: "elena.rowe@northstar-events.example" },
+  { id: "user-provider-1", role: "provider", name: "Spectrum Staging & Rigging", email: "hello@spectrumstaging.example" },
+  { id: "user-admin-1", role: "admin", name: "EventBase Review Team", email: "team@eventbase.app" },
 ];
 
 export const seedEnquiries: Enquiry[] = [
   {
     id: "enq-1",
     profileId: "p04",
-    customerName: "Priya Shah",
-    customerEmail: "priya.shah@acmecorp.example",
+    customerName: "Elena Rowe",
+    customerEmail: "elena.rowe@northstar-events.example",
     eventDate: "2027-03-14",
     headcount: 350,
     occasion: "Product launch",
@@ -132,8 +132,8 @@ export const seedEnquiries: Enquiry[] = [
   {
     id: "enq-6",
     profileId: "p17",
-    customerName: "Priya Shah",
-    customerEmail: "priya.shah@acmecorp.example",
+    customerName: "Elena Rowe",
+    customerEmail: "elena.rowe@northstar-events.example",
     eventDate: "2027-03-14",
     headcount: 350,
     occasion: "Product launch",
